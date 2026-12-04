@@ -194,7 +194,7 @@ export default function Rc4RolledArrows({ className = '' }: Rc4RolledArrowsProps
               left: pct(180), top: pct(step.y), width: pct(620), height: pct(182)
             }}>
               <button type="button" className="rc4-control"
-                ref={node => { controls.current[index] = node; }}
+                ref={node => { buttons.current[index] = node; }}
                 aria-pressed={selected === index}
                 aria-label={'Bước ' + (index + 1) + ': ' + step.title + '. ' + step.description}
                 onPointerEnter={e => { if (e.pointerType !== 'touch') setHovered(index); }}
