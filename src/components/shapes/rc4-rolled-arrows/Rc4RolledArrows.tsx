@@ -129,7 +129,7 @@ export default function Rc4RolledArrows({ className = '' }: Rc4RolledArrowsProps
             return (
               <g key={step.id} className={'rc4-row' + (active === index ? ' is-active' : '')}
                 style={{ '--rc4-delay': delay } as MotionStyle}>
-                <ellipse cx="476" cy={step.y + 169} rx="291" ry="21" fill="#4c4c4c" opacity=".15"
+                <ellipse className="rc4-cast-shadow" cx="476" cy={step.y + 169} rx="291" ry="21" fill="#4c4c4c" opacity=".15"
                   filter={'url(#rc4-shadow-' + uid + ')'} />
                 <g filter={'url(#rc4-drop-' + uid + ')'}>
                   <g className="rc4-visual">
