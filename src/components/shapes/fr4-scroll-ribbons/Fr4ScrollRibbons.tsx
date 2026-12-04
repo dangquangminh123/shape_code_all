@@ -1,10 +1,10 @@
 'use client';
 
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { FR4_SIZE, FR4_STEPS, type Fr4Step } from './fr4-scroll-ribbons.config';
 import './fr4-scroll-ribbons.css';
 
-type MotionStyle = CSSProperties & { '--fr4-delay': string };
+type MotionStyle = CSSProperties & { '--fr4-delay'?: string; '--fr4-icon-delay'?: string };
 
 function panelPath(step: Fr4Step): string {
   const y = step.bannerY;
@@ -53,11 +53,33 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
   const unique = useId().replace(/:/g, '');
   const headingId = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const root = useRef<HTMLElement | null>(null);
+  const [unfolded, setUnfolded] = useState(false);
+  const [focused, setFocused] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
-  const active = hovered ?? selected;
+  const active = hovered ?? focused ?? selected;
   const shadow = 'fr4-shadow-' + unique;
   const rollLight = 'fr4-roll-light-' + unique;
+
+  // Each roll unspools when its section enters the viewport, only once.
+  // Hover and selection only brighten the artwork; geometry never changes.
+  useEffect(() => {
+    const target = root.current;
+    if (!target) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setUnfolded(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setUnfolded(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   function keyboard(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next = event.key === 'ArrowDown' || event.key === 'ArrowRight'
@@ -76,7 +98,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
   }
 
   return (
-    <section className={'fr4-module ' + className} data-fr4-root="true"
+    <section ref={root} className={'fr4-module' + (unfolded ? ' is-unfolded' : '') + (className ? ' ' + className : '')} data-fr4-root="true"
       aria-labelledby={headingId}>
       <h2 className="fr4-visually-hidden" id={headingId}>
         Bốn dải ribbon cuộn giấy — bốn bước phát triển
@@ -95,6 +117,13 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
               <stop offset="1" stopColor="#000" stopOpacity=".18" />
             </linearGradient>
             {FR4_STEPS.map((step, index) => (
+              <clipPath key={'clip-' + step.id} id={'fr4-clip-' + unique + '-' + index} clipPathUnits="userSpaceOnUse">
+                <rect className={'fr4-reveal-window fr4-reveal-window--' + step.side}
+                  x="56" y={step.rollY - 2} width="515" height="134"
+                  style={{ '--fr4-delay': (index * 190) + 'ms' } as MotionStyle} />
+              </clipPath>
+            ))}
+            {FR4_STEPS.map((step, index) => (
               <linearGradient key={step.id} id={'fr4-gradient-' + unique + '-' + index}
                 x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor={step.color1} />
@@ -111,28 +140,39 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
               <g key={step.id}
                 className={'fr4-row fr4-row--' + step.side + (active === index ? ' is-active' : '')}
                 style={{ '--fr4-delay': (index * 125) + 'ms' } as MotionStyle}>
-                <g className="fr4-paper" filter={'url(#' + shadow + ')'}>
-                  <path d={geometry} fill={'url(#fr4-gradient-' + unique + '-' + index + ')'} />
-                  <path className="fr4-roll" d={rollPath(step)} fill={step.roll} />
-                  <path className="fr4-roll-glimmer" d={rollPath(step)}
-                    fill={'url(#' + rollLight + ')'} />
-                  <path d={curlPath(step)} fill="#fff" opacity={left ? .43 : .36} />
+
+                <g className="fr4-surface">
+                  <g className="fr4-paper" filter={'url(#' + shadow + ')'}>
+                    <g className="fr4-sheet" clipPath={'url(#fr4-clip-' + unique + '-' + index + ')'}>
+                      <path d={geometry} fill={'url(#fr4-gradient-' + unique + '-' + index + ')'} />
+                    </g>
+                    <g className="fr4-cylinder">
+                      <path className="fr4-roll" d={rollPath(step)} fill={step.roll} />
+                      <path className="fr4-roll-glimmer" d={rollPath(step)} fill={'url(#' + rollLight + ')'} />
+                      <path className="fr4-curl" d={curlPath(step)} fill="#fff" opacity={left ? .43 : .36} />
+                    </g>
+                  </g>
+                  <g className="fr4-printed" clipPath={'url(#fr4-clip-' + unique + '-' + index + ')'}>
+                    <line className="fr4-divider" x1={left ? 197 : 428} x2={left ? 197 : 428}
+                      y1={y + 10} y2={y + 82} />
+                    <text className="fr4-number" x={left ? 118 : 447} y={y + 64}>
+                      {step.number}
+                    </text>
+                    <text className="fr4-title" x={left ? 305 : 185} y={y + 36}>
+                      {step.title}
+                    </text>
+                    <text className="fr4-description fr4-description--desktop" x={copyX} y={y + 54}>
+                      {step.lines.map((line, lineNo) => (
+                        <tspan key={lineNo} x={copyX} dy={lineNo ? 8.5 : 0}>{line}</tspan>
+                      ))}
+                    </text>
+                    <text className="fr4-description fr4-description--mobile" x={copyX} y={y + 57}>
+                      {step.shortLines.map((line, lineNo) => (
+                        <tspan key={lineNo} x={copyX} dy={lineNo ? 14.5 : 0}>{line}</tspan>
+                      ))}
+                    </text>
+                  </g>
                 </g>
-                <path className="fr4-selected-border" d={geometry} fill="none"
-                  stroke="#fff" strokeWidth="3" />
-                <line className="fr4-divider" x1={left ? 197 : 428} x2={left ? 197 : 428}
-                  y1={y + 10} y2={y + 82} />
-                <text className="fr4-number" x={left ? 118 : 447} y={y + 64}>
-                  {step.number}
-                </text>
-                <text className="fr4-title" x={left ? 305 : 185} y={y + 36}>
-                  {step.title}
-                </text>
-                <text className="fr4-description" x={copyX} y={y + 54}>
-                  {step.lines.map((line, lineNo) => (
-                    <tspan key={lineNo} x={copyX} dy={lineNo ? 8.5 : 0}>{line}</tspan>
-                  ))}
-                </text>
               </g>
             );
           })}
@@ -149,6 +189,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
                 width: percent(left ? 60 : 61),
                 height: percent(60),
                 color: step.iconColor,
+                '--fr4-icon-delay': (index * 190 + 825) + 'ms',
               }}
               aria-hidden="true">
               <Icon />
@@ -166,6 +207,8 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
                 ref={node => { buttons.current[index] = node; }}
                 aria-label={'Bước ' + step.number + '. ' + step.accessibleTitle + '. ' + step.description}
                 aria-pressed={selected === index}
+              onFocus={() => setFocused(index)}
+              onBlur={() => setFocused(current => current === index ? null : current)}
                 onClick={() => setSelected(current => current === index ? null : index)}
                 onPointerEnter={event => {
                   if (event.pointerType !== 'touch') setHovered(index);

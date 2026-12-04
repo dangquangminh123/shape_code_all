@@ -26,8 +26,6 @@
 .fr4-title{font-size:23px;font-weight:700;letter-spacing:-.4px;}
 .fr4-description{font-size:7.7px;font-weight:400;fill-opacity:.94;}
 .fr4-divider{stroke:#fff;stroke-width:3px;stroke-opacity:.78;}
-.fr4-selected-border{opacity:0;transition:opacity .18s ease;}
-.fr4-row.is-active .fr4-selected-border{opacity:.52;}
 .fr4-roll-glimmer{animation:fr4-shimmer 6.5s ease-in-out infinite;}
 .fr4-row--right .fr4-roll-glimmer{animation-delay:1.8s}
 .fr4-icon {
@@ -48,7 +46,6 @@
   animation:fr4-coin 4.1s ease-in-out infinite;
 }
 .fr4-icon--evaluate svg{animation:fr4-search 4.8s ease-in-out infinite;}
-.fr4-icon.is-active svg{animation-play-state:paused;transform:scale(1.12);}
 .fr4-interactions{position:absolute;inset:0;z-index:3;list-style:none;padding:0;margin:0;pointer-events:none;}
 .fr4-interaction{position:absolute;pointer-events:none;}
 .fr4-button {
@@ -74,4 +71,54 @@
   .fr4-module *,.fr4-module *::before,.fr4-module *::after{
     animation:none!important;transition:none!important;
   }
+}
+
+
+/* FR4 2026-12: Roll-to-unfurl motion — preserve exact original SVG paths.
+   Clip reveals paper BEHIND the moving cylinder. Hover never moves geometry. */
+.fr4-row,.fr4-row--right { animation:none; }
+.fr4-surface { transition: filter 240ms ease; }
+.fr4-row.is-active .fr4-surface { filter:brightness(1.15) saturate(1.07); }
+.fr4-row.is-active .fr4-printed { filter:drop-shadow(0 0 1.1px rgba(255,255,255,.68)); }
+.fr4-printed { transition:filter 240ms ease; }
+.fr4-reveal-window,.fr4-cylinder { will-change:transform; }
+.fr4-module.is-unfolded .fr4-reveal-window--left {
+  animation:fr4-sheet-from-right 1120ms cubic-bezier(.19,.75,.27,1) both;
+  animation-delay:var(--fr4-delay,0ms);
+}
+.fr4-module.is-unfolded .fr4-reveal-window--right {
+  animation:fr4-sheet-from-left 1120ms cubic-bezier(.19,.75,.27,1) both;
+  animation-delay:var(--fr4-delay,0ms);
+}
+.fr4-module.is-unfolded .fr4-row--left .fr4-cylinder {
+  animation:fr4-roll-go-left 1120ms cubic-bezier(.19,.75,.27,1) both;
+  animation-delay:var(--fr4-delay,0ms);
+}
+.fr4-module.is-unfolded .fr4-row--right .fr4-cylinder {
+  animation:fr4-roll-go-right 1120ms cubic-bezier(.19,.75,.27,1) both;
+  animation-delay:var(--fr4-delay,0ms);
+}
+.fr4-icon { transition:filter 240ms ease; }
+.fr4-module.is-unfolded .fr4-icon {
+  animation:fr4-icon-after-paper 290ms ease-out both;
+  animation-delay:var(--fr4-icon-delay,825ms);
+}
+.fr4-icon.is-active { filter:brightness(1.2) saturate(1.07); }
+.fr4-icon.is-active svg { animation-play-state:paused;transform:none; }
+.fr4-button:focus-visible { outline:2px dashed rgba(34,58,70,.85);outline-offset:-2px;background:transparent; }
+.fr4-description { font-size:8.5px;fill-opacity:.98; }
+.fr4-description--mobile { display:none; }
+@keyframes fr4-sheet-from-right {from{transform:translateX(515px)}to{transform:translateX(0)}}
+@keyframes fr4-sheet-from-left {from{transform:translateX(-515px)}to{transform:translateX(0)}}
+@keyframes fr4-roll-go-left {from{transform:translateX(471px)}to{transform:translateX(0)}}
+@keyframes fr4-roll-go-right {from{transform:translateX(-471px)}to{transform:translateX(0)}}
+@keyframes fr4-icon-after-paper {from{opacity:0}to{opacity:.98}}
+@media (max-width:520px) {
+  .fr4-description--desktop{display:none}
+  .fr4-description--mobile{display:block;font-size:14px}
+  .fr4-title{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .fr4-module *,.fr4-module *::before,.fr4-module *::after {animation:none!important;transition:none!important}
+  .fr4-reveal-window,.fr4-cylinder {transform:none!important}
 }
