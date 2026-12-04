@@ -139,7 +139,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
             return (
               <g key={step.id}
                 className={'fr4-row fr4-row--' + step.side + (active === index ? ' is-active' : '')}
-                style={{ '--fr4-delay': (index * 125) + 'ms' } as MotionStyle}>
+                style={{ '--fr4-delay': (index * 190) + 'ms' } as MotionStyle}>
 
                 <g className="fr4-surface">
                   <g className="fr4-paper" filter={'url(#' + shadow + ')'}>
@@ -190,7 +190,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
                 height: percent(60),
                 color: step.iconColor,
                 '--fr4-icon-delay': (index * 190 + 825) + 'ms',
-              }}
+              } as MotionStyle}
               aria-hidden="true">
               <Icon />
             </span>
@@ -207,8 +207,8 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
                 ref={node => { buttons.current[index] = node; }}
                 aria-label={'Bước ' + step.number + '. ' + step.accessibleTitle + '. ' + step.description}
                 aria-pressed={selected === index}
-              onFocus={() => setFocused(index)}
-              onBlur={() => setFocused(current => current === index ? null : current)}
+                onFocus={() => setFocused(index)}
+                onBlur={() => setFocused(current => current === index ? null : current)}
                 onClick={() => setSelected(current => current === index ? null : index)}
                 onPointerEnter={event => {
                   if (event.pointerType !== 'touch') setHovered(index);

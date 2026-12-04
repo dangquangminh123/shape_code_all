@@ -56,7 +56,7 @@ export const FR4_STEPS: readonly Fr4Step[] = [
     iconColor: '#e92c49', icon: FaGear,
   },
   {
-    id: 'grow', number: '03', title: 'Tăng trưởng bền vững',
+    id: 'grow', number: '03', title: 'Tăng trưởng',
     accessibleTitle: 'Tăng trưởng bền vững',
     description: 'Theo dõi tài chính và đo lường hiệu quả.',
     lines: [
