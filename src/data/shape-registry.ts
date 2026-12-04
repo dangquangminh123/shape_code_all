@@ -21,6 +21,22 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'jar6-business-infographic',
+    prefix: 'jar6',
+    name: 'JAR6 — Business Infographics',
+    vietnameseTitle: 'Lọ bạc 3 × 2 với sáu bước kinh doanh',
+    description: 'Một lọ kim loại ở giữa với lưới 6 ô màu 3 cột × 2 hàng, 6 React Icons nét mảnh, tiêu đề phía trên và 6 mô tả nằm ngang phía dưới. Giữ bố cục gốc trên iPhone 7 Plus, animation riêng và nền trắng.',
+    status: 'ready',
+    route: '/shapes/jar6-business-infographic',
+    publicSvgFolder: 'public/assets/shapes/jar6-business-infographic/',
+    componentSourceFolder: 'src/components/shapes/jar6-business-infographic/',
+    assets: [
+      { role: 'Khối lọ bạc tham chiếu', level: 1, prefixedFileName: 'jar6-glass-reference.svg', dimensions: 'viewBox: 0 0 490 490', description: 'Hình học tham chiếu cho thân lọ và đáy bo tròn.' },
+      { role: 'Nắp kim loại tham chiếu', level: 2, prefixedFileName: 'jar6-cap-reference.svg', dimensions: 'viewBox: 0 0 490 490', description: 'Hình học tham chiếu cho nắp và cổ lọ.' },
+    ],
+  },
+
+  {
     id: 'step-stack-demo',
     prefix: 'ssd',
     name: 'Step Stack Demo',

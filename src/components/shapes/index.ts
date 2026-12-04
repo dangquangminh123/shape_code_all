@@ -42,3 +42,5 @@ export * from './cs5-cylinder-steps/cs5-cylinder-steps.config';
 export { default as Cd10CosmeticDuo } from './cd10-cosmetic-duo/Cd10CosmeticDuo';
 export type { Cd10CosmeticDuoProps } from './cd10-cosmetic-duo/Cd10CosmeticDuo';
 export * from './cd10-cosmetic-duo/cd10-cosmetic-duo.config';
+
+export { default as Jar6BusinessInfographic } from './jar6-business-infographic/Jar6BusinessInfographic';

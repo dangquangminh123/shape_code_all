@@ -1,3 +1,4 @@
+import Jar6BusinessInfographic from '@/components/shapes/jar6-business-infographic/Jar6BusinessInfographic';
 import StepStackDemo from '@/components/shapes/step-stack-demo/StepStackDemo';
 import Ar5ArrowRibbonSection from '@/components/shapes/ar5-arrow-ribbon/Ar5ArrowRibbonSection';
 import Hfr6HeartwheelSection from '@/components/shapes/hfr6-heartwheel/Hfr6HeartwheelSection';
@@ -72,6 +73,7 @@ export default function HomePage() {
       <Hb4HangerBanners />
       <Cs5CylinderSteps />
       <Cd10CosmeticDuo />
+      <Jar6BusinessInfographic />
     </>
   );
 }
