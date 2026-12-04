@@ -7,14 +7,10 @@ import './rc4-rolled-arrows.css';
 type MotionStyle = CSSProperties & { '--rc4-delay'?: string };
 const pct = (n: number) => (n / 10) + '%';
 
-function paper(y: number) {
-  return 'M233 ' + y + ' H758 L800 ' + (y + 53) + ' L758 ' + (y + 106)
-    + ' H180 V' + (y + 44) + ' Q180 ' + y + ' 233 ' + y + ' Z';
-}
-function cylinder(y: number) {
-  return 'M180 ' + (y + 42) + ' C180 ' + (y + 12) + ' 201 ' + y + ' 237 ' + y
-    + ' H257 V' + (y + 139) + ' C212 ' + (y + 134) + ' 180 ' + (y + 147)
-    + ' 180 ' + (y + 148) + ' Z';
+// The moving edge of the printed face curves down to meet the silver return.
+function sheetWindow(y: number) {
+  return `M180 ${y + 147} V${y + 42} C180 ${y + 12} 201 ${y} 237 ${y}
+    H802 V${y + 106} H257 C206 ${y + 106} 180 ${y + 120} 180 ${y + 147} Z`;
 }
 function silver(y: number) {
   return 'M180 ' + (y + 147) + ' C180 ' + (y + 119) + ' 206 ' + (y + 105) + ' 257 ' + (y + 105)
@@ -107,7 +103,7 @@ export default function Rc4RolledArrows({ className = '' }: Rc4RolledArrowsProps
                   <stop offset="0" stopColor={step.colors.bright} />
                   <stop offset=".2" stopColor={step.colors.gleam} />
                   <stop offset=".52" stopColor={step.colors.base} />
-                  <stop offset="1" stopColor={step.colors.dark} />
+                  <stop offset="1" stopColor={step.colors.base} stopOpacity="0" />
                 </linearGradient>
                 <linearGradient id={'rc4-back-' + uid + '-' + index} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stopColor={step.colors.dark} />
@@ -115,11 +111,12 @@ export default function Rc4RolledArrows({ className = '' }: Rc4RolledArrowsProps
                   <stop offset="1" stopColor={step.colors.dark} />
                 </linearGradient>
                 <clipPath id={'rc4-window-' + uid + '-' + index} clipPathUnits="userSpaceOnUse">
-                  <rect className="rc4-paper-window" x="179" y={step.y - 3} width="623" height="114"
+                  <path className="rc4-roll-motion" d={sheetWindow(step.y)}
                     style={{ '--rc4-delay': (index * 215) + 'ms' } as MotionStyle} />
                 </clipPath>
-                <clipPath id={'rc4-roll-clip-' + uid + '-' + index} clipPathUnits="userSpaceOnUse">
-                  <path d={cylinder(step.y)} />
+                <clipPath id={'rc4-arrow-' + uid + '-' + index} clipPathUnits="userSpaceOnUse">
+                  <path d={`M180 ${step.y} H758 L800 ${step.y + 53} L758 ${step.y + 106}
+                    V${step.y + 148} H180 Z`} />
                 </clipPath>
               </Fragment>
             ))}
@@ -134,53 +131,48 @@ export default function Rc4RolledArrows({ className = '' }: Rc4RolledArrowsProps
                 style={{ '--rc4-delay': delay } as MotionStyle}>
                 <ellipse cx="476" cy={step.y + 169} rx="291" ry="21" fill="#4c4c4c" opacity=".15"
                   filter={'url(#rc4-shadow-' + uid + ')'} />
-                <g className="rc4-visual">
-                  <g className="rc4-unrolling-paper" clipPath={clipUrl}>
-                    <path d={paper(step.y)}
-                      fill={'url(#rc4-paper-' + uid + '-' + index + ')'}
-                      filter={'url(#rc4-drop-' + uid + ')'} />
-                    <g className="rc4-print">
-                      <text className="rc4-letter" x="267" y={step.y + 65} textAnchor="middle">
-                        {step.letter}
-                      </text>
-                      <text className="rc4-subtitle" x="229" y={step.y + 88}>
-                        {step.subtitle}
-                      </text>
-                      <text className="rc4-title" x="383" y={step.y + 33}>
-                        {step.title}
-                      </text>
-                      <path className="rc4-rule" d={'M383 ' + (step.y + 44) + ' H661'} />
-                      <text className="rc4-description rc4-description--desktop" x="383" y={step.y + 62}>
-                        {step.lines.map((line, lineIndex) => (
-                          <tspan key={lineIndex} x="383" dy={lineIndex ? 14 : 0}>{line}</tspan>
-                        ))}
-                      </text>
-                      <text className="rc4-description rc4-description--mobile" x="383" y={step.y + 68}>
-                        {step.shortLines.map((line, lineIndex) => (
-                          <tspan key={lineIndex} x="383" dy={lineIndex ? 22 : 0}>{line}</tspan>
-                        ))}
-                      </text>
-                      <g className="rc4-icon" transform={'translate(695 ' + (step.y + 32) + ')'}>
-                        <Icon size={43} color="#fff" aria-hidden="true" />
+                <g filter={'url(#rc4-drop-' + uid + ')'}>
+                  <g className="rc4-visual">
+                    <g className="rc4-roll-motion">
+                      <path d={`M256 ${step.y + 104} H355 V${step.y + 159} H256 Z`}
+                        fill={'url(#rc4-back-' + uid + '-' + index + ')'} />
+                      <path d={silver(step.y)} fill={'url(#rc4-silver-' + uid + ')'} />
+                      <path d={`M257 ${step.y + 136} H315`} stroke="#e8e8e8"
+                        strokeWidth="1.8" fill="none" strokeOpacity=".65" />
+                    </g>
+                    <g clipPath={'url(#rc4-arrow-' + uid + '-' + index + ')'}>
+                      <g clipPath={clipUrl}>
+                        <rect x="180" y={step.y} width="620" height="148"
+                          fill={'url(#rc4-paper-' + uid + '-' + index + ')'} />
+                        <rect className="rc4-roll-motion" x="180" y={step.y} width="88" height="148"
+                          fill={'url(#rc4-roll-' + uid + '-' + index + ')'} />
+                        <g className="rc4-print">
+                          <text className="rc4-letter" x="267" y={step.y + 65} textAnchor="middle">
+                            {step.letter}
+                          </text>
+                          <text className="rc4-subtitle" x="229" y={step.y + 88}>
+                            {step.subtitle}
+                          </text>
+                          <text className="rc4-title" x="383" y={step.y + 33}>
+                            {step.title}
+                          </text>
+                          <path className="rc4-rule" d={'M383 ' + (step.y + 44) + ' H661'} />
+                          <text className="rc4-description rc4-description--desktop" x="383" y={step.y + 62}>
+                            {step.lines.map((line, lineIndex) => (
+                              <tspan key={lineIndex} x="383" dy={lineIndex ? 14 : 0}>{line}</tspan>
+                            ))}
+                          </text>
+                          <text className="rc4-description rc4-description--mobile" x="383" y={step.y + 68}>
+                            {step.shortLines.map((line, lineIndex) => (
+                              <tspan key={lineIndex} x="383" dy={lineIndex ? 22 : 0}>{line}</tspan>
+                            ))}
+                          </text>
+                          <g className="rc4-icon" transform={'translate(695 ' + (step.y + 32) + ')'}>
+                            <Icon size={43} color="#fff" aria-hidden="true" />
+                          </g>
+                        </g>
                       </g>
                     </g>
-                  </g>
-                  <g className="rc4-rolling-cylinder"
-                    style={{ '--rc4-delay': delay } as MotionStyle}>
-                    <path d={'M256 ' + (step.y + 105) + ' H355 V' + (step.y + 159)
-                      + ' H256 Z'} fill={'url(#rc4-back-' + uid + '-' + index + ')'} />
-                    <path d={cylinder(step.y)}
-                      fill={'url(#rc4-roll-' + uid + '-' + index + ')'} />
-                    <g clipPath={'url(#rc4-roll-clip-' + uid + '-' + index + ')'}>
-                      <path className="rc4-roll-shine" d={'M198 ' + (step.y + 12)
-                        + ' V' + (step.y + 151)}
-                        fill="none" stroke="#fff" strokeWidth="18" strokeOpacity=".20" />
-                    </g>
-                    <path className="rc4-silver-curl" d={silver(step.y)}
-                      fill={'url(#rc4-silver-' + uid + ')'}
-                      filter={'url(#rc4-drop-' + uid + ')'} />
-                    <path d={'M256 ' + (step.y + 136) + ' H315'} stroke="#e8e8e8"
-                      strokeWidth="1.8" fill="none" strokeOpacity=".65" />
                   </g>
                 </g>
               </g>

@@ -19,24 +19,18 @@
 .rc4-description--mobile{display:none}
 .rc4-rule{stroke:#fff;stroke-width:2;stroke-opacity:.96;fill:none}
 .rc4-icon svg{display:block;width:43px;height:43px}
-.rc4-rolling-cylinder,.rc4-paper-window{will-change:transform}
-.rc4-module.is-visible .rc4-paper-window{
-  animation:rc4-unfurl-left 1250ms cubic-bezier(.2,.72,.26,1) both;
-  animation-delay:var(--rc4-delay,0ms)}
-.rc4-module.is-visible .rc4-rolling-cylinder{
-  animation:rc4-roller-left 1250ms cubic-bezier(.2,.72,.26,1) both;
-  animation-delay:var(--rc4-delay,0ms)}
-.rc4-module.is-visible .rc4-roll-shine{
-  animation:rc4-spinning-gleam 1250ms ease-in-out both;
-  animation-delay:var(--rc4-delay,0ms)}
-@keyframes rc4-unfurl-left{from{transform:translateX(635px)}to{transform:translateX(0)}}
-@keyframes rc4-roller-left{from{transform:translateX(540px)}to{transform:translateX(0)}}
-@keyframes rc4-spinning-gleam{
-  0%{transform:translateX(-21px);stroke-opacity:.06}
-  24%{transform:translateX(23px);stroke-opacity:.35}
-  49%{transform:translateX(-15px);stroke-opacity:.13}
-  76%{transform:translateX(25px);stroke-opacity:.34}
-  100%{transform:translateX(0);stroke-opacity:.20}
+/* The return, the sheet edge and its highlight travel around the same fold. */
+.rc4-roll-motion {
+  transform-box: view-box;
+  transform-origin: 180px 0;
+}
+.rc4-module.is-visible .rc4-roll-motion {
+  animation: rc4-unfurl-left 1250ms cubic-bezier(.2,.72,.26,1) both;
+  animation-delay: var(--rc4-delay, 0ms);
+}
+@keyframes rc4-unfurl-left {
+  from { transform: translateX(540px) scaleX(.42); }
+  to { transform: none; }
 }
 .rc4-hit-list{position:absolute;inset:0;z-index:5;margin:0;padding:0;list-style:none;pointer-events:none}
 .rc4-hit{position:absolute;pointer-events:none;min-width:0;min-height:0}
@@ -61,5 +55,4 @@
 @media(prefers-reduced-motion:reduce){
   .rc4-module *,.rc4-module *::before,.rc4-module *::after{
     animation:none!important;transition:none!important}
-  .rc4-rolling-cylinder,.rc4-paper-window,.rc4-roll-shine{transform:none!important}
 }
