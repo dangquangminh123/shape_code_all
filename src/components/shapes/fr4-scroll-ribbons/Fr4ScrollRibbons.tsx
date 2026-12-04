@@ -158,7 +158,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
                     <text className="fr4-number" x={left ? 118 : 447} y={y + 64}>
                       {step.number}
                     </text>
-                    <text className="fr4-title" x={left ? 305 : 185} y={y + 36}>
+                    <text className="fr4-title" x={left ? 305 : copyX} y={y + 36}>
                       {step.title}
                     </text>
                     <text className="fr4-description fr4-description--desktop" x={copyX} y={y + 54}>
