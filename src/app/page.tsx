@@ -32,6 +32,7 @@ import Co3CubeOptions from '@/components/shapes/co3-cube-options/Co3CubeOptions'
 import Kc3KnowledgeCapture from '@/components/shapes/kc3-knowledge-capture/Kc3KnowledgeCapture';
 import Hb4HangerBanners from '@/components/shapes/hb4-hanger-banners/Hb4HangerBanners';
 import Cs5CylinderSteps from '@/components/shapes/cs5-cylinder-steps/Cs5CylinderSteps';
+import Cd10CosmeticDuo from '@/components/shapes/cd10-cosmetic-duo/Cd10CosmeticDuo';
 
 export default function HomePage() {
   return (
@@ -70,6 +71,7 @@ export default function HomePage() {
       <Kc3KnowledgeCapture />
       <Hb4HangerBanners />
       <Cs5CylinderSteps />
+      <Cd10CosmeticDuo />
     </>
   );
 }

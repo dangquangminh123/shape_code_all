@@ -39,3 +39,6 @@ export * from './hb4-hanger-banners/hb4-hanger-banners.config';
 export { default as Cs5CylinderSteps } from './cs5-cylinder-steps/Cs5CylinderSteps';
 export type { Cs5CylinderStepsProps } from './cs5-cylinder-steps/Cs5CylinderSteps';
 export * from './cs5-cylinder-steps/cs5-cylinder-steps.config';
+export { default as Cd10CosmeticDuo } from './cd10-cosmetic-duo/Cd10CosmeticDuo';
+export type { Cd10CosmeticDuoProps } from './cd10-cosmetic-duo/Cd10CosmeticDuo';
+export * from './cd10-cosmetic-duo/cd10-cosmetic-duo.config';

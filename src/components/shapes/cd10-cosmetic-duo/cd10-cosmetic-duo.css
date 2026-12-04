@@ -1,0 +1,616 @@
+/* ==========================================================================
+   CD10 — Cosmetic Pump Bottle (6 Steps) & Squeeze Tube (4 Steps) Duo (Shape 7)
+   17 SVG CSS masks preserving every original Bezier curve & rib from shape 7.
+   Proportional container units guarantee flawless layout on 320px / 414px / 1440px.
+   ========================================================================== */
+
+.cd10-module,
+.cd10-module *,
+.cd10-module *::before,
+.cd10-module *::after {
+  box-sizing: border-box;
+}
+
+.cd10-module {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(32px, 4.5vw, 64px) clamp(16px, 3vw, 40px) clamp(56px, 6vw, 88px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  isolation: isolate;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-family: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.cd10-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cd10-grid {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.cd10-vessel-col {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Color Themes Shared Across Bottle & Tube Bands
+   ========================================================================== */
+
+.cd10-theme--dark {
+  --cd10-band-bg: linear-gradient(90deg, #32445a 0%, #243346 46%, #0f1722 100%);
+  --cd10-ink: #ffffff;
+  --cd10-sub-ink: rgba(241, 245, 249, 0.88);
+  --cd10-num-ink: #ffffff;
+  --cd10-num-shadow: 0 3px 8px rgba(2, 6, 23, 0.45);
+  --cd10-glow: rgba(30, 58, 95, 0.32);
+}
+
+.cd10-theme--crimson {
+  --cd10-band-bg: linear-gradient(90deg, #f45149 0%, #ea362f 52%, #b61410 100%);
+  --cd10-ink: #ffffff;
+  --cd10-sub-ink: rgba(255, 241, 242, 0.92);
+  --cd10-num-ink: #ffffff;
+  --cd10-num-shadow: 0 3px 8px rgba(127, 29, 29, 0.45);
+  --cd10-glow: rgba(234, 54, 47, 0.34);
+}
+
+.cd10-theme--pearl {
+  --cd10-band-bg: linear-gradient(180deg, #f8fafc 0%, #edf1f7 68%, #cbd2df 100%);
+  --cd10-ink: #1e293b;
+  --cd10-sub-ink: #475569;
+  --cd10-num-ink: #1e293b;
+  --cd10-num-shadow: 0 2px 5px rgba(15, 23, 42, 0.16);
+  --cd10-glow: rgba(100, 116, 139, 0.28);
+}
+
+/* ==========================================================================
+   LEFT VESSEL: Pump Dispenser Bottle (911.2 : 2331.8)
+   ========================================================================== */
+
+.cd10-bottle {
+  --cd10-u: min(calc((50vw - 40px) / 100), 3.8px);
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 911.2 / 2331.8;
+  isolation: isolate;
+  user-select: none;
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.12));
+}
+
+.cd10-bottle__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #c7ccd4 0%, #d5dae1 35%, #b6bcc6 100%);
+  -webkit-mask: var(--cd10-mask-bottle-frame) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-bottle-frame) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Pump Spout + Red Plunger + Dark Dome (shape 1.svg) */
+.cd10-pump-head {
+  position: absolute;
+  left: 3.5%;
+  top: 1.37%;
+  width: 68.4%;
+  height: 15.75%;
+  z-index: 3;
+  transform-origin: 65% 100%;
+  background: linear-gradient(
+    180deg,
+    #252e38 0%,
+    #323e4c 24.5%,
+    #f04248 25.5%,
+    #dc2626 66.5%,
+    #283648 67.5%,
+    #1c2736 100%
+  );
+  -webkit-mask: var(--cd10-mask-pump-head) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-pump-head) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Vertical Ribbed Red Neck Collar (shape 2.svg) */
+.cd10-pump-collar {
+  position: absolute;
+  left: 28.8%;
+  top: 16.4%;
+  width: 47.6%;
+  height: 10.6%;
+  z-index: 4;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.24) 0%,
+      rgba(255, 255, 255, 0.22) 28%,
+      rgba(255, 255, 255, 0) 56%,
+      rgba(15, 23, 42, 0.32) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #ef3b2d 0%,
+      #ef3b2d 5.4%,
+      #bd1910 5.4%,
+      #bd1910 8.6%
+    );
+  -webkit-mask: var(--cd10-mask-pump-collar) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-pump-collar) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cd10-bottle__bands {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.cd10-bottle-step {
+  position: absolute;
+  left: 9.65%;
+  width: 86.84%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  color: var(--cd10-ink);
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Exact calibrated vertical positions matching 7.png 1px scan */
+.cd10-bottle-step--1 {
+  top: 25.68%;
+  height: 14.55%;
+  z-index: 6;
+  --cd10-step-mask: var(--cd10-mask-bottle-b1);
+}
+.cd10-bottle-step--2 {
+  top: 34.42%;
+  height: 15.92%;
+  z-index: 7;
+  --cd10-step-mask: var(--cd10-mask-bottle-b2);
+}
+.cd10-bottle-step--3 {
+  top: 44.01%;
+  height: 17.81%;
+  z-index: 6;
+  --cd10-step-mask: var(--cd10-mask-bottle-b3);
+}
+.cd10-bottle-step--4 {
+  top: 59.08%;
+  height: 13.7%;
+  z-index: 7;
+  --cd10-step-mask: var(--cd10-mask-bottle-b4);
+}
+.cd10-bottle-step--5 {
+  top: 70.03%;
+  height: 14.73%;
+  z-index: 6;
+  --cd10-step-mask: var(--cd10-mask-bottle-b5);
+}
+.cd10-bottle-step--6 {
+  top: 84.42%;
+  height: 14.04%;
+  z-index: 7;
+  --cd10-step-mask: var(--cd10-mask-bottle-b6);
+}
+
+.cd10-bottle-step__paint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--cd10-band-bg);
+  -webkit-mask: var(--cd10-step-mask) center / 100% 100% no-repeat;
+  mask: var(--cd10-step-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cd10-bottle-step:focus-visible,
+.cd10-tube-step:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+  border-radius: 4px;
+  z-index: 14;
+}
+
+.cd10-bottle-step:is(:hover, .is-active),
+.cd10-tube-step:is(:hover, .is-active) {
+  filter: brightness(1.09) drop-shadow(0 6px 14px var(--cd10-glow));
+  z-index: 12;
+}
+
+.cd10-bottle-step.is-selected,
+.cd10-tube-step.is-selected {
+  filter: brightness(1.13) saturate(1.08) drop-shadow(0 8px 18px var(--cd10-glow));
+  z-index: 13;
+}
+
+/* Bold Condensed Numerals 1..6 Seated Precisely at Reference Coordinates */
+.cd10-num {
+  position: absolute;
+  z-index: 4;
+  font-family: Impact, 'Arial Narrow', 'Roboto Condensed', Inter, sans-serif;
+  font-size: calc(15.2 * var(--cd10-u));
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--cd10-num-ink);
+  text-shadow: var(--cd10-num-shadow);
+  pointer-events: none;
+}
+
+.cd10-bottle-step--1 .cd10-bottle-step__num { right: 11%; top: 10%; }
+.cd10-bottle-step--2 .cd10-bottle-step__num { left: 10%; top: 6%; }
+.cd10-bottle-step--3 .cd10-bottle-step__num { right: 8%; top: 18%; }
+.cd10-bottle-step--4 .cd10-bottle-step__num { left: 6%; top: -2%; }
+.cd10-bottle-step--5 .cd10-bottle-step__num { right: 11%; top: 20%; }
+.cd10-bottle-step--6 .cd10-bottle-step__num {
+  left: 6%;
+  top: 14%;
+  text-shadow:
+    3px 3px 0 rgba(120, 15, 15, 0.55),
+    6px 6px 10px rgba(15, 23, 42, 0.35);
+}
+
+/* Bottle Text Blocks Placed Strictly Inside Wide Side of Each Wedge */
+.cd10-copy {
+  position: absolute;
+  z-index: 3;
+  width: 58%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.55 * var(--cd10-u));
+  pointer-events: none;
+}
+
+.cd10-copy--left {
+  left: 5.5%;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.cd10-copy--right {
+  right: 5.5%;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.cd10-bottle-step--1 .cd10-copy { top: 22%; }
+.cd10-bottle-step--2 .cd10-copy { top: 34%; }
+.cd10-bottle-step--3 .cd10-copy { top: 27%; }
+.cd10-bottle-step--4 .cd10-copy { top: 22%; }
+.cd10-bottle-step--5 .cd10-copy { top: 22%; }
+.cd10-bottle-step--6 .cd10-copy { top: 24%; }
+
+.cd10-copy__head {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.9 * var(--cd10-u));
+  max-width: 100%;
+}
+
+.cd10-step-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(2.7 * var(--cd10-u));
+  opacity: 0.95;
+}
+
+.cd10-copy__title {
+  font-size: calc(2.65 * var(--cd10-u));
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cd10-copy__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: calc(2.15 * var(--cd10-u));
+  font-weight: 450;
+  line-height: 1.28;
+  color: var(--cd10-sub-ink);
+}
+
+/* Cylindrical 3D Specular Gloss & Soft Bottom Reflection */
+.cd10-bottle__gloss {
+  position: absolute;
+  left: 9.65%;
+  top: 25.68%;
+  width: 86.84%;
+  height: 72.8%;
+  z-index: 9;
+  pointer-events: none;
+  border-radius: 10% 10% 2% 2% / 5% 5% 1% 1%;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 32%,
+      rgba(255, 255, 255, 0) 33%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 22%,
+      rgba(2, 6, 23, 0) 58%,
+      rgba(2, 6, 23, 0.24) 100%
+    );
+}
+
+.cd10-bottle__reflection {
+  position: absolute;
+  left: 0.5%;
+  top: 100%;
+  width: 99%;
+  height: 7.5%;
+  background: linear-gradient(
+    180deg,
+    rgba(100, 116, 139, 0.34) 0%,
+    rgba(148, 163, 184, 0.12) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   RIGHT VESSEL: Upside-Down Cosmetic Squeeze Tube (1020.6 : 2281.0)
+   ========================================================================== */
+
+.cd10-tube {
+  --cd10-u: min(calc((50vw - 40px) / 100), 4.05px);
+  position: relative;
+  width: min(100%, 405px);
+  aspect-ratio: 1020.6 / 2281.0;
+  isolation: isolate;
+  user-select: none;
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.13));
+}
+
+.cd10-tube__shell {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #25303d 0%, #1b2430 50%, #0f1620 100%);
+  -webkit-mask: var(--cd10-mask-tube-shell) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-tube-shell) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cd10-tube__crimps {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(90deg, #5d7896 0%, #3d5570 50%, #4e6785 100%);
+  -webkit-mask: var(--cd10-mask-tube-crimps) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-tube-crimps) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cd10-tube__bands {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.cd10-tube-step {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  color: var(--cd10-ink);
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Exact calibrated tapered bands matching 7.png 1px scan */
+.cd10-tube-step--1 {
+  left: 4.72%;
+  width: 90.56%;
+  top: 7.65%;
+  height: 18.15%;
+  z-index: 6;
+  --cd10-tube-mask: var(--cd10-mask-tube-b1);
+}
+.cd10-tube-step--2 {
+  left: 7.4%;
+  width: 85.2%;
+  top: 25.98%;
+  height: 24.91%;
+  z-index: 6;
+  --cd10-tube-mask: var(--cd10-mask-tube-b2);
+}
+.cd10-tube-step--3 {
+  left: 9.2%;
+  width: 81.6%;
+  top: 51.07%;
+  height: 16.2%;
+  z-index: 6;
+  --cd10-tube-mask: var(--cd10-mask-tube-b3);
+}
+.cd10-tube-step--4 {
+  left: 11.4%;
+  width: 77.2%;
+  top: 67.62%;
+  height: 14.77%;
+  z-index: 6;
+  --cd10-tube-mask: var(--cd10-mask-tube-b4);
+}
+
+/* Tube Band 2 mimics the crisp white-on-pearl embossed numeral 2 with dark shadow */
+.cd10-tube-step--2 {
+  --cd10-num-ink: #ffffff;
+  --cd10-num-shadow:
+    2px 3px 0 #334155,
+    0 3px 8px rgba(15, 23, 42, 0.28);
+}
+
+.cd10-tube-step__paint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--cd10-band-bg);
+  -webkit-mask: var(--cd10-tube-mask) center / 100% 100% no-repeat;
+  mask: var(--cd10-tube-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cd10-tube-step__num {
+  left: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cd10-tube-copy {
+  position: absolute;
+  left: 26%;
+  right: 6.5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.65 * var(--cd10-u));
+  pointer-events: none;
+}
+
+/* Bottom Brushed-Metal Flip-Top Cap (shape 13 + shape 14) */
+.cd10-tube-cap {
+  position: absolute;
+  left: 13.39%;
+  width: 73.22%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #7f8a99 0%,
+    #a8b3c2 18%,
+    #778394 46%,
+    #46566b 76%,
+    #2b3849 100%
+  );
+}
+
+.cd10-tube-cap--top {
+  top: 82.92%;
+  height: 7.4%;
+  -webkit-mask: var(--cd10-mask-cap-top) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-cap-top) center / 100% 100% no-repeat;
+}
+
+.cd10-tube-cap--bottom {
+  top: 90.82%;
+  height: 7.58%;
+  -webkit-mask: var(--cd10-mask-cap-bottom) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-cap-bottom) center / 100% 100% no-repeat;
+}
+
+.cd10-tube__gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  -webkit-mask: var(--cd10-mask-tube-shell) center / 100% 100% no-repeat;
+  mask: var(--cd10-mask-tube-shell) center / 100% 100% no-repeat;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.06) 36%,
+    rgba(255, 255, 255, 0) 37%
+  );
+}
+
+.cd10-tube__reflection {
+  position: absolute;
+  left: 11.5%;
+  top: 100%;
+  width: 77%;
+  height: 7.5%;
+  background: linear-gradient(
+    180deg,
+    rgba(71, 85, 105, 0.36) 0%,
+    rgba(148, 163, 184, 0.12) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Container Query Precision + Responsive Breakpoints (iPhone 7 Plus 414px, 375px, 320px)
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .cd10-module {
+    padding: 28px 16px 52px;
+  }
+
+  .cd10-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+  }
+
+  .cd10-bottle {
+    --cd10-u: min(calc((100vw - 32px) / 100), 3.7px);
+    width: min(100%, 370px);
+  }
+
+  .cd10-tube {
+    --cd10-u: min(calc((100vw - 32px) / 100), 3.85px);
+    width: min(100%, 385px);
+  }
+}
+
+@supports (container-type: inline-size) {
+  .cd10-bottle,
+  .cd10-tube {
+    container-type: inline-size;
+    --cd10-u: 1cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd10-bottle-step,
+  .cd10-tube-step {
+    transition: none !important;
+  }
+}

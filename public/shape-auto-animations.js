@@ -222,6 +222,15 @@
       track('.cs5-number', 5, 'cs5-number-clarity', 1320, 130, 280),
       track('.cs5-icon', 5, 'cs5-icon-cue', 1420, 130, 280),
     ], idle('.cs5-sleeve-glint', 5, 'cs5-sleeve-glint', 6200)),
+    recipe('cd10-cosmetic-duo', '.cd10-module', 'Pump bottle and squeeze tube settle, nozzle presses, 10 alternating cosmetic bands cascade in', [
+      track('.cd10-bottle', 1, 'cd10-bottle-land', 0, 0, 660),
+      track('.cd10-pump-head', 1, 'cd10-pump-press', 260, 0, 620),
+      track('.cd10-bottle-step', 6, 'cd10-wedge-reveal', 180, 95, 560),
+      track('.cd10-tube', 1, 'cd10-tube-land', 120, 0, 680),
+      track('.cd10-tube-step', 4, 'cd10-tube-fill', 300, 115, 560),
+      track('.cd10-num', 10, 'pop', 420, 65, 460),
+      track('.cd10-step-icon', 10, 'pop', 480, 65, 440),
+    ], idle('.cd10-pump-head', 1, 'pump', 4800)),
   ];
 
   // Transform keyframes ADD to the live CSS/attribute transform, not a cached matrix.
@@ -365,6 +374,17 @@
         { transform: 'scale(1.06)', opacity: 1, offset: .45 },
         { transform: identity, opacity: 1 },
       ];
+      // CD10 Cosmetic Bottle & Squeeze Tube Duo (Shape 7)
+      case 'cd10-bottle-land': return move('translateY(24px) scale(.97)', 'translateY(-3px) scale(1.008)');
+      case 'cd10-pump-press': return [
+        { transform: 'translateY(-12px)', opacity: 0 },
+        { transform: 'translateY(4px)', opacity: 1, offset: .58 },
+        { transform: 'translateY(-1.5px)', opacity: 1, offset: .82 },
+        { transform: identity, opacity: 1 },
+      ];
+      case 'cd10-wedge-reveal': return move(`translateX(${index % 2 === 0 ? -14 : 14}px) scale(.98)`, 'scale(1.01)');
+      case 'cd10-tube-land': return move('translateY(-22px) scale(.97)', 'translateY(3px) scale(1.008)');
+      case 'cd10-tube-fill': return move('translateY(-12px) scaleX(.95)', 'translateY(1.5px) scaleX(1.01)');
       // THREE_SHAPES_MOTION_V2 END.
       default: return [{ opacity: 0 }, { opacity: 1 }];
     }

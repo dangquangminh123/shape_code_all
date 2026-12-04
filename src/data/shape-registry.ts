@@ -666,6 +666,25 @@ export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
     ],
   },
   {
+    id: 'cd10-cosmetic-duo',
+    prefix: 'cd10',
+    name: 'CD10 — Cosmetic Bottle & Squeeze Tube Duo',
+    vietnameseTitle: 'Bộ đôi chai vòi nhấn 6 dải chéo & tuýp mỹ phẩm 4 bước',
+    description:
+      'Bố cục song đôi gồm chai vòi nhấn khung viền bạc chia 6 dải vát chéo so le (1–6) và tuýp mỹ phẩm dập gân nắp bật kim loại chia 4 tầng (1–4) dùng 17 lớp CSS SVG mask nguyên bản từ thư mục shape 7.',
+    status: 'ready',
+    route: '/shapes/cd10-cosmetic-duo',
+    publicSvgFolder: 'public/assets/shapes/cd10-cosmetic-duo/',
+    componentSourceFolder: 'src/components/shapes/cd10-cosmetic-duo/',
+    assets: [
+      { role: 'Khung chai vòi nhấn', level: 1, prefixedFileName: 'cd10-bottle-frame-mask.svg', dimensions: 'viewBox: 1544.4 84.1 911.2 2331.8', description: 'Đường bao toàn bộ chai vòi nhấn từ shape chai.svg gốc.' },
+      { role: 'Vòi nhấn & cổ sọc', level: 2, prefixedFileName: 'cd10-pump-head-mask.svg', dimensions: 'viewBox: 602.5 497.0 2643.1 1542.6', description: 'Đầu vòi nhấn, ty bơm và cổ vặn sọc từ shape 1..2.svg gốc.' },
+      { role: '6 dải chéo thân chai', level: 3, prefixedFileName: 'cd10-bottle-band-01-mask.svg', dimensions: 'viewBox: 243.3 521.7 3247.4 1456.4', description: 'Sáu mảng vát chéo so le từ shape 3..8.svg gốc.' },
+      { role: 'Thân tuýp & 26 gân dập', level: 4, prefixedFileName: 'cd10-tube-shell-mask.svg', dimensions: 'viewBox: 1489.5 109.5 1020.6 2281.0', description: 'Thân tuýp thuôn dần và 26 đường gân đáy từ shape chai x2.svg gốc.' },
+      { role: '4 tầng tuýp & nắp bật 2 mảnh', level: 5, prefixedFileName: 'cd10-tube-band-01-mask.svg', dimensions: 'viewBox: 331.8 500.1 3336.6 1499.8', description: 'Bốn khoang nội dung và nắp bật lõm bán nguyệt từ shape 9..14.svg gốc.' },
+    ],
+  },
+  {
     id: 'phase-shape-demo',
     prefix: 'psd',
     name: 'Phase Shape Demo',
