@@ -1,0 +1,77 @@
+/* FR4 shape 35 — vector-faithful 626px square composition on white. */
+.fr4-module,.fr4-module *, .fr4-module *::before,.fr4-module *::after { box-sizing:border-box; }
+.fr4-module {
+  width:100%; min-width:0; overflow:hidden; isolation:isolate;
+  background:#fff; color:#fff;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+.fr4-visually-hidden {
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.fr4-stage {
+  position:relative;width:100%;max-width:980px;aspect-ratio:1 / 1;
+  margin:0 auto;overflow:hidden;isolation:isolate;background:#fff;
+  -webkit-tap-highlight-color:transparent;
+}
+.fr4-svg {position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+.fr4-row {
+  animation:fr4-enter-left .8s cubic-bezier(.2,.78,.2,1) both;
+  animation-delay:var(--fr4-delay,0ms);
+}
+.fr4-row--right{animation-name:fr4-enter-right}
+.fr4-number,.fr4-title,.fr4-description{fill:#fff;font-family:Arial,Helvetica,sans-serif;}
+.fr4-number{font-size:50px;font-weight:800;letter-spacing:-1px;}
+.fr4-title{font-size:23px;font-weight:700;letter-spacing:-.4px;}
+.fr4-description{font-size:7.7px;font-weight:400;fill-opacity:.94;}
+.fr4-divider{stroke:#fff;stroke-width:3px;stroke-opacity:.78;}
+.fr4-selected-border{opacity:0;transition:opacity .18s ease;}
+.fr4-row.is-active .fr4-selected-border{opacity:.52;}
+.fr4-roll-glimmer{animation:fr4-shimmer 6.5s ease-in-out infinite;}
+.fr4-row--right .fr4-roll-glimmer{animation-delay:1.8s}
+.fr4-icon {
+  position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;animation:fr4-icon-reveal .75s both;opacity:.98;
+}
+.fr4-icon svg {
+  display:block;width:76%;height:76%;transition:transform .25s ease;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.055));
+}
+.fr4-icon--discover svg{animation:fr4-speech 4.2s ease-in-out infinite;}
+.fr4-icon--organize svg{animation:fr4-gear 18s linear infinite;}
+.fr4-icon--grow::before {
+  content:'';position:absolute;width:92%;height:92%;border-radius:50%;background:#31ad00;
+}
+.fr4-icon--grow svg {
+  position:relative;z-index:1;width:48%;height:58%;color:#b2e590;
+  animation:fr4-coin 4.1s ease-in-out infinite;
+}
+.fr4-icon--evaluate svg{animation:fr4-search 4.8s ease-in-out infinite;}
+.fr4-icon.is-active svg{animation-play-state:paused;transform:scale(1.12);}
+.fr4-interactions{position:absolute;inset:0;z-index:3;list-style:none;padding:0;margin:0;pointer-events:none;}
+.fr4-interaction{position:absolute;pointer-events:none;}
+.fr4-button {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  margin:0;padding:0;border:0;border-radius:4px;appearance:none;-webkit-appearance:none;
+  color:transparent;background:transparent;cursor:pointer;pointer-events:auto;font:inherit;
+}
+.fr4-button:focus{outline:none}
+.fr4-button:focus-visible{outline:3px solid #293f53;outline-offset:-3px;background:rgba(255,255,255,.06);}
+@keyframes fr4-enter-left{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fr4-enter-right{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fr4-icon-reveal{from{opacity:0;transform:translateY(9px) scale(.91)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fr4-shimmer{0%,100%{opacity:.5}50%{opacity:.9}}
+@keyframes fr4-speech{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes fr4-gear{to{transform:rotate(360deg)}}
+@keyframes fr4-coin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+@keyframes fr4-search{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+/* Safari iOS 15 including iPhone 7 Plus: proportional viewBox + percentage hit zones.
+   No container queries, forced min-width or mobile reflow. */
+@media(max-width:414px){.fr4-stage{max-width:100%}.fr4-button:focus-visible{outline-width:2px}}
+@supports not (aspect-ratio:1 / 1){.fr4-stage{height:0;padding-bottom:100%}}
+@media(prefers-reduced-motion:reduce){
+  .fr4-module *,.fr4-module *::before,.fr4-module *::after{
+    animation:none!important;transition:none!important;
+  }
+}

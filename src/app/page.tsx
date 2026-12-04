@@ -1,3 +1,4 @@
+import Fr4ScrollRibbons from '@/components/shapes/fr4-scroll-ribbons/Fr4ScrollRibbons';
 import Jar6BusinessInfographic from '@/components/shapes/jar6-business-infographic/Jar6BusinessInfographic';
 import StepStackDemo from '@/components/shapes/step-stack-demo/StepStackDemo';
 import Ar5ArrowRibbonSection from '@/components/shapes/ar5-arrow-ribbon/Ar5ArrowRibbonSection';
@@ -74,6 +75,7 @@ export default function HomePage() {
       <Cs5CylinderSteps />
       <Cd10CosmeticDuo />
       <Jar6BusinessInfographic />
+      <Fr4ScrollRibbons />
     </>
   );
 }

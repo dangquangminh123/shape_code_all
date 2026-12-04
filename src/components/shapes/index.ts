@@ -44,3 +44,7 @@ export type { Cd10CosmeticDuoProps } from './cd10-cosmetic-duo/Cd10CosmeticDuo';
 export * from './cd10-cosmetic-duo/cd10-cosmetic-duo.config';
 
 export { default as Jar6BusinessInfographic } from './jar6-business-infographic/Jar6BusinessInfographic';
+
+export { default as Fr4ScrollRibbons } from './fr4-scroll-ribbons/Fr4ScrollRibbons';
+export type { Fr4ScrollRibbonsProps } from './fr4-scroll-ribbons/Fr4ScrollRibbons';
+export * from './fr4-scroll-ribbons/fr4-scroll-ribbons.config';

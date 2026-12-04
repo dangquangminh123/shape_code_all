@@ -21,6 +21,25 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'fr4-scroll-ribbons',
+    prefix: 'fr4',
+    name: 'FR4 — Four Scroll Ribbons',
+    vietnameseTitle: 'Bốn dải ribbon cuộn giấy xen kẽ',
+    description: 'Bốn ribbon nằm ngang, hai đầu rãnh V xen kẽ, cuộn giấy trái phải, số 01-04, SVG vector, React Icons và hiệu ứng riêng. Nền trắng, responsive không đổi bố cục.',
+    status: 'ready',
+    route: '/shapes/fr4-scroll-ribbons',
+    publicSvgFolder: 'src/components/shapes/fr4-scroll-ribbons/',
+    componentSourceFolder: 'src/components/shapes/fr4-scroll-ribbons/',
+    assets: [
+      { role: 'SVG inline bốn ribbon và cuộn giấy', level: 1,
+        prefixedFileName: 'Fr4ScrollRibbons.tsx',
+        dimensions: 'viewBox 0 0 626 626',
+        description: 'Đường path SVG vector bốn dải ribbon, bốn cuộn giấy và lớp bóng.'
+      },
+    ],
+  },
+
+  {
     id: 'jar6-business-infographic',
     prefix: 'jar6',
     name: 'JAR6 — Business Infographics',
