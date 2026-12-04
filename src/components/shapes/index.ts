@@ -48,3 +48,7 @@ export { default as Jar6BusinessInfographic } from './jar6-business-infographic/
 export { default as Fr4ScrollRibbons } from './fr4-scroll-ribbons/Fr4ScrollRibbons';
 export type { Fr4ScrollRibbonsProps } from './fr4-scroll-ribbons/Fr4ScrollRibbons';
 export * from './fr4-scroll-ribbons/fr4-scroll-ribbons.config';
+
+export { default as Rc4RolledArrows } from './rc4-rolled-arrows/Rc4RolledArrows';
+export type { Rc4RolledArrowsProps } from './rc4-rolled-arrows/Rc4RolledArrows';
+export * from './rc4-rolled-arrows/rc4-rolled-arrows.config';

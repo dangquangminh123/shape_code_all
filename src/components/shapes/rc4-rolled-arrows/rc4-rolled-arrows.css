@@ -1,0 +1,65 @@
+/* Shape 36 — 1000×1000 geometry. No screenshot/watermark is used. */
+.rc4-module,.rc4-module *,.rc4-module *::before,.rc4-module *::after{box-sizing:border-box}
+.rc4-module{width:100%;min-width:0;background:#fff;color:#fff;isolation:isolate;overflow:hidden;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+.rc4-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;
+  margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;border:0!important}
+.rc4-artboard{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1/1;
+  background:#fff;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.rc4-svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.rc4-visual{transition:filter .23s ease}
+.rc4-row.is-active .rc4-visual{filter:brightness(1.16) saturate(1.07)}
+.rc4-letter,.rc4-subtitle,.rc4-title,.rc4-description{
+  fill:#fff;font-family:Arial,Helvetica,sans-serif}
+.rc4-letter{font-size:69px;font-weight:300;letter-spacing:-1px}
+.rc4-subtitle{font-size:18px}
+.rc4-title{font-size:21px;letter-spacing:-.2px}
+.rc4-description{font-size:12.4px;fill-opacity:.98}
+.rc4-description--mobile{display:none}
+.rc4-rule{stroke:#fff;stroke-width:2;stroke-opacity:.96;fill:none}
+.rc4-icon svg{display:block;width:43px;height:43px}
+.rc4-rolling-cylinder,.rc4-paper-window{will-change:transform}
+.rc4-module.is-visible .rc4-paper-window{
+  animation:rc4-unfurl-left 1250ms cubic-bezier(.2,.72,.26,1) both;
+  animation-delay:var(--rc4-delay,0ms)}
+.rc4-module.is-visible .rc4-rolling-cylinder{
+  animation:rc4-roller-left 1250ms cubic-bezier(.2,.72,.26,1) both;
+  animation-delay:var(--rc4-delay,0ms)}
+.rc4-module.is-visible .rc4-roll-shine{
+  animation:rc4-spinning-gleam 1250ms ease-in-out both;
+  animation-delay:var(--rc4-delay,0ms)}
+@keyframes rc4-unfurl-left{from{transform:translateX(635px)}to{transform:translateX(0)}}
+@keyframes rc4-roller-left{from{transform:translateX(540px)}to{transform:translateX(0)}}
+@keyframes rc4-spinning-gleam{
+  0%{transform:translateX(-21px);stroke-opacity:.06}
+  24%{transform:translateX(23px);stroke-opacity:.35}
+  49%{transform:translateX(-15px);stroke-opacity:.13}
+  76%{transform:translateX(25px);stroke-opacity:.34}
+  100%{transform:translateX(0);stroke-opacity:.20}
+}
+.rc4-hit-list{position:absolute;inset:0;z-index:5;margin:0;padding:0;list-style:none;pointer-events:none}
+.rc4-hit{position:absolute;pointer-events:none;min-width:0;min-height:0}
+.rc4-control{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;padding:0;
+  margin:0;border-radius:0;appearance:none;-webkit-appearance:none;background:transparent;
+  color:transparent;cursor:pointer;pointer-events:auto;font:inherit}
+.rc4-control:focus{outline:0}
+.rc4-control:focus-visible{outline:2px dashed rgba(20,54,75,.85);
+  outline-offset:-2px;background:transparent}
+/* No layout changes on 320/375/414px. Mobile copy uses two shorter,
+   larger lines; icon, letter, band and cylinder never reflow separately. */
+@media(max-width:520px){
+  .rc4-description--desktop{display:none}
+  .rc4-description--mobile{display:block;font-size:19px}
+  .rc4-title{font-size:27px}
+  .rc4-subtitle{font-size:22px}
+  .rc4-rule{stroke-width:2.7}
+}
+@supports not (aspect-ratio:1/1){
+  .rc4-artboard{height:0;padding-bottom:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .rc4-module *,.rc4-module *::before,.rc4-module *::after{
+    animation:none!important;transition:none!important}
+  .rc4-rolling-cylinder,.rc4-paper-window,.rc4-roll-shine{transform:none!important}
+}

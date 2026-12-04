@@ -1,3 +1,4 @@
+import Rc4RolledArrows from '@/components/shapes/rc4-rolled-arrows/Rc4RolledArrows';
 import Fr4ScrollRibbons from '@/components/shapes/fr4-scroll-ribbons/Fr4ScrollRibbons';
 import Jar6BusinessInfographic from '@/components/shapes/jar6-business-infographic/Jar6BusinessInfographic';
 import StepStackDemo from '@/components/shapes/step-stack-demo/StepStackDemo';
@@ -76,6 +77,7 @@ export default function HomePage() {
       <Cd10CosmeticDuo />
       <Jar6BusinessInfographic />
       <Fr4ScrollRibbons />
+      <Rc4RolledArrows />
     </>
   );
 }

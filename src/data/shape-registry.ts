@@ -21,6 +21,24 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'rc4-rolled-arrows',
+    prefix: 'rc4',
+    name: 'RC4 — Rolled Arrow Ribbons',
+    vietnameseTitle: 'Bốn cuộn giấy mũi tên 3D',
+    description: '4 dải mũi tên ngang, 4 cuộn giấy bạc 3D bên trái, chữ A–D, mô tả giữa và React Icons bên phải; animation ống cuộn mở giấy từ phải qua trái, nền trắng, giữ nguyên bố cục trên điện thoại.',
+    status: 'ready',
+    route: '/shapes/rc4-rolled-arrows',
+    publicSvgFolder: 'src/components/shapes/rc4-rolled-arrows/',
+    componentSourceFolder: 'src/components/shapes/rc4-rolled-arrows/',
+    assets: [
+      { role: 'SVG inline mũi tên và ống cuộn',
+        level: 1, prefixedFileName: 'Rc4RolledArrows.tsx',
+        dimensions: 'viewBox: 0 0 1000 1000',
+        description: 'Các path vector SVG, clipPath mở cuộn, silver-gradient, màu cuộn và nội dung' },
+    ],
+  },
+
+  {
     id: 'fr4-scroll-ribbons',
     prefix: 'fr4',
     name: 'FR4 — Four Scroll Ribbons',
