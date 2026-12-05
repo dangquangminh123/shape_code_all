@@ -96,7 +96,6 @@
   aspect-ratio: 911.2 / 2331.8;
   isolation: isolate;
   user-select: none;
-  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.12));
 }
 
 .cd10-bottle__frame {
@@ -112,10 +111,10 @@
 /* Pump Spout + Red Plunger + Dark Dome (shape 1.svg) */
 .cd10-pump-head {
   position: absolute;
-  left: 3.5%;
+  left: 4%;
   top: 1.37%;
-  width: 68.4%;
-  height: 15.75%;
+  width: 70.3%;
+  height: 16.1%;
   z-index: 3;
   transform-origin: 65% 100%;
   background: linear-gradient(
@@ -135,10 +134,10 @@
 /* Vertical Ribbed Red Neck Collar (shape 2.svg) */
 .cd10-pump-collar {
   position: absolute;
-  left: 28.8%;
-  top: 16.4%;
-  width: 47.6%;
-  height: 10.6%;
+  left: 25.4%;
+  top: 15.75%;
+  width: 55.2%;
+  height: 11.75%;
   z-index: 4;
   background:
     linear-gradient(
@@ -166,10 +165,77 @@
   z-index: 5;
 }
 
+/* The printed buttons and their masked artwork use the same bottle coordinates. */
+.cd10-bottle-band,
 .cd10-bottle-step {
   position: absolute;
-  left: 9.65%;
-  width: 86.84%;
+  left: 9.9%;
+  width: 85.8%;
+  top: var(--cd10-band-top);
+  height: var(--cd10-band-height);
+}
+
+.cd10-bottle-band--1 {
+  --cd10-band-top: 25%;
+  --cd10-band-height: 15.42%;
+  --cd10-step-mask: var(--cd10-mask-bottle-b1);
+  --cd10-hit: polygon(0 25%,18% 0,18% 9%,32% 17%,66% 17%,82% 10%,82% 0,100% 25%,100% 63%,0 100%);
+  --cd10-number-x: 70%;
+  --cd10-number-y: 35%;
+}
+.cd10-bottle-band--2 {
+  --cd10-band-top: 34.35%;
+  --cd10-band-height: 15.8%;
+  --cd10-step-mask: var(--cd10-mask-bottle-b2);
+  --cd10-hit: polygon(0 37%,100% 0,100% 100%,0 60%);
+  --cd10-number-x: 27%;
+  --cd10-number-y: 46%;
+}
+.cd10-bottle-band--3 {
+  --cd10-band-top: 43.42%;
+  --cd10-band-height: 18.58%;
+  --cd10-step-mask: var(--cd10-mask-bottle-b3);
+  --cd10-hit: polygon(0 0,100% 36%,100% 84%,0 100%);
+  --cd10-number-x: 84%;
+  --cd10-number-y: 46%;
+}
+.cd10-bottle-band--4 {
+  --cd10-band-top: 58.8%;
+  --cd10-band-height: 14%;
+  --cd10-step-mask: var(--cd10-mask-bottle-b4);
+  --cd10-hit: polygon(0 20%,100% 0,100% 100%,0 76%);
+  --cd10-number-x: 19%;
+  --cd10-number-y: 43%;
+}
+.cd10-bottle-band--5 {
+  --cd10-band-top: 69.65%;
+  --cd10-band-height: 15%;
+  --cd10-step-mask: var(--cd10-mask-bottle-b5);
+  --cd10-hit: polygon(0 0,100% 21%,100% 100%,0 100%);
+  --cd10-number-x: 74%;
+  --cd10-number-y: 57%;
+}
+.cd10-bottle-band--6 {
+  --cd10-band-top: 84.35%;
+  --cd10-band-height: 14.2%;
+  --cd10-step-mask: var(--cd10-mask-bottle-b6);
+  --cd10-hit: inset(0);
+  --cd10-number-x: 15%;
+  --cd10-number-y: 52%;
+}
+
+.cd10-bottle-band {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.1), transparent 24%, transparent 76%, rgba(0,0,0,.1)),
+    var(--cd10-band-bg);
+  -webkit-mask: var(--cd10-step-mask) center / 100% 100% no-repeat;
+  mask: var(--cd10-step-mask) center / 100% 100% no-repeat;
+  transition: filter 180ms ease;
+}
+.cd10-bottle-band.is-active { filter: brightness(1.09); }
+.cd10-bottle-band.is-selected { filter: brightness(1.13) saturate(1.08); }
+
+.cd10-bottle-step {
   padding: 0;
   margin: 0;
   border: 0;
@@ -179,59 +245,22 @@
   color: var(--cd10-ink);
   font: inherit;
   text-align: left;
+  pointer-events: none;
   -webkit-tap-highlight-color: transparent;
-  transition: filter 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-/* Exact calibrated vertical positions matching 7.png 1px scan */
-.cd10-bottle-step--1 {
-  top: 25.68%;
-  height: 14.55%;
-  z-index: 6;
-  --cd10-step-mask: var(--cd10-mask-bottle-b1);
-}
-.cd10-bottle-step--2 {
-  top: 34.42%;
-  height: 15.92%;
-  z-index: 7;
-  --cd10-step-mask: var(--cd10-mask-bottle-b2);
-}
-.cd10-bottle-step--3 {
-  top: 44.01%;
-  height: 17.81%;
-  z-index: 6;
-  --cd10-step-mask: var(--cd10-mask-bottle-b3);
-}
-.cd10-bottle-step--4 {
-  top: 59.08%;
-  height: 13.7%;
-  z-index: 7;
-  --cd10-step-mask: var(--cd10-mask-bottle-b4);
-}
-.cd10-bottle-step--5 {
-  top: 70.03%;
-  height: 14.73%;
-  z-index: 6;
-  --cd10-step-mask: var(--cd10-mask-bottle-b5);
-}
-.cd10-bottle-step--6 {
-  top: 84.42%;
-  height: 14.04%;
-  z-index: 7;
-  --cd10-step-mask: var(--cd10-mask-bottle-b6);
-}
-
-.cd10-bottle-step__paint {
+.cd10-bottle-step::before {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background: var(--cd10-band-bg);
-  -webkit-mask: var(--cd10-step-mask) center / 100% 100% no-repeat;
-  mask: var(--cd10-step-mask) center / 100% 100% no-repeat;
-  pointer-events: none;
+  clip-path: var(--cd10-hit);
+  pointer-events: auto;
+}
+.cd10-bottle-step:focus-visible { outline: none; }
+.cd10-bottle-step:focus-visible .cd10-bottle-step__num {
+  outline: 2px dashed currentColor;
+  outline-offset: 2px;
 }
 
-.cd10-bottle-step:focus-visible,
 .cd10-tube-step:focus-visible {
   outline: 2px solid #0ea5e9;
   outline-offset: 2px;
@@ -239,13 +268,11 @@
   z-index: 14;
 }
 
-.cd10-bottle-step:is(:hover, .is-active),
 .cd10-tube-step:is(:hover, .is-active) {
   filter: brightness(1.09) drop-shadow(0 6px 14px var(--cd10-glow));
   z-index: 12;
 }
 
-.cd10-bottle-step.is-selected,
 .cd10-tube-step.is-selected {
   filter: brightness(1.13) saturate(1.08) drop-shadow(0 8px 18px var(--cd10-glow));
   z-index: 13;
@@ -265,48 +292,30 @@
   pointer-events: none;
 }
 
-.cd10-bottle-step--1 .cd10-bottle-step__num { right: 11%; top: 10%; }
-.cd10-bottle-step--2 .cd10-bottle-step__num { left: 10%; top: 6%; }
-.cd10-bottle-step--3 .cd10-bottle-step__num { right: 8%; top: 18%; }
-.cd10-bottle-step--4 .cd10-bottle-step__num { left: 6%; top: -2%; }
-.cd10-bottle-step--5 .cd10-bottle-step__num { right: 11%; top: 20%; }
-.cd10-bottle-step--6 .cd10-bottle-step__num {
-  left: 6%;
-  top: 14%;
-  text-shadow:
-    3px 3px 0 rgba(120, 15, 15, 0.55),
-    6px 6px 10px rgba(15, 23, 42, 0.35);
+.cd10-bottle-step__num {
+  left: var(--cd10-number-x);
+  top: var(--cd10-number-y);
+  transform: translate(-50%, -50%) scaleX(.78);
+  font-size: calc(30.8 * var(--cd10-u));
+  line-height: 1;
+  pointer-events: auto;
 }
 
-/* Bottle Text Blocks Placed Strictly Inside Wide Side of Each Wedge */
+/* Center the copy in the broad side of each diagonal band. */
 .cd10-copy {
   position: absolute;
   z-index: 3;
-  width: 58%;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 56%;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: calc(0.55 * var(--cd10-u));
-  pointer-events: none;
+  pointer-events: auto;
 }
-
-.cd10-copy--left {
-  left: 5.5%;
-  text-align: left;
-  align-items: flex-start;
-}
-
-.cd10-copy--right {
-  right: 5.5%;
-  text-align: left;
-  align-items: flex-start;
-}
-
-.cd10-bottle-step--1 .cd10-copy { top: 22%; }
-.cd10-bottle-step--2 .cd10-copy { top: 34%; }
-.cd10-bottle-step--3 .cd10-copy { top: 27%; }
-.cd10-bottle-step--4 .cd10-copy { top: 22%; }
-.cd10-bottle-step--5 .cd10-copy { top: 22%; }
-.cd10-bottle-step--6 .cd10-copy { top: 24%; }
+.cd10-copy--left { left: 8.8%; }
+.cd10-copy--right { right: 3%; }
 
 .cd10-copy__head {
   display: inline-flex;
@@ -346,37 +355,14 @@
   color: var(--cd10-sub-ink);
 }
 
-/* Cylindrical 3D Specular Gloss & Soft Bottom Reflection */
-.cd10-bottle__gloss {
-  position: absolute;
-  left: 9.65%;
-  top: 25.68%;
-  width: 86.84%;
-  height: 72.8%;
-  z-index: 9;
-  pointer-events: none;
-  border-radius: 10% 10% 2% 2% / 5% 5% 1% 1%;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.08) 32%,
-      rgba(255, 255, 255, 0) 33%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.04) 22%,
-      rgba(2, 6, 23, 0) 58%,
-      rgba(2, 6, 23, 0.24) 100%
-    );
-}
+.cd10-bottle .cd10-copy__title { font-size: calc(3.05 * var(--cd10-u)); }
+.cd10-bottle .cd10-copy__desc { font-size: calc(2.55 * var(--cd10-u)); }
 
 .cd10-bottle__reflection {
   position: absolute;
-  left: 0.5%;
+  left: 6%;
   top: 100%;
-  width: 99%;
+  width: 93.8%;
   height: 7.5%;
   background: linear-gradient(
     180deg,
@@ -609,7 +595,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cd10-bottle-step,
+  .cd10-bottle-band,
   .cd10-tube-step {
     transition: none !important;
   }

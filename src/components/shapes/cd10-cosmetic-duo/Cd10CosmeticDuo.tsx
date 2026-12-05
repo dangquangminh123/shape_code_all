@@ -102,14 +102,20 @@ export default function Cd10CosmeticDuo({ masks = {}, className = '' }: Cd10Cosm
             ================================================================ */}
         <div className="cd10-vessel-col">
           <div className="cd10-bottle" role="group" aria-label="Chai vòi nhấn 6 bước">
-            <div className="cd10-bottle__frame" aria-hidden="true" />
-            <div className="cd10-pump-head" aria-hidden="true" />
-            <div className="cd10-pump-collar" aria-hidden="true" />
+            <div className="cd10-bottle__frame" aria-hidden="true">
+              <div className="cd10-pump-head" />
+              <div className="cd10-pump-collar" />
+              {CD10_BOTTLE_STEPS.map((step) => (
+                <span
+                  key={step.id}
+                  className={`cd10-bottle-band cd10-bottle-band--${step.band} cd10-theme--${step.theme}${activeIndex === step.globalIndex ? ' is-active' : ''}${selectedIndex === step.globalIndex ? ' is-selected' : ''}`}
+                />
+              ))}
+            </div>
 
             <div className="cd10-bottle__bands">
               {CD10_BOTTLE_STEPS.map((step) => {
                 const Icon = step.icon;
-                const isActive = activeIndex === step.globalIndex;
                 const isSelected = selectedIndex === step.globalIndex;
                 return (
                   <button
@@ -118,7 +124,7 @@ export default function Cd10CosmeticDuo({ masks = {}, className = '' }: Cd10Cosm
                       stepRefs.current[step.globalIndex] = el;
                     }}
                     type="button"
-                    className={`cd10-bottle-step cd10-bottle-step--${step.band} cd10-theme--${step.theme}${isActive ? ' is-active' : ''}${isSelected ? ' is-selected' : ''}`}
+                    className={`cd10-bottle-step cd10-bottle-band--${step.band} cd10-theme--${step.theme}`}
                     aria-pressed={isSelected}
                     aria-label={`Chai vòi nhấn bước ${step.number}. ${step.title}: ${step.description}`}
                     onClick={() => toggleSelect(step.globalIndex)}
@@ -130,7 +136,6 @@ export default function Cd10CosmeticDuo({ masks = {}, className = '' }: Cd10Cosm
                     onBlur={() => setFocusedIndex((prev) => (prev === step.globalIndex ? null : prev))}
                     onKeyDown={(e) => handleKeyDown(e, step.globalIndex)}
                   >
-                    <span className="cd10-bottle-step__paint" aria-hidden="true" />
                     <span className="cd10-num cd10-bottle-step__num" aria-hidden="true">
                       {step.number}
                     </span>
@@ -148,7 +153,6 @@ export default function Cd10CosmeticDuo({ masks = {}, className = '' }: Cd10Cosm
               })}
             </div>
 
-            <div className="cd10-bottle__gloss" aria-hidden="true" />
             <div className="cd10-bottle__reflection" aria-hidden="true" />
           </div>
         </div>
