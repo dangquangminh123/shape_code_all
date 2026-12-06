@@ -1,0 +1,84 @@
+.bc4-section {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 56px) 12px;
+  background: #fff;
+}
+.bc4-replay {
+  display: block;
+  width: 100%;
+  max-width: 710px;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bc4-replay:focus-visible {
+  outline: 2px solid #265e73;
+  outline-offset: 3px;
+}
+.bc4-artwork {
+  --bc4-travel: 418px;
+  --bc4-duration: 2050ms;
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.bc4-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.bc4-description { font-size: 11.5px; }
+.bc4-curl { opacity: 0; }
+.bc4-shadow {
+  transform-box: fill-box;
+  transform-origin: 96% center;
+}
+.bc4-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  margin: -1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bc4-artwork[data-motion="waiting"] .bc4-edge { transform: translateX(var(--bc4-travel)); }
+  .bc4-artwork[data-motion="waiting"] .bc4-shadow { opacity: 0; }
+  .bc4-artwork[data-motion="playing"] .bc4-edge {
+    animation: bc4-unroll var(--bc4-duration) cubic-bezier(.42, .06, .24, 1) both;
+  }
+  .bc4-artwork[data-motion="playing"] .bc4-curl {
+    animation: bc4-curl-opacity var(--bc4-duration) linear both;
+  }
+  .bc4-artwork[data-motion="playing"] .bc4-shadow {
+    animation: bc4-shadow-in var(--bc4-duration) ease-out both;
+  }
+}
+@keyframes bc4-unroll {
+  from { transform: translateX(var(--bc4-travel)); }
+  to { transform: translateX(0); }
+}
+@keyframes bc4-curl-opacity {
+  0% { opacity: 0; }
+  6%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes bc4-shadow-in {
+  from { opacity: 0; transform: scaleX(.04); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@media (max-width: 520px) {
+  .bc4-section { padding-inline: 6px; }
+  .bc4-title { font-size: 15.8px; }
+  .bc4-description { font-size: 11.8px; }
+}

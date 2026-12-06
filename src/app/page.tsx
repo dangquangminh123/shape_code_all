@@ -1,3 +1,4 @@
+import Bc4Briefcase from '@/components/shapes/bc4-briefcase/Bc4Briefcase';
 import Dv6DiversityWheel from '@/components/shapes/dv6-diversity-wheel/Dv6DiversityWheel';
 import Rc4RolledArrows from '@/components/shapes/rc4-rolled-arrows/Rc4RolledArrows';
 import Fr4ScrollRibbons from '@/components/shapes/fr4-scroll-ribbons/Fr4ScrollRibbons';
@@ -80,6 +81,7 @@ export default function HomePage() {
       <Fr4ScrollRibbons />
       <Rc4RolledArrows />
       <Dv6DiversityWheel />
+      <Bc4Briefcase />
     </>
   );
 }

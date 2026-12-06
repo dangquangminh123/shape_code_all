@@ -21,6 +21,29 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'bc4-briefcase',
+    prefix: 'bc4',
+    name: 'Four-panel briefcase',
+    vietnameseTitle: 'Chiếc cặp bốn bước xây dựng dự án',
+    description: 'Chiếc cặp bốn dải màu với tay cầm và đường cong trắng từ năm SVG gốc. Cuộn giấy mở từ phải qua trái trên nền trắng.',
+    status: 'ready',
+    route: '/shapes/bc4-briefcase',
+    publicSvgFolder: 'public/assets/shapes/bc4-briefcase/',
+    componentSourceFolder: 'src/components/shapes/bc4-briefcase/',
+    assets: [
+      { role: 'Tay cầm và chân đế', level: 1, prefixedFileName: 'originals/bc4-source-01.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Ba đường nét của tay cầm phía trên thân cặp.' },
+      { role: 'Nửa trên của hai dải ngoài', level: 2, prefixedFileName: 'originals/bc4-source-02.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Góc trên bo tròn, lật đối xứng cho dải phải.' },
+      { role: 'Nửa trên của hai dải giữa', level: 3, prefixedFileName: 'originals/bc4-source-03.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Cạnh dưới tạo phần giữa của đường cong trắng.' },
+      { role: 'Nửa dưới của hai dải ngoài', level: 4, prefixedFileName: 'originals/bc4-source-04.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Góc đáy bo tròn, lật đối xứng cho dải phải.' },
+      { role: 'Nửa dưới của hai dải giữa', level: 5, prefixedFileName: 'originals/bc4-source-05.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Cạnh trên tiếp nối đường cong trắng qua tâm cặp.' },
+    ],
+  },
+  {
     id: 'dv6-diversity-wheel',
     prefix: 'dv6',
     name: 'Six-person ribbon wheel',
