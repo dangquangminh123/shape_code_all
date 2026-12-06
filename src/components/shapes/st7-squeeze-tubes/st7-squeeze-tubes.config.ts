@@ -10,7 +10,7 @@ export type St7Row = {
 };
 
 export const ST7_ROWS: readonly St7Row[] = [
-  { number: '01', direction: 'right', eyebrow: 'YOUR', title: 'TEXT', suffix: 'HERE', description: 'Ý tưởng và thử nghiệm ban đầu.' },
-  { number: '02', direction: 'left', eyebrow: 'YOUR', title: 'TEXT', suffix: 'HERE', description: 'Hoàn thiện chất lượng và trải nghiệm.' },
-  { number: '03', direction: 'right', eyebrow: 'YOUR', title: 'TEXT', suffix: 'HERE', description: 'Tăng trưởng bền vững, triển khai linh hoạt.' },
+  { number: '01', direction: 'right', eyebrow: 'GEL', title: 'RỬA MẶT', suffix: 'DỊU NHẸ', description: 'Rửa sạch bụi bẩn và dầu thừa sau một ngày dài.' },
+  { number: '02', direction: 'left', eyebrow: 'KEM', title: 'DƯỠNG ẨM', suffix: 'MỀM DA', description: 'Giữ ẩm cho da sau khi rửa mặt.' },
+  { number: '03', direction: 'right', eyebrow: 'KEM', title: 'CHỐNG NẮNG', suffix: 'MỖI NGÀY', description: 'Bảo vệ da trước tia UV khi ra ngoài.' },
 ];

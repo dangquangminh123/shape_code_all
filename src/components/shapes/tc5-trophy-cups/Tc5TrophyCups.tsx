@@ -43,14 +43,14 @@ export default function Tc5TrophyCups() {
                 <button
                   type="button"
                   className="tc5-control"
-                  aria-label={`Bước ${number}. ${step.subtitle}: ${step.description}`}
+                  aria-label={`Bước ${number}. ${step.title}: ${step.description}`}
                   aria-pressed={selected === index}
                   onClick={() => setSelected(current => current === index ? null : index)}
                   onKeyDown={event => handleKeyDown(event, index)}
                   ref={node => { refs.current[index] = node; }}
                 >
                   <span className="tc5-cup__icon" aria-hidden="true"><Icon /></span>
-                  <span className="tc5-cup__number" aria-hidden="true"><span>STEP</span><strong>{number}</strong></span>
+                  <span className="tc5-cup__number" aria-hidden="true"><span>BƯỚC</span><strong>{number}</strong></span>
                 </button>
                 <div className="tc5-caption">
                   <h3>{step.title}</h3>

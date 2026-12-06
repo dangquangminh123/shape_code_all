@@ -59,7 +59,7 @@ export default function St7SqueezeTubes({
               ref={element => { buttons.current[index] = element; }}
               className={`st7-piece st7-piece--${row.number}${active === index ? ' st7-piece--active' : ''}`}
               aria-pressed={selected === index}
-              aria-label={`Mục ${row.number}: ${row.description}`}
+              aria-label={`${row.eyebrow} ${row.title}. ${row.description}`}
               onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(index); }}
               onPointerLeave={() => setHovered(null)}
               onFocus={() => setFocused(index)}

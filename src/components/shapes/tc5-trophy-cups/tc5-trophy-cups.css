@@ -58,7 +58,7 @@
 .tc5-cup__number > span { font-size: .9em; line-height: 1.1; letter-spacing: .03em; }
 .tc5-cup__number strong { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 2.55em; line-height: .95; letter-spacing: .015em; }
 .tc5-caption { position: absolute; left: 10%; right: 10%; top: 77%; text-align: center; }
-.tc5-caption h3 { margin: 0 0 .18em; color: var(--tc5-ink); font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 1.8em; line-height: 1.2; letter-spacing: .025em; }
+.tc5-caption h3 { margin: 0 -6% .18em; color: var(--tc5-ink); font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 1.8em; line-height: 1.2; white-space: nowrap; }
 .tc5-caption > strong { display: block; font-size: 1.05em; color: #525252; line-height: 1.2; }
 .tc5-caption p { margin: .15em 0 0; font-size: .58em; line-height: 1.2; color: #666; }
 .tc5-caption__summary { display: none; }
@@ -71,7 +71,7 @@
   /* Keep all five cups, their handles and captions in the original horizontal
      composition. Short copy is visible; full copy remains in button names. */
   .tc5-caption { left: 1%; right: 1%; }
-  .tc5-caption h3 { font-size: clamp(10px, 2.52vw, 15px); letter-spacing: 0; }
+  .tc5-caption h3 { margin-inline: 0; font-size: clamp(9px, 2.4vw, 15px); }
   .tc5-caption > strong { font-size: clamp(7px, 1.6vw, 9px); }
   .tc5-caption__description { display: none; }
   .tc5-caption .tc5-caption__summary { display: block; font-size: clamp(6px, 1.35vw, 8px); }

@@ -2,6 +2,7 @@
    iOS 15 without container queries, viewport-height units or JS measurements. */
 .pb4-module {
   width: 100%; min-width: 0; background: #fff; isolation: isolate;
+  overflow: hidden;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 .pb4-artwork {
@@ -16,6 +17,15 @@
   background: radial-gradient(ellipse, rgba(0, 0, 0, .2), rgba(0, 0, 0, .07) 42%, transparent 72%);
   pointer-events: none;
 }
+.pb4-spray-control {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  padding: 0; border: 0; background: transparent; appearance: none; -webkit-appearance: none;
+  pointer-events: none; -webkit-tap-highlight-color: transparent;
+}
+.pb4-spray-control .pb4-body,
+.pb4-spray-control .pb4-cap { pointer-events: auto; cursor: pointer; }
+.pb4-spray-control:focus { outline: none; }
+.pb4-spray-control:focus-visible .pb4-cap { outline: 2px solid #076577; outline-offset: 3px; }
 .pb4-body {
   position: absolute; left: 12.761905%; top: 31.428571%; width: 40%; height: 53.714286%;
   -webkit-mask: url('/assets/shapes/pb4-pump-bottle/pb4-body-mask.svg') center / 100% 100% no-repeat;
@@ -49,18 +59,45 @@
 }
 .pb4-cap {
   position: absolute; left: 24.190476%; top: 9.428571%; width: 16.571429%; height: 22.571429%;
+}
+.pb4-cap__motion, .pb4-cap__shape { position: absolute; inset: 0; pointer-events: none; }
+.pb4-cap__motion { transform-origin: center bottom; }
+.pb4-cap__motion.is-spraying { animation: pb4-spray-press 360ms ease-out; }
+.pb4-cap__shape {
   background: linear-gradient(100deg, #36c0c8, #29b1bd);
   -webkit-mask: url('/assets/shapes/pb4-pump-bottle/pb4-cap-mask.svg') center / 100% 100% no-repeat;
   mask: url('/assets/shapes/pb4-pump-bottle/pb4-cap-mask.svg') center / 100% 100% no-repeat;
 }
-.pb4-cap > span {
+.pb4-cap__shape > span {
   position: absolute; left: 16%; top: 46.8%; width: 70%; height: 10%;
   border-top: .09em solid rgba(4, 122, 140, .28); border-radius: 50%;
 }
-.pb4-cap > span + span { left: 0; top: 76%; width: 100%; height: 15%; }
+.pb4-cap__shape > span + span { left: 0; top: 76%; width: 100%; height: 15%; }
+
+/* The nozzle tip sits at x 77%, y 21.6% of the original cap mask. */
+.pb4-spray {
+  position: absolute; left: 76.9%; top: 21.6%; width: 178%; height: auto;
+  transform: translateY(-50%); pointer-events: none; overflow: visible;
+}
+.pb4-spray__mist, .pb4-spray__droplets {
+  transform-origin: left center; opacity: 0;
+  animation: pb4-spray-drift 990ms ease-out both;
+}
+.pb4-spray__mist { fill: #78cbd6; filter: blur(5px); }
+.pb4-spray__droplets { fill: #389bac; animation-delay: 35ms; animation-duration: 780ms; }
+@keyframes pb4-spray-press {
+  0%, 100% { transform: scaleY(1); }
+  28% { transform: scaleY(.95); }
+}
+@keyframes pb4-spray-drift {
+  0% { opacity: 0; transform: scale(.04, .16); }
+  21% { opacity: .62; transform: scale(.5, .64); }
+  49% { opacity: .46; }
+  100% { opacity: 0; transform: translateX(10px) scale(1, 1.08); }
+}
 .pb4-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .pb4-arc path { fill: none; stroke: #46bcc5; stroke-width: 1.3; stroke-linecap: round; }
-.pb4-steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pb4-steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .pb4-step { position: absolute; left: 0; width: 100%; height: 13.714286%; }
 .pb4-step--1 { top: 31.714286%; --pb4-dot-x: 49.333333%; --pb4-caption-x: 52.190476%; --pb4-dot-y: 35.416667%; }
 .pb4-step--2 { top: 44.571429%; --pb4-dot-x: 54.47619%; --pb4-caption-x: 56.380952%; --pb4-dot-y: 47.916667%; }
@@ -72,6 +109,7 @@
   text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none;
   -webkit-tap-highlight-color: transparent;
 }
+.pb4-label, .pb4-dot, .pb4-caption { pointer-events: auto; }
 .pb4-label {
   position: absolute; left: 21.904762%; top: 0; height: 100%; width: 24.761905%;
   display: flex; align-items: center; gap: .65em;
@@ -106,4 +144,12 @@
   .pb4-caption__description { display: none; }
   .pb4-caption__summary { display: block; }
 }
-@media (prefers-reduced-motion: reduce) { .pb4-band { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pb4-band { transition: none; }
+  .pb4-cap__motion.is-spraying { animation: none; }
+  .pb4-spray__mist, .pb4-spray__droplets { animation: pb4-spray-fade 280ms ease-out; }
+}
+@keyframes pb4-spray-fade {
+  from { opacity: .38; }
+  to { opacity: 0; }
+}

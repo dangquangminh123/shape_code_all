@@ -87,11 +87,10 @@
       track('.tc5-cup__icon', 5, 'pop', 400, 180, 600),
       track('.tc5-caption', 5, 'fade', 650, 180, 650),
     ], idle('.tc5-cup__facet', 5, 'light', 4400)),
-    recipe('pb4-pump-bottle', '.pb4-module', 'Bottom-up bottle fill, cap press, label sequence', [
+    recipe('pb4-pump-bottle', '.pb4-module', 'Bottom-up bottle fill and label sequence', [
       track('.pb4-band', 4, 'liquid', 0, 180, 950, true),
-      track('.pb4-cap', 1, 'press', 850, 0, 750),
       track('.pb4-step', 4, 'right', 450, 180, 750),
-    ], idle('.pb4-cap', 1, 'pump', 5200)),
+    ]),
     recipe('lm6-levels-marks', '.lm6-module', 'Six domino milestones, number stamps, reflections', [
       track('.lm6-stage', 6, 'domino', 0, 150, 900),
       track('.lm6-number', 6, 'pop', 350, 150, 600),

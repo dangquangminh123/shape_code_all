@@ -166,7 +166,7 @@
   pointer-events: none;
 }
 .st7-tube-icon { flex: 0 0 auto; width: clamp(10px, calc(2.1 * var(--st7-cqw)), 17px); width: clamp(10px, 2.1cqw, 17px); height: clamp(10px, calc(2.1 * var(--st7-cqw)), 17px); height: clamp(10px, 2.1cqw, 17px); opacity: .84; }
-.st7-tube-label { display:flex; flex-direction:column; justify-content:center; line-height: .92; letter-spacing:-.055em; }
+.st7-tube-label { display:flex; flex-direction:column; justify-content:center; line-height: 1.05; letter-spacing:-.04em; }
 .st7-tube-label > strong { font-weight:850; font-size: clamp(12px, calc(3.4 * var(--st7-cqw)), 28px); font-size: clamp(12px, 3.4cqw, 28px); }
 .st7-tube-label-last { display:flex; align-items:flex-end; gap: clamp(2px, calc(.4 * var(--st7-cqw)), 5px); gap: clamp(2px, .4cqw, 5px); }
 .st7-tube-label-last strong { font-weight:800; font-size: clamp(11px, calc(2.8 * var(--st7-cqw)), 24px); font-size: clamp(11px, 2.8cqw, 24px); }
