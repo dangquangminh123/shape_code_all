@@ -31,27 +31,22 @@
   height: auto;
 }
 
-/* Static artwork also serves users who disable motion or JavaScript. */
-.dv6-fold { display: none; }
-.dv6-travel { transform: translateX(-540px); }
-
 @media (prefers-reduced-motion: no-preference) {
-  .dv6-wheel.is-unrolling .dv6-fold { display: inline; }
-
-  .dv6-wheel.is-unrolling .dv6-travel,
-  .dv6-wheel.is-unrolling .dv6-counter-travel {
-    animation: dv6-unroll 2.2s cubic-bezier(.38,.08,.24,1) both;
+  .dv6-wheel.is-playing .dv6-figure {
+    --dv6-spin-duration: 800ms;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dv6-spin-in var(--dv6-spin-duration) cubic-bezier(.36, .06, .28, 1) backwards;
   }
-
-  .dv6-travel { --dv6-from: 540px; --dv6-to: -540px; }
-  .dv6-counter-travel { --dv6-from: -540px; --dv6-to: 540px; }
 }
 
+/* Keep the complete artwork visible without JavaScript or with reduced motion. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .dv6-wheel:not(.is-unrolling) .dv6-travel { transform: translateX(540px); }
+  .dv6-wheel:not(.is-playing) .dv6-figure { opacity: 0; }
 }
 
-@keyframes dv6-unroll {
-  from { transform: translateX(var(--dv6-from)); }
-  to { transform: translateX(var(--dv6-to)); }
+@keyframes dv6-spin-in {
+  from { opacity: 0; transform: rotate(0turn) scale(.45); }
+  18% { opacity: 1; }
+  to { opacity: 1; transform: rotate(1turn) scale(1); }
 }

@@ -25,7 +25,7 @@ export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
     prefix: 'dv6',
     name: 'Six-person ribbon wheel',
     vietnameseTitle: 'Vòng kết nối sáu sắc màu',
-    description: 'Sáu hình người xoay quanh một tâm trên nền trắng, mở dần theo nếp cuộn giấy từ phải sang trái.',
+    description: 'Sáu hình người lần lượt xuất hiện, mỗi hình xoay 360° rồi dừng đúng vị trí trên vòng tròn.',
     status: 'ready',
     route: '/shapes/dv6-diversity-wheel',
     publicSvgFolder: 'public/assets/shapes/dv6-diversity-wheel/',
