@@ -21,6 +21,21 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'dv6-diversity-wheel',
+    prefix: 'dv6',
+    name: 'Six-person ribbon wheel',
+    vietnameseTitle: 'Vòng kết nối sáu sắc màu',
+    description: 'Sáu hình người xoay quanh một tâm trên nền trắng, mở dần theo nếp cuộn giấy từ phải sang trái.',
+    status: 'ready',
+    route: '/shapes/dv6-diversity-wheel',
+    publicSvgFolder: 'public/assets/shapes/dv6-diversity-wheel/',
+    componentSourceFolder: 'src/components/shapes/dv6-diversity-wheel/',
+    assets: [
+      { role: 'Thân người bằng dải giấy', level: 1, prefixedFileName: 'dv6-ribbon-mask.svg',
+        dimensions: 'viewBox 1428.9 212.4 1402.6 2075.2', description: 'Đường cong thân người tách từ SVG gốc.' },
+    ],
+  },
+  {
     id: 'rc4-rolled-arrows',
     prefix: 'rc4',
     name: 'RC4 — Rolled Arrow Ribbons',

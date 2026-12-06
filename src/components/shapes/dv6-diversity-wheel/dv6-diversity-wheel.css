@@ -1,0 +1,57 @@
+.dv6-section {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 64px) 16px;
+  background: white;
+}
+
+.dv6-replay {
+  display: block;
+  width: clamp(224px, 50%, 480px);
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dv6-replay:focus-visible {
+  outline: 2px solid #503694;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.dv6-wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Static artwork also serves users who disable motion or JavaScript. */
+.dv6-fold { display: none; }
+.dv6-travel { transform: translateX(-540px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dv6-wheel.is-unrolling .dv6-fold { display: inline; }
+
+  .dv6-wheel.is-unrolling .dv6-travel,
+  .dv6-wheel.is-unrolling .dv6-counter-travel {
+    animation: dv6-unroll 2.2s cubic-bezier(.38,.08,.24,1) both;
+  }
+
+  .dv6-travel { --dv6-from: 540px; --dv6-to: -540px; }
+  .dv6-counter-travel { --dv6-from: -540px; --dv6-to: 540px; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .dv6-wheel:not(.is-unrolling) .dv6-travel { transform: translateX(540px); }
+}
+
+@keyframes dv6-unroll {
+  from { transform: translateX(var(--dv6-from)); }
+  to { transform: translateX(var(--dv6-to)); }
+}

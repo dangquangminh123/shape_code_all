@@ -52,3 +52,5 @@ export * from './fr4-scroll-ribbons/fr4-scroll-ribbons.config';
 export { default as Rc4RolledArrows } from './rc4-rolled-arrows/Rc4RolledArrows';
 export type { Rc4RolledArrowsProps } from './rc4-rolled-arrows/Rc4RolledArrows';
 export * from './rc4-rolled-arrows/rc4-rolled-arrows.config';
+
+export { default as Dv6DiversityWheel } from './dv6-diversity-wheel/Dv6DiversityWheel';

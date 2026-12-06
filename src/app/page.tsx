@@ -1,3 +1,4 @@
+import Dv6DiversityWheel from '@/components/shapes/dv6-diversity-wheel/Dv6DiversityWheel';
 import Rc4RolledArrows from '@/components/shapes/rc4-rolled-arrows/Rc4RolledArrows';
 import Fr4ScrollRibbons from '@/components/shapes/fr4-scroll-ribbons/Fr4ScrollRibbons';
 import Jar6BusinessInfographic from '@/components/shapes/jar6-business-infographic/Jar6BusinessInfographic';
@@ -78,6 +79,7 @@ export default function HomePage() {
       <Jar6BusinessInfographic />
       <Fr4ScrollRibbons />
       <Rc4RolledArrows />
+      <Dv6DiversityWheel />
     </>
   );
 }
