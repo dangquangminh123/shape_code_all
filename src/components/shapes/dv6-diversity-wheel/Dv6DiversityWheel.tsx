@@ -46,7 +46,8 @@ export default function Dv6DiversityWheel() {
       <button className="dv6-replay" type="button" ref={button}
         aria-label="Phát lại hiệu ứng sáu hình người lần lượt xoay 360 độ"
         onClick={() => setPlay(current => current + 1)}>
-        <svg className={play ? 'dv6-wheel is-playing' : 'dv6-wheel'}
+        {/* Remount definitions and their references together on every replay. */}
+        <svg key={play} className={play ? 'dv6-wheel is-playing' : 'dv6-wheel'}
           viewBox="-460 -420 920 840" aria-hidden="true" focusable="false">
           <defs>
             <mask id={id + '-body'} maskUnits="userSpaceOnUse" {...ribbon}>
@@ -71,22 +72,20 @@ export default function Dv6DiversityWheel() {
           </defs>
 
           {/* Keep each slot fixed while its head and masked body spin together. */}
-          <g key={play}>
-            {figures.map(({ angle, base }, index) => (
-              <g key={angle} transform={`rotate(${angle})`}>
-                <g className="dv6-figure"
-                  style={{ animationDelay: `calc(${index} * var(--dv6-spin-duration))` }}>
-                  <g mask={`url(#${id}-body)`}>
-                    <rect {...ribbon} fill={`url(#${id}-ink-${angle})`} />
-                    <path d="M174 -362 C215 -329 213 -299 189 -266
-                      C213 -279 235 -297 241 -315 L246 -365 Z"
-                      fill={`url(#${id}-hem)`} />
-                  </g>
-                  <FaCircle x={48} y={-278} size={62} color={base} />
+          {figures.map(({ angle, base }, index) => (
+            <g key={angle} transform={`rotate(${angle})`}>
+              <g className="dv6-figure"
+                style={{ animationDelay: `calc(${index} * var(--dv6-spin-duration))` }}>
+                <g mask={`url(#${id}-body)`}>
+                  <rect {...ribbon} fill={`url(#${id}-ink-${angle})`} />
+                  <path d="M174 -362 C215 -329 213 -299 189 -266
+                    C213 -279 235 -297 241 -315 L246 -365 Z"
+                    fill={`url(#${id}-hem)`} />
                 </g>
+                <FaCircle x={48} y={-278} size={62} color={base} />
               </g>
-            ))}
-          </g>
+            </g>
+          ))}
         </svg>
       </button>
     </section>
