@@ -31,16 +31,21 @@
 }
 .jar6-heading-rule { display: block; height: .065em; width: 8.8%; margin: .4em auto 0; background: #d0d6d8; }
 .jar6-ground-shadow {
-  position: absolute; z-index: 0; top: 73%; left: 21%; width: 58%; height: 7%;
-  border-radius: 50%; background: radial-gradient(ellipse, rgba(56,63,66,.22) 0%,rgba(56,63,66,.08) 43%,transparent 74%);
-  filter: blur(.75em); animation: jar6-shadow 5s ease-in-out infinite;
+  position: absolute; z-index: 0; top: 73.3%; left: 28%; width: 44%; height: 4.2%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(56,63,66,.18) 0%,rgba(56,63,66,.055) 54%,transparent 74%);
+  filter: blur(.24em);
+}
+.jar6-jar {
+  position: absolute; inset: 0; z-index: 1;
+  transform-origin: center 75%;
+  pointer-events: none;
 }
 .jar6-neck {
   position: absolute; top: 24.15%; left: 34.8%; width: 30.4%; height: 5.3%;
   z-index: 2; border-radius: .4em .4em .1em .1em;
   background: linear-gradient(90deg,#b0b7b9 0%,#f8faf9 12%,#e4e7e6 48%,#fff 70%,#a2a9a8 100%);
   box-shadow: inset 0 -.3em .4em rgba(70,76,79,.15);
-  animation: jar6-bottle-in .85s both;
 }
 .jar6-lid {
   position: absolute; top: 19.75%; left: 33.8%; width: 32.4%; height: 6.2%;
@@ -48,7 +53,6 @@
   background: linear-gradient(90deg,#a7acad,#f8f8f7 10%,#dfe1e0 40%,#fff 67%,#9ca3a4 100%);
   box-shadow: 0 .2em .3em rgba(67,71,74,.16),inset 0 .15em .2em rgba(255,255,255,.85),
     inset 0 -.2em .18em rgba(80,84,86,.13);
-  animation: jar6-lid-drop .95s .1s both;
 }
 .jar6-lid-ribs {
   position: absolute; inset: 9% 3.5% 12%; border-radius: inherit;
@@ -58,9 +62,9 @@
 .jar6-bottle {
   position: absolute; z-index: 3; left: 26.5%; top: 27.55%; width: 47%; height: 47.45%;
   background: linear-gradient(90deg,#a1a9ac 0%,#eff0ed 5%,#fff 18%,#f5f5f3 50%,#e5e8e6 90%,#9ea7a9 100%);
-  border-radius: 5.6% 5.6% 3.3% 3.3% / 4.7% 4.7% 3.8% 3.8%;
-  box-shadow: 0 1em 1.9em rgba(51,60,64,.22),0 .1em .36em rgba(44,54,59,.16),inset .25em 0 .4em rgba(255,255,255,.58),inset -.28em 0 .4em rgba(75,84,89,.15);
-  animation: jar6-bottle-in .9s both;
+  border-radius: 5.6% 5.6% 4.8% 4.8% / 4.7% 4.7% 4.8% 4.8%;
+  overflow: hidden;
+  box-shadow: 0 .2em .55em rgba(51,60,64,.12),inset .25em 0 .4em rgba(255,255,255,.58),inset -.28em 0 .4em rgba(75,84,89,.15);
 }
 .jar6-grid {
   position: absolute; z-index: 2; left: 0; right: 0; top: 10.6%; bottom: 8%;
@@ -71,29 +75,22 @@
   display: flex; justify-content: center; align-items: center; position: relative;
   border: 0; min-width: 0; min-height: 0; padding: 0; appearance: none;
   background: var(--jar6-gradient); color: rgba(255,255,255,.73);
-  cursor: pointer; -webkit-tap-highlight-color: transparent;
-  animation: jar6-tile-enter .55s both;
-  transition: filter .22s ease, box-shadow .22s ease;
+  pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: filter .22s ease, color .22s ease;
 }
-.jar6-tile:nth-child(1){animation-delay:.2s}
-.jar6-tile:nth-child(2){animation-delay:.3s}
-.jar6-tile:nth-child(3){animation-delay:.4s}
-.jar6-tile:nth-child(4){animation-delay:.5s}
-.jar6-tile:nth-child(5){animation-delay:.6s}
-.jar6-tile:nth-child(6){animation-delay:.7s}
-.jar6-tile::before { content: ''; position:absolute;inset:0; background:linear-gradient(90deg,rgba(255,255,255,.15),transparent 33%,rgba(0,0,0,.11) 100%); pointer-events:none; }
+.jar6-tile::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg,rgba(255,255,255,.15),transparent 33%,rgba(0,0,0,.11) 100%);
+}
 .jar6-tile-icon {
   display: block; width: 54%; height: 54%; position: relative; z-index: 1;
-  stroke-width: 1.1px; filter: drop-shadow(0 .05em .09em rgba(255,255,255,.18));
-  animation: jar6-icon-float 4.5s ease-in-out infinite;
+  stroke-width: 1.1px;
 }
-.jar6-tile:nth-child(2) .jar6-tile-icon { animation-name: jar6-icon-pop; }
-.jar6-tile:nth-child(3) .jar6-tile-icon { animation-name: jar6-icon-tilt; }
-.jar6-tile:nth-child(4) .jar6-tile-icon { animation-duration: 5.6s; }
-.jar6-tile:nth-child(5) .jar6-tile-icon { animation-name: jar6-icon-pop; animation-duration: 3.8s; }
-.jar6-tile:nth-child(6) .jar6-tile-icon { animation-name: jar6-icon-tilt; animation-duration: 5s; }
-.jar6-tile:hover,.jar6-tile.is-selected{filter:brightness(1.15) saturate(1.08);box-shadow:inset 0 0 0 .24em rgba(255,255,255,.77);z-index:2}
-.jar6-tile:focus-visible { outline: .24em solid #202b36; outline-offset: -.24em; z-index:3; }
+@media (hover: hover) and (pointer: fine) {
+  .jar6-tile:hover { filter: brightness(.95); color: #fff; }
+}
+.jar6-tile.is-selected { filter: brightness(.92); color: #fff; }
+.jar6-tile:focus-visible { outline: .16em solid #202b36; outline-offset: -.2em; z-index: 3; }
 .jar6-bottle-shine {
   position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 100%;
   pointer-events:none; border-radius:inherit;
@@ -103,20 +100,13 @@
   position:absolute; z-index:5; top:10.6%;bottom:8%;left:0;width:100%;pointer-events:none;
   background: linear-gradient(100deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 17%,transparent 24%,transparent 72%,rgba(0,0,0,.12) 100%);
 }
-.jar6-glass-highlight::after {
-  content:'';display:block;position:absolute;top:0;bottom:0;width:26%;left:-32%;
-  transform:skew(-18deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.23),transparent);
-  animation: jar6-gloss-sweep 7s 1.2s ease-in-out infinite;
-}
 .jar6-glass-right {
   position:absolute;z-index:6;right:0;top:9%;height:82%;width:3%;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(26,39,43,.12));
 }
 .jar6-bottom-rim {
   position:absolute;z-index:6;bottom:0;left:0;width:100%;height:8.3%;
-  border-radius: 0 0 14% 14% / 0 0 55% 55%;
-  background:linear-gradient(180deg,#d2d7d6,#fafbf8 35%,#dadfdd 68%,#9ba4a6 100%);
-  box-shadow:inset 0 .15em .2em rgba(255,255,255,.65);
+  background: linear-gradient(180deg,#e2e6e5,#f6f7f5 30%,#d7dddb 78%,#b7c0bf 100%);
   pointer-events:none;
 }
 .jar6-notes {
@@ -146,14 +136,6 @@
   overflow-wrap:break-word;hyphens:auto;
 }
 .jar6-note.is-selected .jar6-note-title{filter:brightness(.73);text-decoration:underline}
-@keyframes jar6-bottle-in {from{opacity:0;transform:translateY(3.5%) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes jar6-lid-drop {0%{opacity:0;transform:translateY(-42%)}65%{transform:translateY(7%)}100%{opacity:1;transform:translateY(0)}}
-@keyframes jar6-tile-enter {from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
-@keyframes jar6-icon-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
-@keyframes jar6-icon-pop {0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes jar6-icon-tilt {0%,100%{transform:rotate(0deg)}50%{transform:rotate(7deg)}}
-@keyframes jar6-gloss-sweep {0%,30%{left:-32%}55%,100%{left:110%}}
-@keyframes jar6-shadow {0%,100%{opacity:.6;transform:scaleX(1)}50%{opacity:.85;transform:scaleX(.94)}}
 @keyframes jar6-fade-down {from{opacity:0;transform:translateY(-.8em)}to{opacity:1;transform:translateY(0)}}
 @keyframes jar6-fade-up {from{opacity:0;transform:translateY(1em)}to{opacity:1;transform:translateY(0)}}
 /* Older iOS WebKit (including iPhone 7 Plus): no container queries, no horizontal

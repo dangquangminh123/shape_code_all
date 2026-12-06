@@ -77,10 +77,8 @@
 /* FR4 2026-12: Roll-to-unfurl motion — preserve exact original SVG paths.
    Clip reveals paper BEHIND the moving cylinder. Hover never moves geometry. */
 .fr4-row,.fr4-row--right { animation:none; }
-.fr4-surface { transition: filter 240ms ease; }
-.fr4-row.is-active .fr4-surface { filter:brightness(1.15) saturate(1.07); }
-.fr4-row.is-active .fr4-printed { filter:drop-shadow(0 0 1.1px rgba(255,255,255,.68)); }
-.fr4-printed { transition:filter 240ms ease; }
+.fr4-row.is-active .fr4-sheet path { filter: brightness(.94); }
+.fr4-sheet path { transition: filter 240ms ease; }
 .fr4-reveal-window,.fr4-cylinder { will-change:transform; }
 .fr4-module.is-unfolded .fr4-reveal-window--left {
   animation:fr4-sheet-from-right 1120ms cubic-bezier(.19,.75,.27,1) both;
@@ -98,12 +96,10 @@
   animation:fr4-roll-go-right 1120ms cubic-bezier(.19,.75,.27,1) both;
   animation-delay:var(--fr4-delay,0ms);
 }
-.fr4-icon { transition:filter 240ms ease; }
 .fr4-module.is-unfolded .fr4-icon {
   animation:fr4-icon-after-paper 290ms ease-out both;
   animation-delay:var(--fr4-icon-delay,825ms);
 }
-.fr4-icon.is-active { filter:brightness(1.2) saturate(1.07); }
 .fr4-icon.is-active svg { animation-play-state:paused;transform:none; }
 .fr4-button:focus-visible { outline:2px dashed rgba(34,58,70,.85);outline-offset:-2px;background:transparent; }
 .fr4-description { font-size:8.5px;fill-opacity:.98; }

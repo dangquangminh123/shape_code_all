@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { FiAward, FiSearch, FiSettings, FiTarget, FiUsers, FiZap } from 'react-icons/fi';
 import type { IconType } from 'react-icons';
 import './jar6-business-infographic.css';
@@ -25,10 +25,47 @@ const STEPS: readonly Step[] = [
 
 type JarStyle = CSSProperties & { '--jar6-accent': string; '--jar6-gradient': string };
 
+const shakeFrames = [
+  { transform: 'none', offset: 0 },
+  { transform: 'translateX(-.28em) rotate(-3.2deg)', offset: .19 },
+  { transform: 'translateX(.28em) rotate(3.2deg)', offset: .39 },
+  { transform: 'translateX(-.15em) rotate(-1.75deg)', offset: .59 },
+  { transform: 'translateX(.08em) rotate(.8deg)', offset: .78 },
+  { transform: 'none', offset: 1 },
+];
+
 export default function Jar6BusinessInfographic() {
   const headingId = useId();
+  const jar = useRef<HTMLDivElement>(null);
+  const motion = useRef<Animation | null>(null);
   const controls = useRef<Array<HTMLButtonElement | null>>([]);
   const [selected, setSelected] = useState<number | null>(null);
+
+  const shake = useCallback(() => {
+    const node = jar.current;
+    if (!node?.animate || motion.current?.playState === 'running') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    motion.current = node.animate(shakeFrames, { duration: 950, easing: 'ease-in-out' });
+  }, []);
+
+  useEffect(() => {
+    const node = jar.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      shake();
+      return () => motion.current?.cancel();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      shake();
+    }, { threshold: .2 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      motion.current?.cancel();
+    };
+  }, [shake]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const key = event.key;
@@ -57,34 +94,39 @@ export default function Jar6BusinessInfographic() {
         </header>
 
         <div className="jar6-ground-shadow" aria-hidden="true" />
-        <div className="jar6-neck" aria-hidden="true" />
-        <div className="jar6-lid" aria-hidden="true"><span className="jar6-lid-ribs" /></div>
+        <div ref={jar} className="jar6-jar">
+          <div className="jar6-neck" aria-hidden="true" />
+          <div className="jar6-lid" aria-hidden="true"><span className="jar6-lid-ribs" /></div>
 
-        <div className="jar6-bottle">
-          <div className="jar6-bottle-shine" aria-hidden="true" />
-          <div className="jar6-grid" role="group" aria-label="Sáu bước phát triển kinh doanh">
-            {STEPS.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <button
-                  key={step.id}
-                  ref={node => { controls.current[index] = node; }}
-                  type="button"
-                  className={'jar6-tile jar6-tile--' + (index + 1) + (selected === index ? ' is-selected' : '')}
-                  style={{ '--jar6-accent': step.color, '--jar6-gradient': step.gradient } as JarStyle}
-                  aria-label={step.title + ': ' + step.description}
-                  aria-pressed={selected === index}
-                  onClick={() => setSelected(previous => previous === index ? null : index)}
-                  onKeyDown={event => handleKeyDown(event, index)}
-                >
-                  <Icon className="jar6-tile-icon" aria-hidden="true" />
-                </button>
-              );
-            })}
+          <div className="jar6-bottle">
+            <div className="jar6-bottle-shine" aria-hidden="true" />
+            <div className="jar6-grid" role="group" aria-label="Sáu bước phát triển kinh doanh">
+              {STEPS.map((step, index) => {
+                const Icon = step.icon;
+                return (
+                  <button
+                    key={step.id}
+                    ref={node => { controls.current[index] = node; }}
+                    type="button"
+                    className={'jar6-tile jar6-tile--' + (index + 1) + (selected === index ? ' is-selected' : '')}
+                    style={{ '--jar6-accent': step.color, '--jar6-gradient': step.gradient } as JarStyle}
+                    aria-label={step.title + ': ' + step.description}
+                    aria-pressed={selected === index}
+                    onClick={() => {
+                      setSelected(previous => previous === index ? null : index);
+                      shake();
+                    }}
+                    onKeyDown={event => handleKeyDown(event, index)}
+                  >
+                    <Icon className="jar6-tile-icon" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+            <div className="jar6-glass-highlight" aria-hidden="true" />
+            <div className="jar6-glass-right" aria-hidden="true" />
+            <div className="jar6-bottom-rim" aria-hidden="true" />
           </div>
-          <div className="jar6-glass-highlight" aria-hidden="true" />
-          <div className="jar6-glass-right" aria-hidden="true" />
-          <div className="jar6-bottom-rim" aria-hidden="true" />
         </div>
 
         <ol className="jar6-notes" aria-label="Mô tả sáu bước">

@@ -24,8 +24,7 @@
   outline-offset: 3px;
 }
 .bc4-artwork {
-  --bc4-travel: 418px;
-  --bc4-duration: 2050ms;
+  --bc4-duration: 960ms;
   display: block;
   width: 100%;
   height: auto;
@@ -36,7 +35,7 @@
   font-weight: 700;
 }
 .bc4-description { font-size: 11.5px; }
-.bc4-curl { opacity: 0; }
+.bc4-face { transform-origin: center 92%; }
 .bc4-shadow {
   transform-box: fill-box;
   transform-origin: 96% center;
@@ -52,30 +51,33 @@
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bc4-artwork[data-motion="waiting"] .bc4-edge { transform: translateX(var(--bc4-travel)); }
-  .bc4-artwork[data-motion="waiting"] .bc4-shadow { opacity: 0; }
-  .bc4-artwork[data-motion="playing"] .bc4-edge {
-    animation: bc4-unroll var(--bc4-duration) cubic-bezier(.42, .06, .24, 1) both;
-  }
-  .bc4-artwork[data-motion="playing"] .bc4-curl {
-    animation: bc4-curl-opacity var(--bc4-duration) linear both;
+  .bc4-artwork[data-motion="waiting"] :is(.bc4-face, .bc4-shadow) { opacity: 0; }
+  .bc4-artwork[data-motion="playing"] .bc4-face {
+    animation: bc4-drop var(--bc4-duration) both;
   }
   .bc4-artwork[data-motion="playing"] .bc4-shadow {
-    animation: bc4-shadow-in var(--bc4-duration) ease-out both;
+    animation: bc4-shadow-land var(--bc4-duration) both;
   }
 }
-@keyframes bc4-unroll {
-  from { transform: translateX(var(--bc4-travel)); }
-  to { transform: translateX(0); }
+@keyframes bc4-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-103%) rotate(-4deg);
+    animation-timing-function: cubic-bezier(.46, .03, .78, .68);
+  }
+  24% { opacity: 1; }
+  64% {
+    transform: translateY(0) scale(1.022, .98);
+    animation-timing-function: ease-out;
+  }
+  80% { transform: translateY(-3%) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
 }
-@keyframes bc4-curl-opacity {
-  0% { opacity: 0; }
-  6%, 85% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes bc4-shadow-in {
-  from { opacity: 0; transform: scaleX(.04); }
-  to { opacity: 1; transform: scaleX(1); }
+@keyframes bc4-shadow-land {
+  0% { opacity: 0; transform: scaleX(.38); }
+  64% { opacity: 1; transform: scaleX(1.04); }
+  80% { opacity: .74; transform: scaleX(.91); }
+  100% { opacity: 1; transform: none; }
 }
 @media (max-width: 520px) {
   .bc4-section { padding-inline: 6px; }

@@ -63,7 +63,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
   const rollLight = 'fr4-roll-light-' + unique;
 
   // Each roll unspools when its section enters the viewport, only once.
-  // Hover and selection only brighten the artwork; geometry never changes.
+  // Hover and selection shade only the paper, keeping the printed artwork clear.
   useEffect(() => {
     const target = root.current;
     if (!target) return;

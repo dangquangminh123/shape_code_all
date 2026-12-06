@@ -66,15 +66,12 @@ export default function Bc4Briefcase() {
   return (
     <section className="bc4-section" aria-label="Chiếc cặp với bốn bước xây dựng dự án">
       <button className="bc4-replay" ref={artwork} type="button"
-        aria-label="Phát lại hiệu ứng mở cuộn chiếc cặp"
+        aria-label="Phát lại hiệu ứng thả rơi chiếc cặp"
         onClick={() => setPlay(current => (current ?? 0) + 1)}>
         <svg key={play} className="bc4-artwork" viewBox="84 145 456 409"
           data-motion={play === null ? undefined : play ? 'playing' : 'waiting'}
           aria-hidden="true" focusable="false">
           <defs>
-            <clipPath id={`${id}-reveal`} clipPathUnits="userSpaceOnUse">
-              <rect className="bc4-edge" x="105.5" y="145" width="435" height="409" />
-            </clipPath>
             <clipPath id={`${id}-seam-top`} clipPathUnits="userSpaceOnUse">
               <path d={`${seam} V${seamTop - topOverlap} H${panelStart} Z`} />
             </clipPath>
@@ -83,29 +80,11 @@ export default function Bc4Briefcase() {
               <stop offset=".52" stopColor="#263238" stopOpacity=".16" />
               <stop offset="1" stopColor="#263238" stopOpacity="0" />
             </radialGradient>
-            <linearGradient id={`${id}-paper`}>
-              <stop stopColor="#5b7378" />
-              <stop offset=".24" stopColor="#b3c8cb" />
-              <stop offset=".46" stopColor="#f7fbfb" />
-              <stop offset=".69" stopColor="#dbe6e6" />
-              <stop offset="1" stopColor="#6f878a" />
-            </linearGradient>
           </defs>
 
           <ellipse className="bc4-shadow" cx="312.5" cy="521" rx="222" ry="24" fill={`url(#${id}-shadow)`} />
 
-          {/* The edge and cylinder travel together. The printed face is painted last. */}
-          <g className="bc4-curl" transform="translate(105.5 0)">
-            <g className="bc4-edge">
-              <ellipse cx="-9" cy="524" rx="16" ry="6" fill="#263238" opacity=".14" />
-              <path d="M-23 246 Q-12 239 2 246 L2 517 Q-9 528 -23 518 Z" fill={`url(#${id}-paper)`} />
-              <ellipse cx="-10.5" cy="246" rx="12.5" ry="5.1" fill="#dce9e9" />
-              <ellipse cx="-10.5" cy="246" rx="7.9" ry="2.6" fill="#72888a" />
-              <path d="M-18 254 V515" stroke="#fff" strokeOpacity=".52" strokeWidth="1.5" />
-            </g>
-          </g>
-
-          <g className="bc4-face" clipPath={`url(#${id}-reveal)`}>
+          <g className="bc4-face">
             <VectorShape part="handle" x={215} y={165.5} width={195} height={72} fill="#464b4d" />
             {panels.map(({ title, lines, icon: Icon, top, bottom, ink }, index) => {
               const x = panelStart + index * panelStride;
