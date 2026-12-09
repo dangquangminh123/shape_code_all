@@ -11,7 +11,7 @@
   display: block;
   width: 100%;
   min-width: 0;
-  max-width: 860px;
+  max-width: 1180px;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -80,12 +80,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gs8-artwork[data-bloom='waiting'] .gs8-petal,
+  .gs8-artwork[data-bloom='waiting'] .gs8-motion,
   .gs8-artwork[data-bloom='waiting'] .gs8-note {
     opacity: 0;
   }
 
-  .gs8-artwork[data-bloom='playing'] .gs8-petal {
+  .gs8-artwork[data-bloom='playing'] .gs8-motion {
     transform-box: view-box;
     transform-origin: 212px 142px;
     animation: gs8-bloom .76s cubic-bezier(.19, .68, .25, 1) var(--gs8-delay) both;

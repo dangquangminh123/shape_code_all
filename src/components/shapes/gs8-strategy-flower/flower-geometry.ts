@@ -1,5 +1,7 @@
 // The SVG outlines are kept intact. Only the artboard fit and orientation change.
 export const center = { x: 212, y: 142 };
+export const artboard = { width: 440, height: 342 };
+export const flowerTransform = `translate(220 168) scale(1.16) translate(${-center.x} ${-center.y})`;
 export const globeRadius = 42;
 export const globeOutline = { cx: 2047.6, cy: 1250, r: 545.4 };
 
