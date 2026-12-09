@@ -1,0 +1,108 @@
+.gs8-section {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 52px) 16px;
+  background: #fff;
+}
+
+.gs8-replay {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 860px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gs8-replay:focus-visible {
+  outline: 2px solid #234979;
+  outline-offset: 3px;
+}
+
+.gs8-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.gs8-number {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gs8-title {
+  fill: var(--gs8-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.gs8-note-rule {
+  stroke: var(--gs8-ink);
+  stroke-width: .6;
+  stroke-opacity: .48;
+  stroke-dasharray: 1.5 1.7;
+}
+
+.gs8-copy {
+  fill: #363f49;
+  font-size: 9.4px;
+}
+
+.gs8-screen-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .gs8-section { padding-inline: 4px; }
+  .gs8-title { font-size: 10.6px; }
+  .gs8-copy { font-size: 9.6px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs8-artwork[data-bloom='waiting'] .gs8-petal,
+  .gs8-artwork[data-bloom='waiting'] .gs8-note {
+    opacity: 0;
+  }
+
+  .gs8-artwork[data-bloom='playing'] .gs8-petal {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: gs8-bloom .76s cubic-bezier(.19, .68, .25, 1) var(--gs8-delay) both;
+  }
+
+  .gs8-artwork[data-bloom='playing'] .gs8-note {
+    animation: gs8-caption-in .37s ease-out var(--gs8-delay) both;
+  }
+}
+
+@keyframes gs8-bloom {
+  from { opacity: 0; transform: scale(.08); }
+  20% { opacity: 1; }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gs8-caption-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

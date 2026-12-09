@@ -21,6 +21,21 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'gs8-strategy-flower',
+    prefix: 'gs8',
+    name: 'Eight-petal strategy flower',
+    vietnameseTitle: 'Bông hoa tám bước hoạch định chiến lược',
+    description: 'Tám cánh có đánh số và nếp gấp ở đầu cánh, địa cầu ở giữa và tám chú thích bao quanh. Các cánh nở lần lượt theo chiều kim đồng hồ khi cuộn tới.',
+    status: 'upcoming',
+    route: '/shapes/gs8-strategy-flower',
+    publicSvgFolder: 'src/components/shapes/gs8-strategy-flower/',
+    componentSourceFolder: 'src/components/shapes/gs8-strategy-flower/',
+    assets: [
+      { role: 'Cánh, đầu cánh và nếp gấp dựng theo ảnh', level: 1, prefixedFileName: 'flower-geometry.ts',
+        dimensions: 'viewBox 0 0 424 290', description: 'Các đường dẫn SVG tạm dùng trong bản dựng theo ảnh mẫu.' },
+    ],
+  },
+  {
     id: 'bc4-briefcase',
     prefix: 'bc4',
     name: 'Four-panel briefcase',

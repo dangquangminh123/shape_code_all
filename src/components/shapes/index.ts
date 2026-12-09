@@ -56,3 +56,5 @@ export * from './rc4-rolled-arrows/rc4-rolled-arrows.config';
 export { default as Dv6DiversityWheel } from './dv6-diversity-wheel/Dv6DiversityWheel';
 
 export { default as Bc4Briefcase } from './bc4-briefcase/Bc4Briefcase';
+
+export { default as Gs8StrategyFlower } from './gs8-strategy-flower/Gs8StrategyFlower';
