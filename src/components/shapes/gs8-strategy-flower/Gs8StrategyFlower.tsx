@@ -12,6 +12,7 @@ type BloomStyle = CSSProperties & { '--gs8-delay': string; '--gs8-ink'?: string 
 const petalPaintOrder = Array.from(petals.keys()).reverse();
 const lastPetal = petals.length - 1;
 const lastOutline = fittedPetal(lastPetal);
+const iconSize = 15;
 const petalDelay = (index: number): BloomStyle => ({ '--gs8-delay': `${index * 105}ms` });
 
 export default function Gs8StrategyFlower() {
@@ -46,7 +47,7 @@ export default function Gs8StrategyFlower() {
         <svg key={play} className="gs8-artwork" viewBox={`0 0 ${artboard.width} ${artboard.height}`}
           data-bloom={play === null ? undefined : play === 0 ? 'waiting' : 'playing'}
           aria-hidden="true" focusable="false">
-          <g transform={flowerTransform}>
+          <g className="gs8-flower" transform={flowerTransform}>
             <defs>
               {/* The last petal covers the first one at the seam that closes the ring. */}
               <mask id={`${id}-ring-seam`} maskUnits="userSpaceOnUse" x={0} y={0} {...artboard}>
@@ -55,6 +56,9 @@ export default function Gs8StrategyFlower() {
                   <path d={lastOutline.path} transform={lastOutline.transform} fill="black" />
                 </g>
               </mask>
+              <clipPath id={`${id}-seam-hit`}>
+                <path d={`M${center.x} ${center.y} l-180 -180 h180 Z`} />
+              </clipPath>
             </defs>
             {petalPaintOrder.map(index => {
               const { title, color, tip, icon: Icon } = steps[index];
@@ -65,23 +69,32 @@ export default function Gs8StrategyFlower() {
 
               return (
                 <g key={title} mask={index === 0 ? `url(#${id}-ring-seam)` : undefined}>
-                  <g className="gs8-petal gs8-motion" style={petalDelay(index)}>
+                  <g className={`gs8-petal gs8-motion${index === lastPetal ? ' gs8-petal--last' : ''}`}
+                    style={petalDelay(index)}>
                     <clipPath id={clip} clipPathUnits="userSpaceOnUse">
                       <path d={path} transform={transform} />
                     </clipPath>
-                    <g clipPath={`url(#${clip})`}>
+                    <g className="gs8-petal-surface" clipPath={`url(#${clip})`}>
                       <rect {...artboard} fill={color} />
                       <g transform={`translate(${center.x} ${center.y}) rotate(${index * 45})`}>
                         <path d="M-80 -150 H80 V-105 H-80 Z" fill={tip} />
                         <path d={fold} fill="#fff" opacity=".52" />
                       </g>
-                      <text className="gs8-number" x={labelX} y={labelY + 4} textAnchor="middle">{position}</text>
-                      <Icon x={iconX - 10} y={iconY - 10} size={20} color="#fff" />
+                      <text className="gs8-number" x={labelX} y={labelY} textAnchor="middle"
+                        dominantBaseline="central">{position}</text>
+                      <Icon className="gs8-petal-icon" x={iconX - iconSize / 2} y={iconY - iconSize / 2}
+                        size={iconSize} color="#fff" />
                     </g>
                   </g>
                 </g>
               );
             })}
+            {/* A luminance mask does not change hit testing. Give the exposed seam to petal 08. */}
+            <g clipPath={`url(#${id}-seam-hit)`}>
+              <g className="gs8-motion" style={petalDelay(lastPetal)}>
+                <path className="gs8-seam-hit" d={lastOutline.path} transform={lastOutline.transform} fill="transparent" />
+              </g>
+            </g>
             <g className="gs8-globe" transform={`translate(${center.x} ${center.y})`}>
               <g transform={`scale(${globeRadius / globeOutline.r}) translate(${-globeOutline.cx} ${-globeOutline.cy})`}>
                 <circle {...globeOutline} fill="#fff" />

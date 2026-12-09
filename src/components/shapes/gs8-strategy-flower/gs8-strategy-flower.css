@@ -38,7 +38,7 @@
 
 .gs8-number {
   fill: #fff;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
 }
 
@@ -62,6 +62,30 @@
   font-size: 9.4px;
 }
 
+.gs8-seam-hit {
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gs8-seam-hit {
+    pointer-events: visiblePainted;
+  }
+
+  .gs8-petal:hover,
+  .gs8-flower:has(.gs8-seam-hit:hover) .gs8-petal--last {
+    --gs8-hover-tone: saturate(1.14) brightness(1.08);
+    --gs8-hover-icon-offset: -2px;
+  }
+
+  .gs8-petal-surface {
+    filter: var(--gs8-hover-tone, none);
+  }
+
+  .gs8-petal-icon {
+    transform: translateY(var(--gs8-hover-icon-offset, 0px));
+  }
+}
+
 .gs8-screen-reader {
   position: absolute;
   width: 1px;
@@ -80,6 +104,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .gs8-petal-surface {
+    transition: filter .2s ease-out;
+  }
+
+  .gs8-petal-icon {
+    transition: transform .2s ease-out;
+  }
+
   .gs8-artwork[data-bloom='waiting'] .gs8-motion,
   .gs8-artwork[data-bloom='waiting'] .gs8-note {
     opacity: 0;
