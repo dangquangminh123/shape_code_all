@@ -12,3 +12,6 @@
 
 # Keep the five supplied briefcase SVG source files byte-for-byte.
 public/assets/shapes/bc4-briefcase/originals/*.svg -text whitespace=-cr-at-eol,-blank-at-eof,-blank-at-eol
+
+# Preserve the Illustrator source files for the strategy flower.
+public/assets/shapes/gs8-strategy-flower/originals/*.svg -text whitespace=-cr-at-eol,-blank-at-eol,-blank-at-eof
