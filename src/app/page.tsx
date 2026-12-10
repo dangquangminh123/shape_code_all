@@ -1,3 +1,4 @@
+import Wb4WaterBottle from '@/components/shapes/wb4-water-bottle/Wb4WaterBottle';
 import Sh4SaleHanger from '@/components/shapes/sh4-sale-hanger/Sh4SaleHanger';
 import Cg5CreamGel from '@/components/shapes/cg5-cream-gel/Cg5CreamGel';
 import Gs8StrategyFlower from '@/components/shapes/gs8-strategy-flower/Gs8StrategyFlower';
@@ -88,6 +89,7 @@ export default function HomePage() {
       <Gs8StrategyFlower />
       <Cg5CreamGel />
       <Sh4SaleHanger />
+      <Wb4WaterBottle />
     </>
   );
 }

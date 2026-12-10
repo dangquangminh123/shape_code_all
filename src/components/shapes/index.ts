@@ -62,3 +62,5 @@ export { default as Gs8StrategyFlower } from './gs8-strategy-flower/Gs8StrategyF
 export { default as Cg5CreamGel } from './cg5-cream-gel/Cg5CreamGel';
 
 export { default as Sh4SaleHanger } from './sh4-sale-hanger/Sh4SaleHanger';
+
+export { default as Wb4WaterBottle } from './wb4-water-bottle/Wb4WaterBottle';

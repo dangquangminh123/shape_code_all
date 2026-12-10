@@ -21,6 +21,27 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'wb4-water-bottle',
+    prefix: 'wb4',
+    name: 'Water bottle with four droplet ribbons',
+    vietnameseTitle: 'Bình nước và bốn dải giọt nước',
+    description: 'Hai nửa bình xếp giữa bốn dải ngang xen kẽ. Mặt nước dâng để hiện từng tầng, và bình rót một dòng ngắn khi tương tác.',
+    status: 'ready',
+    route: '/shapes/wb4-water-bottle',
+    publicSvgFolder: 'public/assets/shapes/wb4-water-bottle/',
+    componentSourceFolder: 'src/components/shapes/wb4-water-bottle/',
+    assets: [
+      { role: 'Giọt nước', level: 1, prefixedFileName: 'originals/wb4-drop.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Đường viền giọt ở đầu mỗi dải.' },
+      { role: 'Dải ngang', level: 2, prefixedFileName: 'originals/wb4-ribbon.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Đường viền dải ghép dưới bình và giọt nước.' },
+      { role: 'Nửa bình trên', level: 3, prefixedFileName: 'originals/wb4-upper-bottle.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Miệng, cổ bình và thân hai tầng đầu.' },
+      { role: 'Nửa bình dưới', level: 4, prefixedFileName: 'originals/wb4-lower-bottle.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Hai tầng dưới và đáy bo tròn.' },
+    ],
+  },
+  {
     id: 'sh4-sale-hanger',
     prefix: 'sh4',
     name: 'SALE shopping bag hanger',

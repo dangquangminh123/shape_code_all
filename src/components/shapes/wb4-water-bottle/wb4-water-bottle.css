@@ -1,0 +1,200 @@
+.wb4-section {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: clamp(9px, 2.2vw, 28px) clamp(5px, 1.4vw, 20px);
+  background: #fff;
+}
+
+.wb4-stage {
+  position: relative;
+  width: min(100%, 1340px);
+  min-width: 0;
+}
+
+.wb4-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.wb4-drop {
+  filter: drop-shadow(1px 8px 6px #051e3d38);
+}
+
+.wb4-bottle-shadow {
+  filter: drop-shadow(0 4px 12px #06274646);
+}
+
+.wb4-title {
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.wb4-title-second {
+  font-weight: 600;
+}
+
+.wb4-description {
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.wb4-copy text {
+  paint-order: stroke fill;
+  stroke: #06233b;
+  stroke-opacity: .22;
+  stroke-width: 1.3px;
+}
+
+.wb4-step {
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.wb4-number {
+  font-size: 101px;
+  font-weight: 800;
+}
+
+.wb4-trigger {
+  position: absolute;
+  top: 5.33%;
+  left: 42%;
+  width: 16.37%;
+  height: 89.34%;
+  padding: 0;
+  border: 0;
+  border-radius: 36% 36% 27% 27% / 12% 12% 10% 10%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wb4-trigger:focus-visible {
+  outline: 2px solid #1688ad;
+  outline-offset: 3px;
+}
+
+.wb4-accessible-steps {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.wb4-inlet,
+.wb4-foam,
+.wb4-bubbles {
+  opacity: 0;
+}
+
+@media (max-width: 550px) {
+  .wb4-description { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wb4-art[data-water='waiting'] > .wb4-filled {
+    opacity: 0;
+  }
+
+  .wb4-art[data-water='entering'] .wb4-water-level {
+    animation: wb4-rise 3s .3s linear both;
+  }
+
+  .wb4-art[data-water='entering'] .wb4-copy {
+    animation: wb4-appear .53s var(--wb4-copy-delay) ease-out both;
+  }
+
+  .wb4-art[data-water='entering'] .wb4-foam {
+    opacity: .85;
+  }
+
+  .wb4-art[data-water='entering'] .wb4-bubbles {
+    animation: wb4-bubbles 1.35s .75s ease-out 2 both;
+  }
+
+  .wb4-art[data-water='entering'] .wb4-inlet {
+    animation: wb4-inlet-opacity 3.3s linear both;
+  }
+
+  .wb4-art[data-water='entering'] .wb4-inlet path {
+    stroke-dasharray: 100 101;
+    animation: wb4-inlet-draw .77s linear both;
+  }
+
+  .wb4-art[data-water='entering'] .wb4-stream-window {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: wb4-close-window 3s .3s linear both;
+  }
+
+  .wb4-pour path {
+    stroke-dasharray: 100 101;
+    animation: wb4-pour 1.7s ease-out both;
+  }
+
+  .wb4-splash circle {
+    opacity: 0;
+    animation: wb4-splash .9s .55s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb4-pour {
+    animation: wb4-pour-rest .9s linear both;
+  }
+}
+
+@keyframes wb4-rise {
+  from { transform: translateY(945px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes wb4-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wb4-bubbles {
+  0% { opacity: 0; transform: translateY(26px); }
+  30% { opacity: .66; }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+
+@keyframes wb4-inlet-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes wb4-close-window {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+
+@keyframes wb4-inlet-opacity {
+  0%, 100% { opacity: 0; }
+  8%, 76% { opacity: 1; }
+}
+
+@keyframes wb4-pour {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  34%, 66% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@keyframes wb4-splash {
+  0% { opacity: 0; transform: translateY(-4px); }
+  26% { opacity: .85; }
+  100% { opacity: 0; transform: translateY(34px); }
+}
+
+@keyframes wb4-pour-rest {
+  0%, 80% { opacity: .85; }
+  100% { opacity: 0; }
+}
