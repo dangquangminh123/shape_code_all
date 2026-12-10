@@ -25,7 +25,7 @@ export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
     prefix: 'wb4',
     name: 'Water bottle with four droplet ribbons',
     vietnameseTitle: 'Bình nước và bốn dải giọt nước',
-    description: 'Hai nửa bình xếp giữa bốn dải ngang xen kẽ. Mặt nước dâng để hiện từng tầng và đung đưa trong thân bình khi tương tác.',
+    description: 'Hai nửa bình xếp giữa bốn dải ngang xen kẽ. Mặt nước dâng để hiện từng tầng. Khi tương tác, chai lắc nhẹ và nước dồn qua lại bên trong.',
     status: 'ready',
     route: '/shapes/wb4-water-bottle',
     publicSvgFolder: 'public/assets/shapes/wb4-water-bottle/',

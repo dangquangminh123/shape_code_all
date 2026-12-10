@@ -16,9 +16,8 @@ const sloshDuration = 2100;
 export default function Wb4WaterBottle() {
   const id = useId();
   const section = useRef<HTMLElement>(null);
-  const lastSlosh = useRef(-Infinity);
   const [entered, setEntered] = useState(false);
-  const [slosh, setSlosh] = useState(0);
+  const [sloshing, setSloshing] = useState(false);
 
   useEffect(() => {
     const node = section.current;
@@ -38,16 +37,17 @@ export default function Wb4WaterBottle() {
     return () => observer.disconnect();
   }, []);
 
-  function startSlosh() {
-    const now = performance.now();
-    if (now - lastSlosh.current < sloshDuration) return;
-    lastSlosh.current = now;
-    setSlosh(previous => previous + 1);
-  }
+  useEffect(() => {
+    if (!sloshing) return;
+    const timeout = window.setTimeout(() => setSloshing(false), sloshDuration);
+    return () => window.clearTimeout(timeout);
+  }, [sloshing]);
+
+  const startShake = () => setSloshing(true);
 
   return (
     <section ref={section} className="wb4-section" aria-label="Bốn bước giữ gìn nguồn nước">
-      <noscript><style>{'.wb4-art[data-water="waiting"] > .wb4-filled { opacity: 1 }'}</style></noscript>
+      <noscript><style>{'.wb4-art[data-water="waiting"] .wb4-filled { opacity: 1 }'}</style></noscript>
       <div className="wb4-stage">
         <svg className="wb4-art" data-water={entered ? 'entering' : 'waiting'} viewBox={viewBox}
           aria-hidden="true" focusable="false">
@@ -101,27 +101,46 @@ export default function Wb4WaterBottle() {
                 </g>
               );
             })}
+          </g>
 
-            <g className="wb4-bottle-shadow" fill="#092c54">
-              <use href={`#${id}-upper`} />
-              <use href={`#${id}-lower`} />
-            </g>
-            <g clipPath={`url(#${id}-bottle)`}>
-              <rect x="626" y="72" width="225" height="61" fill="#68b4d1" />
-              {waterSteps.map(({ color, y }) => (
-                <rect className="wb4-bottle-band" key={y} x="626" y={y} width="225" height={rowHeight + 1} fill={color} />
-              ))}
-              <rect x="626" y="131" width="225" height="746" fill="#103b62" opacity=".32" />
-              <g className="wb4-liquid-rise">
-                {/* The closed shape extends beyond the bottle's sides and base as its surface tilts. */}
-                <path key={slosh} className="wb4-liquid" data-sloshing={slosh > 0 ? '' : undefined}
-                  d={liquidShape} fill={`url(#${id}-liquid)`} stroke="#d1f7ff" strokeOpacity=".68" strokeWidth="4"
-                  style={{ '--wb4-slosh-duration': `${sloshDuration}ms` } as CSSProperties} />
+          <g className="wb4-bottle" data-sloshing={sloshing ? '' : undefined}
+            style={{ '--wb4-slosh-duration': `${sloshDuration}ms` } as CSSProperties}>
+            <g className="wb4-filled" clipPath={`url(#${id}-rising-water)`}>
+              <g className="wb4-bottle-shadow" fill="#092c54">
+                <use href={`#${id}-upper`} />
+                <use href={`#${id}-lower`} />
               </g>
-              <rect x="626" y="72" width="225" height="806" fill={`url(#${id}-glass)`} />
-              <rect x="697" y="112" width="87" height="20" rx="7" fill="#092c54" />
+              <g clipPath={`url(#${id}-bottle)`}>
+                <rect x="626" y="72" width="225" height="61" fill="#68b4d1" />
+                {waterSteps.map(({ color, y }) => (
+                  <rect className="wb4-bottle-band" key={y} x="626" y={y} width="225" height={rowHeight + 1} fill={color} />
+                ))}
+                <rect x="626" y="131" width="225" height="746" fill="#103b62" opacity=".32" />
+                <g className="wb4-liquid-rise">
+                  {/* Extend the liquid past the sides and base so it stays against the glass as it tilts. */}
+                  <path className="wb4-liquid" d={liquidShape} fill={`url(#${id}-liquid)`}
+                    stroke="#d1f7ff" strokeOpacity=".68" strokeWidth="4" />
+                </g>
+                <rect x="626" y="72" width="225" height="806" fill={`url(#${id}-glass)`} />
+                <rect x="697" y="112" width="87" height="20" rx="7" fill="#092c54" />
+                {waterSteps.map(({ y, reveal }, index) => (
+                  <g key={y} className="wb4-copy" fill="#fff"
+                    style={{ '--wb4-copy-delay': `${reveal}ms` } as CSSProperties}>
+                    <text className="wb4-step" x={bottleCenter} y={y + 65}
+                      textAnchor="middle" textLength="56" lengthAdjust="spacingAndGlyphs">BƯỚC</text>
+                    <text className="wb4-number" x={bottleCenter} y={y + 146}
+                      textAnchor="middle" textLength="86" lengthAdjust="spacingAndGlyphs">0{index + 1}</text>
+                  </g>
+                ))}
+              </g>
             </g>
+            <g className="wb4-inlet" clipPath={`url(#${id}-above-water)`} fill="none" strokeLinecap="round">
+              <path d={inlet} pathLength="100" stroke="#3dadde" strokeWidth="15" />
+              <path d={inlet} pathLength="100" stroke="#c5f4ff" strokeWidth="4" />
+            </g>
+          </g>
 
+          <g className="wb4-filled" clipPath={`url(#${id}-rising-water)`}>
             {waterSteps.map(({ y, dropX, side, title, lines, icon: Icon, reveal }, index) => {
               const left = side === 'left';
               const headingX = left ? 242 : 1128;
@@ -144,23 +163,14 @@ export default function Wb4WaterBottle() {
                     <text className="wb4-description">
                       {lines.map((line, lineIndex) => <tspan key={line} x={bodyX} y={y + 67 + lineIndex * 33}>{line}</tspan>)}
                     </text>
-                    <text className="wb4-step" x={bottleCenter} y={y + 65}
-                      textAnchor="middle" textLength="56" lengthAdjust="spacingAndGlyphs">BƯỚC</text>
-                    <text className="wb4-number" x={bottleCenter} y={y + 146}
-                      textAnchor="middle" textLength="86" lengthAdjust="spacingAndGlyphs">0{index + 1}</text>
                   </g>
                 </g>
               );
             })}
           </g>
-
-          <g className="wb4-inlet" clipPath={`url(#${id}-above-water)`} fill="none" strokeLinecap="round">
-            <path d={inlet} pathLength="100" stroke="#3dadde" strokeWidth="15" />
-            <path d={inlet} pathLength="100" stroke="#c5f4ff" strokeWidth="4" />
-          </g>
         </svg>
-        <button className="wb4-trigger" type="button" aria-label="Làm mặt nước trong chai đung đưa"
-          onPointerEnter={event => { if (event.pointerType === 'mouse') startSlosh(); }} onClick={startSlosh} />
+        <button className="wb4-trigger" type="button" aria-label="Lắc chai nước"
+          onPointerEnter={event => { if (event.pointerType === 'mouse') startShake(); }} onClick={startShake} />
       </div>
       <ol className="wb4-accessible-steps">
         {waterSteps.map(({ title, lines }) => <li key={title[0] + title[1]}>{title.join(' ')}. {lines.join(' ')}</li>)}
