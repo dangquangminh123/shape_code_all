@@ -23,31 +23,35 @@
   outline-offset: 3px;
 }
 
+.sh4-scene {
+  display: grid;
+  overflow: hidden;
+}
+
 .sh4-art {
+  grid-area: 1 / 1;
   display: block;
   width: 100%;
   height: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sh4-art[data-motion='playing'] .sh4-hook-swivel {
-    transform-origin: 0 0;
-    animation: sh4-swivel 1.55s ease-in-out both;
+  .sh4-scene[data-motion='playing'] .sh4-frame {
+    --sh4-perspective: clamp(850px, 180vw, 1800px);
+    transform-box: border-box;
+    animation: sh4-frame-turn 1.65s ease-in-out both;
   }
 
-  .sh4-art[data-motion='playing'] .sh4-bag-swing {
+  .sh4-scene[data-motion='playing'] .sh4-bag-swing {
     transform-origin: 0 0;
     animation: sh4-breeze 3.8s var(--sh4-delay) ease-in-out both;
   }
 }
 
-/* Project the hook onto the picture plane as it turns around its vertical stem. */
-@keyframes sh4-swivel {
-  0%, 100% { transform: scaleX(1); }
-  27% { transform: scaleX(.2); }
-  43% { transform: scaleX(-.3); }
-  65% { transform: scaleX(.4); }
-  86% { transform: scaleX(1.04); }
+@keyframes sh4-frame-turn {
+  0%, 100% { transform: perspective(var(--sh4-perspective)) rotateY(0deg); }
+  43% { transform: perspective(var(--sh4-perspective)) rotateY(62deg); }
+  80% { transform: perspective(var(--sh4-perspective)) rotateY(-6deg); }
 }
 
 @keyframes sh4-breeze {

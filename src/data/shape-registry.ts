@@ -25,7 +25,7 @@ export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
     prefix: 'sh4',
     name: 'SALE shopping bag hanger',
     vietnameseTitle: 'Móc treo bốn túi SALE',
-    description: 'Bốn túi có chữ S, A, L, E treo lệch góc dưới thanh ngang. Đầu móc xoay vào rồi mở ra khi các túi đung đưa.',
+    description: 'Bốn túi có chữ S, A, L, E đung đưa dưới khung tam giác và thanh ngang xoay vào rồi mở ra.',
     status: 'ready',
     route: '/shapes/sh4-sale-hanger',
     publicSvgFolder: 'public/assets/shapes/sh4-sale-hanger/',
