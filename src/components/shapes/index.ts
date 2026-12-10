@@ -60,3 +60,5 @@ export { default as Bc4Briefcase } from './bc4-briefcase/Bc4Briefcase';
 export { default as Gs8StrategyFlower } from './gs8-strategy-flower/Gs8StrategyFlower';
 
 export { default as Cg5CreamGel } from './cg5-cream-gel/Cg5CreamGel';
+
+export { default as Sh4SaleHanger } from './sh4-sale-hanger/Sh4SaleHanger';

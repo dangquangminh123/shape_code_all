@@ -1,0 +1,60 @@
+.sh4-section {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: clamp(8px, 1.8vw, 24px) clamp(6px, 2vw, 24px);
+  background: #fff;
+}
+
+.sh4-replay {
+  display: block;
+  width: min(100%, 850px);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sh4-replay:focus-visible {
+  outline: 2px solid #225c70;
+  outline-offset: 3px;
+}
+
+.sh4-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sh4-art[data-motion='playing'] .sh4-hook-swivel {
+    transform-origin: 0 0;
+    animation: sh4-swivel 1.55s ease-in-out both;
+  }
+
+  .sh4-art[data-motion='playing'] .sh4-bag-swing {
+    transform-origin: 0 0;
+    animation: sh4-breeze 3.8s var(--sh4-delay) ease-in-out both;
+  }
+}
+
+/* Project the hook onto the picture plane as it turns around its vertical stem. */
+@keyframes sh4-swivel {
+  0%, 100% { transform: scaleX(1); }
+  27% { transform: scaleX(.2); }
+  43% { transform: scaleX(-.3); }
+  65% { transform: scaleX(.4); }
+  86% { transform: scaleX(1.04); }
+}
+
+@keyframes sh4-breeze {
+  0%, 100% { transform: rotate(0); }
+  17% { transform: rotate(var(--sh4-angle)); }
+  36% { transform: rotate(calc(var(--sh4-angle) * -.84)); }
+  55% { transform: rotate(calc(var(--sh4-angle) * .53)); }
+  73% { transform: rotate(calc(var(--sh4-angle) * -.29)); }
+  88% { transform: rotate(calc(var(--sh4-angle) * .11)); }
+}

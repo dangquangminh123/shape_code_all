@@ -21,6 +21,23 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'sh4-sale-hanger',
+    prefix: 'sh4',
+    name: 'SALE shopping bag hanger',
+    vietnameseTitle: 'Móc treo bốn túi SALE',
+    description: 'Bốn túi có chữ S, A, L, E treo lệch góc dưới thanh ngang. Đầu móc xoay vào rồi mở ra khi các túi đung đưa.',
+    status: 'ready',
+    route: '/shapes/sh4-sale-hanger',
+    publicSvgFolder: 'public/assets/shapes/sh4-sale-hanger/',
+    componentSourceFolder: 'src/components/shapes/sh4-sale-hanger/',
+    assets: [
+      { role: 'Túi mua sắm', level: 1, prefixedFileName: 'originals/sh4-shopping-bag.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Đường viền thân túi được dùng cho cả bốn túi.' },
+      { role: 'Móc treo', level: 2, prefixedFileName: 'originals/sh4-hanger.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Đường viền đầu móc và thanh ngang của móc treo.' },
+    ],
+  },
+  {
     id: 'cg5-cream-gel',
     prefix: 'cg5',
     name: 'Cream tube with five gel ribbons',

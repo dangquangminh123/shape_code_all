@@ -16,3 +16,4 @@ public/assets/shapes/bc4-briefcase/originals/*.svg -text whitespace=-cr-at-eol,-
 # Preserve the Illustrator source files for the strategy flower.
 public/assets/shapes/gs8-strategy-flower/originals/*.svg -text whitespace=-cr-at-eol,-blank-at-eol,-blank-at-eof
 public/assets/shapes/cg5-cream-gel/originals/*.svg -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+public/assets/shapes/sh4-sale-hanger/originals/*.svg -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

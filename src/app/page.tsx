@@ -1,3 +1,4 @@
+import Sh4SaleHanger from '@/components/shapes/sh4-sale-hanger/Sh4SaleHanger';
 import Cg5CreamGel from '@/components/shapes/cg5-cream-gel/Cg5CreamGel';
 import Gs8StrategyFlower from '@/components/shapes/gs8-strategy-flower/Gs8StrategyFlower';
 import Bc4Briefcase from '@/components/shapes/bc4-briefcase/Bc4Briefcase';
@@ -86,6 +87,7 @@ export default function HomePage() {
       <Bc4Briefcase />
       <Gs8StrategyFlower />
       <Cg5CreamGel />
+      <Sh4SaleHanger />
     </>
   );
 }
