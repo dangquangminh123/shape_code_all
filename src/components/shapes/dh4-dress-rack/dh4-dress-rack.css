@@ -1,0 +1,108 @@
+.dh4-section {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: clamp(8px, 2vw, 28px) clamp(5px, 1.6vw, 20px);
+  background: #fff;
+}
+
+.dh4-stage {
+  width: min(100%, 1120px);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dh4-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: 5px Arial, Helvetica, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.dh4-suspension {
+  cursor: pointer;
+  transform-box: view-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dh4-suspension:focus-visible {
+  outline: none;
+}
+
+.dh4-suspension:focus-visible .dh4-banner {
+  filter: drop-shadow(0 0 .55px #172c35) drop-shadow(0 0 .55px #172c35);
+}
+
+.dh4-fabric {
+  filter: drop-shadow(1px .5px 1px #33200f50);
+}
+
+.dh4-title {
+  font-size: 6.2px;
+  font-weight: 800;
+}
+
+.dh4-description {
+  font-size: 5.15px;
+  font-weight: 500;
+}
+
+.dh4-label {
+  font-size: 4.4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dh4-percent {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .dh4-title { font-size: 7.1px; }
+  .dh4-description { font-size: 6.45px; }
+  .dh4-label { font-size: 4.85px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dh4-stage[data-motion='waiting'] .dh4-arrival {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dh4-stage[data-motion='entering'] .dh4-rack-drop {
+    animation: dh4-drop-rack .68s cubic-bezier(.28, .78, .31, 1) both;
+  }
+
+  .dh4-stage[data-motion='entering'] .dh4-hook {
+    animation: dh4-seat-hook .44s var(--dh4-hook-delay) ease-out both;
+  }
+
+  .dh4-stage[data-motion='entering'] .dh4-garment {
+    animation: dh4-lift-dress .65s var(--dh4-dress-delay) cubic-bezier(.21, .66, .27, 1) both;
+  }
+}
+
+@keyframes dh4-drop-rack {
+  0% { opacity: 0; transform: translateY(-176px); }
+  24% { opacity: 1; }
+  72% { transform: translateY(3px); }
+  88% { transform: translateY(-1.5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dh4-seat-hook {
+  0% { opacity: 0; transform: translateY(-26px); }
+  38% { opacity: 1; }
+  77% { transform: translateY(1.3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dh4-lift-dress {
+  0% { opacity: 0; transform: translateY(123px); }
+  36% { opacity: 1; }
+  80% { transform: translateY(-1.8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

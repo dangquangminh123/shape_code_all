@@ -21,6 +21,27 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'dh4-dress-rack',
+    prefix: 'dh4',
+    name: 'Four dresses on a rack with staggered banners',
+    vietnameseTitle: 'Giá treo bộ sưu tập bốn váy',
+    description: 'Bốn váy xếp lớp trên một sào treo, với dải mũi tên so le. Sào rơi xuống trước, sau đó móc vào sào và váy bay lên. Tương tác với từng váy để móc và váy đung đưa cùng nhau.',
+    status: 'ready',
+    route: '/shapes/dh4-dress-rack',
+    publicSvgFolder: 'public/assets/shapes/dh4-dress-rack/',
+    componentSourceFolder: 'src/components/shapes/dh4-dress-rack/',
+    assets: [
+      { role: 'Thân váy', level: 1, prefixedFileName: 'dh4-dress.svg',
+        dimensions: 'viewBox 1378.7 88.5 1242.8 2323', description: 'Đường bao váy và cổ áo dùng cho bốn lớp vải.' },
+      { role: 'Dải mũi tên', level: 2, prefixedFileName: 'dh4-banner.svg',
+        dimensions: 'viewBox 138.5 1026.8 3651.2 550', description: 'Mép gốc vát nhẹ và đuôi hình mũi tên ở bên phải.' },
+      { role: 'Móc treo', level: 3, prefixedFileName: 'dh4-hanger.svg',
+        dimensions: 'viewBox 814.8 704.6 2370.2 1109.11', description: 'Đầu móc, hai vai và thanh ngang của từng móc.' },
+      { role: 'Khung sào', level: 4, prefixedFileName: 'dh4-rack.svg',
+        dimensions: 'viewBox 637.1 182.4 2725.9 2192.3', description: 'Hai chân đế, trụ đứng và thanh ngang dùng chung.' },
+    ],
+  },
+  {
     id: 'wb4-water-bottle',
     prefix: 'wb4',
     name: 'Water bottle with four droplet ribbons',

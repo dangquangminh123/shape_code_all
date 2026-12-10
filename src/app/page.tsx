@@ -1,3 +1,4 @@
+import Dh4DressRack from '@/components/shapes/dh4-dress-rack/Dh4DressRack';
 import Wb4WaterBottle from '@/components/shapes/wb4-water-bottle/Wb4WaterBottle';
 import Sh4SaleHanger from '@/components/shapes/sh4-sale-hanger/Sh4SaleHanger';
 import Cg5CreamGel from '@/components/shapes/cg5-cream-gel/Cg5CreamGel';
@@ -90,6 +91,7 @@ export default function HomePage() {
       <Cg5CreamGel />
       <Sh4SaleHanger />
       <Wb4WaterBottle />
+      <Dh4DressRack />
     </>
   );
 }
