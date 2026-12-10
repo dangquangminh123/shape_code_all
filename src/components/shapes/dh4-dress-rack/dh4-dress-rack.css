@@ -23,12 +23,9 @@
 
 .dh4-suspension {
   cursor: pointer;
+  outline: none;
   transform-box: view-box;
   -webkit-tap-highlight-color: transparent;
-}
-
-.dh4-suspension:focus-visible {
-  outline: none;
 }
 
 .dh4-suspension:focus-visible .dh4-banner {
