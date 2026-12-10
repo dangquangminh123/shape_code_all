@@ -88,14 +88,8 @@
   white-space: nowrap;
 }
 
-.wb4-inlet,
-.wb4-foam,
-.wb4-bubbles {
+.wb4-inlet {
   opacity: 0;
-}
-
-.wb4-flow {
-  animation: wb4-flow-visibility var(--wb4-flow-duration) linear both;
 }
 
 @media (max-width: 550px) {
@@ -111,16 +105,13 @@
     animation: wb4-rise 3s .3s linear both;
   }
 
+  .wb4-art[data-water='entering'] .wb4-liquid-rise {
+    animation: wb4-rise 3s .3s linear both;
+    --wb4-rise-height: 660px;
+  }
+
   .wb4-art[data-water='entering'] .wb4-copy {
     animation: wb4-appear .53s var(--wb4-copy-delay) ease-out both;
-  }
-
-  .wb4-art[data-water='entering'] .wb4-foam {
-    opacity: .85;
-  }
-
-  .wb4-art[data-water='entering'] .wb4-bubbles {
-    animation: wb4-bubbles 1.35s .75s ease-out 2 both;
   }
 
   .wb4-art[data-water='entering'] .wb4-inlet {
@@ -138,41 +129,21 @@
     animation: wb4-close-window 3s .3s linear both;
   }
 
-  .wb4-flow-current[data-side='right'] {
-    --wb4-current-offset: -22;
-  }
-
-  .wb4-flow-current path {
-    animation: wb4-flow-travel var(--wb4-flow-duration) linear both;
-  }
-
-  .wb4-flow-ribbon {
-    stroke-dasharray: 32 20;
-  }
-
-  .wb4-flow-glint {
-    stroke-dasharray: 11 9 6 26;
-  }
-
-  .wb4-flow-bubbles {
-    animation: wb4-bubbles var(--wb4-flow-duration) linear both;
+  .wb4-liquid[data-sloshing] {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: wb4-slosh var(--wb4-slosh-duration) ease-in-out both;
   }
 }
 
 @keyframes wb4-rise {
-  from { transform: translateY(945px); }
+  from { transform: translateY(var(--wb4-rise-height, 945px)); }
   to { transform: translateY(0); }
 }
 
 @keyframes wb4-appear {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes wb4-bubbles {
-  0% { opacity: 0; transform: translateY(26px); }
-  30% { opacity: .66; }
-  100% { opacity: 0; transform: translateY(-80px); }
 }
 
 @keyframes wb4-inlet-draw {
@@ -190,12 +161,11 @@
   8%, 76% { opacity: 1; }
 }
 
-@keyframes wb4-flow-visibility {
-  0%, 100% { opacity: 0; }
-  18%, 72% { opacity: 1; }
-}
-
-@keyframes wb4-flow-travel {
-  from { stroke-dashoffset: var(--wb4-current-offset, 0); }
-  to { stroke-dashoffset: calc(var(--wb4-current-offset, 0) - 104); }
+@keyframes wb4-slosh {
+  0%, 100% { transform: skewY(0); }
+  17% { transform: skewY(-23deg); }
+  38% { transform: skewY(19deg); }
+  58% { transform: skewY(-13deg); }
+  75% { transform: skewY(8deg); }
+  89% { transform: skewY(-4deg); }
 }

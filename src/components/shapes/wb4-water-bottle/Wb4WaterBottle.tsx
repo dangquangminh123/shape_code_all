@@ -10,18 +10,15 @@ import './wb4-water-bottle.css';
 const viewBox = `${artboard.x} ${artboard.y} ${artboard.width} ${artboard.height}`;
 const waterEdge = 'M45-14 C121-39 192 9 268-13 S413-36 490-14 S634 10 710-14 S856-38 932-14 S1077 8 1153-14 S1300-37 1424-14';
 const inlet = 'M741 28C726 123 762 233 741 348S730 489 741 574S754 721 741 884';
-const currents = [
-  'M720 143C735 199 648 226 669 296S741 377 685 466S661 555 696 619S744 720 682 787Q671 821 721 870',
-  'M763 139C738 201 837 230 813 313S753 394 800 475S824 572 790 630S750 724 805 791Q816 828 768 874',
-];
-const flowDuration = 1700;
+const liquidShape = 'M600 244C646 233 696 234 740 243S831 253 880 241V1000H600Z';
+const sloshDuration = 2100;
 
 export default function Wb4WaterBottle() {
   const id = useId();
   const section = useRef<HTMLElement>(null);
-  const lastFlow = useRef(-Infinity);
+  const lastSlosh = useRef(-Infinity);
   const [entered, setEntered] = useState(false);
-  const [flow, setFlow] = useState(0);
+  const [slosh, setSlosh] = useState(0);
 
   useEffect(() => {
     const node = section.current;
@@ -41,11 +38,11 @@ export default function Wb4WaterBottle() {
     return () => observer.disconnect();
   }, []);
 
-  function startFlow() {
+  function startSlosh() {
     const now = performance.now();
-    if (now - lastFlow.current < flowDuration) return;
-    lastFlow.current = now;
-    setFlow(previous => previous + 1);
+    if (now - lastSlosh.current < sloshDuration) return;
+    lastSlosh.current = now;
+    setSlosh(previous => previous + 1);
   }
 
   return (
@@ -75,11 +72,11 @@ export default function Wb4WaterBottle() {
               <stop offset=".58" stopColor="#fff" stopOpacity=".035" />
               <stop offset="1" stopColor="#021d36" stopOpacity=".14" />
             </linearGradient>
-            <linearGradient id={`${id}-current`} x1="0" x2="0" y1="0" y2="1">
-              <stop stopColor="#c9f9ff" stopOpacity="0" />
-              <stop offset=".22" stopColor="#a9f0ff" stopOpacity=".55" />
-              <stop offset=".72" stopColor="#7cd9fa" stopOpacity=".6" />
-              <stop offset="1" stopColor="#a9f0ff" stopOpacity="0" />
+            <linearGradient id={`${id}-liquid`} x1="0" x2="0" y1="0" y2="1">
+              <stop stopColor="#87e4f8" stopOpacity=".43" />
+              <stop offset=".24" stopColor="#50c5e9" stopOpacity=".33" />
+              <stop offset=".7" stopColor="#35a9d6" stopOpacity=".25" />
+              <stop offset="1" stopColor="#1f75b1" stopOpacity=".32" />
             </linearGradient>
             {waterSteps.map(({ color, light, shade, y }) => (
               <linearGradient id={`${id}-drop-${y}`} key={y} x1="0" x2="1" y1=".05" y2="1">
@@ -114,38 +111,15 @@ export default function Wb4WaterBottle() {
               {waterSteps.map(({ color, y }) => (
                 <rect className="wb4-bottle-band" key={y} x="626" y={y} width="225" height={rowHeight + 1} fill={color} />
               ))}
+              <rect x="626" y="131" width="225" height="746" fill="#103b62" opacity=".32" />
+              <g className="wb4-liquid-rise">
+                {/* The closed shape extends beyond the bottle's sides and base as its surface tilts. */}
+                <path key={slosh} className="wb4-liquid" data-sloshing={slosh > 0 ? '' : undefined}
+                  d={liquidShape} fill={`url(#${id}-liquid)`} stroke="#d1f7ff" strokeOpacity=".68" strokeWidth="4"
+                  style={{ '--wb4-slosh-duration': `${sloshDuration}ms` } as CSSProperties} />
+              </g>
               <rect x="626" y="72" width="225" height="806" fill={`url(#${id}-glass)`} />
               <rect x="697" y="112" width="87" height="20" rx="7" fill="#092c54" />
-              <path className="wb4-foam wb4-water-level" d={waterEdge}
-                fill="none" stroke="#d5f8ff" strokeWidth="13" strokeLinecap="round" />
-              <g className="wb4-bubbles" fill="none" stroke="#d2f5ff" strokeWidth="2.5">
-                <circle cx="708" cy="836" r="8" />
-                <circle cx="758" cy="783" r="12" />
-                <circle cx="733" cy="732" r="5.5" />
-                <circle cx="774" cy="694" r="7" />
-                <circle cx="704" cy="653" r="7.5" />
-              </g>
-              {flow > 0 && (
-                <g className="wb4-flow" key={flow} pointerEvents="none" fill="none" strokeLinecap="round"
-                  style={{ '--wb4-flow-duration': `${flowDuration}ms` } as CSSProperties}>
-                  {currents.map((path, index) => (
-                    <g key={path} className="wb4-flow-current" data-side={index === 0 ? 'left' : 'right'}>
-                      <path className="wb4-flow-ribbon" d={path} pathLength="100"
-                        stroke={`url(#${id}-current)`} strokeWidth="25" />
-                      <path className="wb4-flow-glint" d={path} pathLength="100"
-                        stroke="#d4faff" strokeWidth="5" strokeOpacity=".78" />
-                    </g>
-                  ))}
-                  <g className="wb4-flow-bubbles" stroke="#d2f8ff" strokeWidth="3" strokeOpacity=".77">
-                    <circle cx="681" cy="296" r="9" />
-                    <circle cx="803" cy="376" r="7" />
-                    <circle cx="669" cy="519" r="6" />
-                    <circle cx="800" cy="591" r="10" />
-                    <circle cx="686" cy="771" r="8" />
-                    <circle cx="799" cy="819" r="6" />
-                  </g>
-                </g>
-              )}
             </g>
 
             {waterSteps.map(({ y, dropX, side, title, lines, icon: Icon, reveal }, index) => {
@@ -185,8 +159,8 @@ export default function Wb4WaterBottle() {
             <path d={inlet} pathLength="100" stroke="#c5f4ff" strokeWidth="4" />
           </g>
         </svg>
-        <button className="wb4-trigger" type="button" aria-label="Cho nước chảy bên trong chai"
-          onPointerEnter={event => { if (event.pointerType === 'mouse') startFlow(); }} onClick={startFlow} />
+        <button className="wb4-trigger" type="button" aria-label="Làm mặt nước trong chai đung đưa"
+          onPointerEnter={event => { if (event.pointerType === 'mouse') startSlosh(); }} onClick={startSlosh} />
       </div>
       <ol className="wb4-accessible-steps">
         {waterSteps.map(({ title, lines }) => <li key={title[0] + title[1]}>{title.join(' ')}. {lines.join(' ')}</li>)}
