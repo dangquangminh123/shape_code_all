@@ -1,3 +1,4 @@
+import EcologyLeaves from '@/components/shapes/el5-ecology-leaves/EcologyLeaves';
 import Dh4DressRack from '@/components/shapes/dh4-dress-rack/Dh4DressRack';
 import Wb4WaterBottle from '@/components/shapes/wb4-water-bottle/Wb4WaterBottle';
 import Sh4SaleHanger from '@/components/shapes/sh4-sale-hanger/Sh4SaleHanger';
@@ -92,6 +93,7 @@ export default function HomePage() {
       <Sh4SaleHanger />
       <Wb4WaterBottle />
       <Dh4DressRack />
+      <EcologyLeaves />
     </>
   );
 }

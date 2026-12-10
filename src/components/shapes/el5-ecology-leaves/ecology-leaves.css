@@ -1,0 +1,133 @@
+.el5-section {
+  display: grid;
+  justify-items: center;
+  padding: clamp(8px, 1.9vw, 26px) clamp(5px, 1.3vw, 18px);
+  background: #fff;
+}
+
+.el5-art {
+  display: block;
+  width: min(100%, 1510px);
+  height: auto;
+  color: #213e30;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.el5-card {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.el5-card:focus-visible .el5-frame {
+  stroke: #113f31;
+  stroke-width: 9;
+}
+
+.el5-badge {
+  filter: drop-shadow(0 2px 1.5px #26453929);
+}
+
+.el5-step, .el5-number {
+  fill: #3a4840;
+  font-weight: 800;
+}
+
+.el5-step { font-size: 10px; }
+.el5-number { font-size: 32px; }
+
+.el5-title {
+  fill: #175139;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.el5-copy, .el5-short {
+  fill: currentColor;
+  font-size: 12px;
+}
+
+.el5-short, .el5-mobile-detail { display: none; }
+
+.el5-leaf, .el5-leaf-arrival {
+  transform-box: fill-box;
+  transform-origin: 24% 83%;
+}
+
+.el5-foliage, .el5-foliage-arrival {
+  transform-box: fill-box;
+  transform-origin: 18% 62%;
+}
+
+@media (max-width: 700px) {
+  .el5-title { font-size: 33px; }
+  .el5-copy { display: none; }
+  .el5-short {
+    display: initial;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .el5-mobile-detail {
+    display: block;
+    width: min(100%, 38rem);
+    color: #20392d;
+  }
+  .el5-mobile-detail article {
+    margin: 10px 0 4px;
+    padding: 5px 12px;
+    border-left: 3px solid;
+  }
+  .el5-mobile-detail h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .el5-mobile-detail p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.48;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .el5-art[data-motion='waiting'] .el5-arrival {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .el5-art[data-motion='entering'] .el5-copy-arrival {
+    animation: el5-copy-in .82s calc(var(--el5-delay) + .22s) ease-out both;
+  }
+
+  .el5-art[data-motion='entering'] .el5-leaf-arrival {
+    animation: el5-leaf-in 1.55s var(--el5-delay) ease-in-out both;
+  }
+
+  .el5-art[data-motion='entering'] .el5-foliage-arrival {
+    animation: el5-foliage-in 1.18s calc(var(--el5-delay) + var(--el5-offset, .29s)) ease-in-out both;
+  }
+
+  .el5-edge-arrival { --el5-offset: .38s; }
+}
+
+@keyframes el5-copy-in {
+  from { opacity: 0; transform: translate(8px, 7px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+
+@keyframes el5-leaf-in {
+  0% { opacity: 0; transform: translate(-26px, 15px) rotate(-8deg) skewX(-6deg); }
+  38% { opacity: .8; transform: translate(4px, -4px) rotate(4deg) skewX(3deg); }
+  68% { opacity: 1; transform: translate(-3px, 2px) rotate(-2.2deg) skewX(-2deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0) skewX(0); }
+}
+
+@keyframes el5-foliage-in {
+  0% { opacity: 0; transform: translate(-15px, 11px) rotate(-13deg); }
+  45% { opacity: 1; transform: translate(3px, -4px) rotate(8deg); }
+  73% { transform: translate(-1px, 1px) rotate(-3deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0); }
+}

@@ -21,6 +21,23 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'el5-ecology-leaves',
+    prefix: 'el5',
+    name: 'Five ecology leaf callouts',
+    vietnameseTitle: 'Năm bước sống xanh',
+    description: 'Năm cụm lá xếp thành hai hàng, có huy hiệu bước và khung chú thích đuôi nhọn. Lá lớn và bụi lá hiện dần rồi đung đưa khi tương tác.',
+    status: 'ready',
+    route: '/shapes/el5-ecology-leaves',
+    publicSvgFolder: 'public/assets/shapes/el5-ecology-leaves/',
+    componentSourceFolder: 'src/components/shapes/el5-ecology-leaves/',
+    assets: [
+      { role: 'Lá chính', level: 1, prefixedFileName: 'el5-leaf.svg',
+        dimensions: 'viewBox 926.72 83.3 2146.6 2126.54', description: 'Lá lớn mang biểu tượng, dùng cho cả năm cụm.' },
+      { role: 'Bụi lá', level: 2, prefixedFileName: 'el5-foliage.svg',
+        dimensions: 'viewBox 385.4 216.9 3229.1 2131.7', description: 'Bụi lá trang trí ở cạnh phải và cạnh dưới của khung.' },
+    ],
+  },
+  {
     id: 'dh4-dress-rack',
     prefix: 'dh4',
     name: 'Four dresses on a rack with staggered banners',
