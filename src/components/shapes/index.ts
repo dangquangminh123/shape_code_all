@@ -58,3 +58,5 @@ export { default as Dv6DiversityWheel } from './dv6-diversity-wheel/Dv6Diversity
 export { default as Bc4Briefcase } from './bc4-briefcase/Bc4Briefcase';
 
 export { default as Gs8StrategyFlower } from './gs8-strategy-flower/Gs8StrategyFlower';
+
+export { default as Cg5CreamGel } from './cg5-cream-gel/Cg5CreamGel';

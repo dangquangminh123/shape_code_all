@@ -21,6 +21,23 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'cg5-cream-gel',
+    prefix: 'cg5',
+    name: 'Cream tube with five gel ribbons',
+    vietnameseTitle: 'Bình kem dưỡng và năm dải gel',
+    description: 'Bình kem hiện dần rồi lắc nhẹ, cạnh năm dải gel chảy ra theo hai hướng xen kẽ.',
+    status: 'ready',
+    route: '/shapes/cg5-cream-gel',
+    publicSvgFolder: 'public/assets/shapes/cg5-cream-gel/',
+    componentSourceFolder: 'src/components/shapes/cg5-cream-gel/',
+    assets: [
+      { role: 'Bình kem', level: 1, prefixedFileName: 'originals/cg5-cream-tube.svg',
+        dimensions: 'viewBox 0 0 245.3 555', description: 'Đường nét của thân, mép ép và nắp bình.' },
+      { role: 'Dải gel', level: 2, prefixedFileName: 'originals/cg5-gel-ribbon.svg',
+        dimensions: 'viewBox 0 0 4000 2500', description: 'Một đường viền dùng chung cho năm dải gel xen kẽ.' },
+    ],
+  },
+  {
     id: 'gs8-strategy-flower',
     prefix: 'gs8',
     name: 'Eight-petal strategy flower',

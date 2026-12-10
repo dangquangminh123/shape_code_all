@@ -1,3 +1,4 @@
+import Cg5CreamGel from '@/components/shapes/cg5-cream-gel/Cg5CreamGel';
 import Gs8StrategyFlower from '@/components/shapes/gs8-strategy-flower/Gs8StrategyFlower';
 import Bc4Briefcase from '@/components/shapes/bc4-briefcase/Bc4Briefcase';
 import Dv6DiversityWheel from '@/components/shapes/dv6-diversity-wheel/Dv6DiversityWheel';
@@ -84,6 +85,7 @@ export default function HomePage() {
       <Dv6DiversityWheel />
       <Bc4Briefcase />
       <Gs8StrategyFlower />
+      <Cg5CreamGel />
     </>
   );
 }
