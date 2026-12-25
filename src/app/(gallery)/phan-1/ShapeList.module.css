@@ -1,0 +1,12 @@
+/* Preserve the natural height of pre-rendered shapes without fetching every
+   mask at once. Browsers without scripting keep the original static artwork. */
+@media (scripting: enabled) {
+  .deferred:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .deferred:not(:focus-within) * {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}

@@ -1,20 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import styles from './ShapeList.module.css';
 
 const subscribe = () => () => {};
 const measuredHeights = new Map<number, number>();
 
 export default function ShapeList({ children }: { children: ReactNode[] }) {
-  // Hydrate all shapes on a direct visit, keeping the complete static HTML for
-  // no-JS clients. Client-side returns only need the first screen immediately.
+  // Keep the static markup on direct visits. On client-side returns, rebuild
+  // only nearby shapes. Both paths load SVG masks as the user scrolls.
   const hydrating = useSyncExternalStore(subscribe, () => false, () => true);
-  const [mounted, setMounted] = useState<Set<number> | null>(() => hydrating ? null : new Set([0]));
+  const [hasMarkup] = useState(hydrating);
+  const [ready, setReady] = useState<Set<number> | null>(() => new Set([0, 1]));
   const slots = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
     if (!window.IntersectionObserver || !window.ResizeObserver) {
-      setMounted(null);
+      setReady(null);
       return;
     }
 
@@ -31,7 +33,7 @@ export default function ShapeList({ children }: { children: ReactNode[] }) {
       const entering = entries.filter(entry => entry.isIntersecting);
       if (!entering.length) return;
       entering.forEach(({ target }) => nearby.unobserve(target));
-      setMounted(previous => {
+      setReady(previous => {
         if (!previous) return null;
         const next = new Set(previous);
         entering.forEach(({ target }) => next.add(Number(target.getAttribute('data-shape'))));
@@ -41,7 +43,7 @@ export default function ShapeList({ children }: { children: ReactNode[] }) {
 
     for (const slot of slots.current) {
       sizes.observe(slot);
-      if (!slot.firstElementChild) nearby.observe(slot);
+      if (slot.classList.contains(styles.deferred)) nearby.observe(slot);
     }
     return () => {
       nearby.disconnect();
@@ -50,11 +52,13 @@ export default function ShapeList({ children }: { children: ReactNode[] }) {
   }, []);
 
   return children.map((child, index) => {
-    const show = mounted === null || mounted.has(index);
+    const load = ready === null || ready.has(index);
+    const show = hasMarkup || load;
     return (
       <div
         key={index}
         data-shape={index}
+        className={load ? undefined : styles.deferred}
         ref={node => { if (node) slots.current[index] = node; }}
         style={show ? undefined : { height: measuredHeights.get(index) ?? 'min(80vw, 720px)' }}
       >

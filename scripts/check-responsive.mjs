@@ -35,6 +35,8 @@ async function checkGalleryReturn() {
     await frame();
     await frame();
     const height = document.body.scrollHeight;
+    const trophyMask = () => getComputedStyle(document.querySelector('.tc5-cup')).webkitMaskImage;
+    const deferred = !matchMedia('(scripting: enabled)').matches || trophyMask() === 'none';
     document.querySelector('nav a[href="/phan-2"]').click();
     await waitFor('.hc4-art[data-visible="true"]');
     const start = performance.now();
@@ -49,12 +51,14 @@ async function checkGalleryReturn() {
       slot.scrollIntoView({ block: 'center' });
       await waitFor('[data-shape="' + slot.dataset.shape + '"] > *');
     }
-    return { elapsed, mounted, stable, count: slots.filter(slot => slot.firstElementChild).length,
+    return { elapsed, mounted, stable, deferred, maskLoaded: trophyMask().includes('tc5-first-cup-mask.svg'),
+      count: slots.filter(slot => slot.firstElementChild).length,
       last: !!document.querySelector('.el5-section') };
   })()`);
   console.log(`Back to part 1 in ${result.elapsed}ms with ${result.mounted} shapes mounted`);
   record('return renders only nearby shapes', result.mounted > 0 && result.mounted < 6);
   record('return preserves scroll height', result.stable);
+  record('offscreen trophy mask loads on approach', result.deferred && result.maskLoaded);
   record('scrolling restores all 46 shapes', result.count === 46 && result.last);
 }
 
