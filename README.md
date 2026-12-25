@@ -15,6 +15,8 @@ npm run dev
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
+Phần 1 được dựng tĩnh khi build. Khi thay tệp mask, cần build lại để cập nhật trang này. Truy cập trực tiếp vẫn có đủ 46 mẫu trong HTML. Khi chuyển giữa hai phần, Next.js tải trước dữ liệu của phần còn lại. Lúc quay về Phần 1, `ShapeList.tsx` dùng chiều cao đã đo để giữ chỗ và dựng từng mẫu khi còn cách màn hình 900px. Mẫu đã dựng vẫn giữ trạng thái khi cuộn trong cùng trang.
+
 ## HC4 — Bốn mốc thời gian treo
 
 [Xem riêng HC4](http://localhost:3210/shapes/hc4-hanging-circles). Sửa chữ, màu và tọa độ trong `src/components/shapes/hc4-hanging-circles/HangingCircles.tsx`. Khung SVG 640 × 360 giữ nguyên vị trí so le trên điện thoại. Bản màn hình nhỏ dùng câu ngắn và giữ nội dung đầy đủ trong nhãn truy cập.
@@ -36,7 +38,7 @@ npm run typecheck
 npm run build
 ```
 
-Để kiểm tra giao diện thủ công, chạy `npm run dev` rồi mở trang chính và các trang shape trên trình duyệt ở kích thước desktop/mobile.
+Để đo thời gian chuyển phần, chạy `npm run build` rồi `npm start`. Mở terminal khác và chạy `node scripts/check-responsive.mjs`. Bài kiểm tra bấm Phần 2 rồi quay về Phần 1, ghi thời gian hiển thị mẫu đầu tiên, kiểm tra chiều cao trang và cuộn qua đủ 46 mẫu.
 
 ## CS5 — Năm thanh trụ ngang
 

@@ -19,6 +19,45 @@ function record(label, pass) {
   if (!pass) failures.push(label);
 }
 
+async function checkGalleryReturn() {
+  await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await b.navigate(`${base}/phan-1`, 414, 736, '.el5-section');
+  const result = await b.evaluate(`(async () => {
+    const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+    const waitFor = async selector => {
+      const start = performance.now();
+      while (!document.querySelector(selector)) {
+        if (performance.now() - start > 8000) throw Error('Missing ' + selector);
+        await frame();
+      }
+    };
+    await waitFor('nav a[aria-current="page"]');
+    await frame();
+    await frame();
+    const height = document.body.scrollHeight;
+    document.querySelector('nav a[href="/phan-2"]').click();
+    await waitFor('.hc4-art[data-visible="true"]');
+    const start = performance.now();
+    document.querySelector('nav a[href="/phan-1"]').click();
+    await waitFor('.ssd-wrapper');
+    await frame();
+    const elapsed = Math.round(performance.now() - start);
+    const slots = [...document.querySelectorAll('[data-shape]')];
+    const mounted = slots.filter(slot => slot.firstElementChild).length;
+    const stable = Math.abs(document.body.scrollHeight - height) <= 2;
+    for (const slot of slots) {
+      slot.scrollIntoView({ block: 'center' });
+      await waitFor('[data-shape="' + slot.dataset.shape + '"] > *');
+    }
+    return { elapsed, mounted, stable, count: slots.filter(slot => slot.firstElementChild).length,
+      last: !!document.querySelector('.el5-section') };
+  })()`);
+  console.log(`Back to part 1 in ${result.elapsed}ms with ${result.mounted} shapes mounted`);
+  record('return renders only nearby shapes', result.mounted > 0 && result.mounted < 6);
+  record('return preserves scroll height', result.stable);
+  record('scrolling restores all 46 shapes', result.count === 46 && result.last);
+}
+
 async function checkPartTwo() {
   await b.navigate(`${base}/phan-2`, 414, 736, '.hc4-art[data-visible="true"]');
   const sizes = [...widths.map(width => [width, 736]), [736, 414], [568, 320]];
@@ -104,7 +143,7 @@ try {
         const out={
           viewport:innerWidth===${width},
           defaultPart:location.pathname==='/phan-1'&&el('nav a[aria-current="page"]')?.textContent==='Phần 1',
-          allModules:q('.app-main > :not(nav)').length===46&&!el('.hc4-section'),
+          allModules:q('[data-shape] > *').length===46&&!el('.hc4-section'),
           noPageOverflow:document.documentElement.scrollWidth<=innerWidth+1,
           stackCopyFits:q('.ssd-content-box').every(fits),
           giftCopyFits:q('.gb5-body-copy').every(fits),
@@ -168,6 +207,7 @@ try {
     }
   }
   await checkPartTwo();
+  await checkGalleryReturn();
   assert.equal(b.errors.length,0,JSON.stringify(b.errors));
 } finally { await b.close(); }
 await writeFile(`${output}/results.json`,JSON.stringify({checks,failures},null,2));

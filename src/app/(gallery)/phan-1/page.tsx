@@ -1,3 +1,4 @@
+import ShapeList from './ShapeList';
 import EcologyLeaves from '@/components/shapes/el5-ecology-leaves/EcologyLeaves';
 import Dh4DressRack from '@/components/shapes/dh4-dress-rack/Dh4DressRack';
 import Wb4WaterBottle from '@/components/shapes/wb4-water-bottle/Wb4WaterBottle';
@@ -45,11 +46,14 @@ import Hb4HangerBanners from '@/components/shapes/hb4-hanger-banners/Hb4HangerBa
 import Cs5CylinderSteps from '@/components/shapes/cs5-cylinder-steps/Cs5CylinderSteps';
 import Cd10CosmeticDuo from '@/components/shapes/cd10-cosmetic-duo/Cd10CosmeticDuo';
 
+// All masks ship with the deployment. Resolve them at build time for the gallery.
+export const dynamic = 'force-static';
+
 export const metadata = { title: 'Phần 1 | Shape Showcase' };
 
 export default function PartOnePage() {
   return (
-    <>
+    <ShapeList>
       <StepStackDemo />
       <Ar5ArrowRibbonSection />
       <Hfr6HeartwheelSection />
@@ -96,6 +100,6 @@ export default function PartOnePage() {
       <Wb4WaterBottle />
       <Dh4DressRack />
       <EcologyLeaves />
-    </>
+    </ShapeList>
   );
 }

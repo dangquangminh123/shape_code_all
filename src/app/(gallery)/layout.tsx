@@ -21,7 +21,7 @@ export default function GalleryLayout({ children }: { children: React.ReactNode 
             <Link
               key={segment}
               href={`/${segment}`}
-              prefetch={false}
+              prefetch={active !== segment}
               aria-current={active === segment ? 'page' : undefined}
             >
               <Icon size={18} aria-hidden="true" />
