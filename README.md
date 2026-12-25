@@ -1,6 +1,6 @@
 # Code All Shape
 
-Next.js 15, React 19 và TypeScript. Mẫu son dưỡng môi (Step Stack) dùng trực tiếp ba SVG do người dùng cung cấp, giữ nguyên path và hai khối nội dung tiếng Việt về dưỡng môi/làm đẹp đôi môi, với tông hồng berry–san hô–hồng trầm.
+Thư viện mẫu shape tương tác dùng Next.js 15 App Router, React 19 và TypeScript.
 
 ## Chạy local
 
@@ -9,10 +9,19 @@ npm install
 npm run dev
 ```
 
-- Trang chính: http://localhost:3210
-- Đường dẫn tương thích: http://localhost:3210/shapes/step-stack-demo
+- Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
+- [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
+- [Phần 2](http://localhost:3210/phan-2) bắt đầu với bốn mốc thời gian treo bằng kẹp giấy.
 
-Trang chính hiển thị lần lượt **Step Stack → AR5 — Arrow Ribbon → HFR6 — Heartwheel → VT4 — Tube Ribbon → IH8 — Heart Elements**, mỗi mẫu trong section độc lập. Không có header, menu, bảng hướng dẫn hay nút cấu hình. Cuộn xuống để xem các mẫu; nội dung dài cuộn tự nhiên thay vì bị cắt. HFR6 có sáu thẻ nội dung tương tác bên dưới vòng tròn trên mobile.
+Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
+
+## HC4 — Bốn mốc thời gian treo
+
+[Xem riêng HC4](http://localhost:3210/shapes/hc4-hanging-circles). Sửa chữ, màu và tọa độ trong `src/components/shapes/hc4-hanging-circles/HangingCircles.tsx`. Khung SVG 640 × 360 giữ nguyên vị trí so le trên điện thoại. Bản màn hình nhỏ dùng câu ngắn và giữ nội dung đầy đủ trong nhãn truy cập.
+
+Khi mẫu vào vùng nhìn, dây và kẹp hạ xuống trước. Bốn thẻ hiện ra cùng lúc rồi sáng lần lượt từ 2014 đến 2017. Chạm, nhấp hoặc nhấn Enter/Space để bật hoặc tắt ánh sáng trên một thẻ. Escape tắt thẻ đang sáng. Chế độ giảm chuyển động hiển thị ngay cả bốn thẻ.
+
+## Một số mẫu trong Phần 1
 
 - Son dưỡng môi (Step Stack) độc lập vẫn ở http://localhost:3210/shapes/step-stack-demo, giữ nguyên hình học SVG và bố cục hai khối chữ.
 - AR5 độc lập: http://localhost:3210/shapes/ar5-arrow-ribbon.
@@ -50,7 +59,7 @@ Xem [tài liệu CS5](docs/CS5_CYLINDER_STEPS.md) để đối chiếu tọa đ�
 - Giữ bốn cột ở mọi chiều rộng. Từ **600px trở xuống**, mô tả ngắn thay mô tả dài; tên truy cập của nút vẫn chứa đầy đủ nội dung. Chữ nhỏ trên điện thoại là đánh đổi để giữ bố cục tham chiếu; người dùng vẫn có thể pinch-zoom. Có cả `mask` và `-webkit-mask`, không cần thư viện mới hoặc JavaScript đo layout.
 - Click/chạm/Enter/Space để chọn hoặc bỏ chọn; Tab, ←/→/↑/↓, Home/End để chuyển focus; Escape bỏ chọn và giữ focus. Móc, thân và vùng bấm cùng chuyển động; hình/chữ vẫn hiển thị khi không chạy JavaScript.
 
-Xem [tài liệu HB4](docs/HB4_HANGER_BANNERS.md) để đối chiếu tọa độ, tài nguyên, cách tùy chỉnh và các bước kiểm tra. Phần kiểm thử cũ có số lượng cố định 17 mẫu không phải xác nhận kiểm thử cho HB4.
+Xem [tài liệu HB4](docs/HB4_HANGER_BANNERS.md) để đối chiếu tọa độ, tài nguyên, cách tùy chỉnh và các bước kiểm tra.
 
 ## LM6 — Cấp độ & cột mốc (shape 1)
 
@@ -62,7 +71,7 @@ Xem [tài liệu HB4](docs/HB4_HANGER_BANNERS.md) để đối chiếu tọa đ�
 - Responsive dùng phần trăm, em, `min`/`clamp`, media queries và cả `-webkit-mask`; không phụ thuộc container queries, `cqw`, `:has`, `dvh` hoặc JS đo kích thước. Dưới 601px dùng nội dung rút gọn, tên truy cập của nút vẫn giữ đầy đủ nội dung. Cho phép pinch-zoom; trên điện thoại chữ nhỏ để bảo toàn bố cục sáu giai đoạn.
 - Click/chạm chọn một giai đoạn, click lại để bỏ chọn. Tab/←/→/Home/End điều hướng, Enter/Space chọn, Escape bỏ chọn và giữ focus. Có focus ring và reduced-motion. Hình/chữ vẫn hiển thị khi tắt JavaScript.
 - Kiểm thử riêng: `node /Users/dangquangminh/Desktop/code_all_shape/scripts/check-lm6.mjs` (Node 22+, Chrome và server đang chạy). Có `TEST_BASE`, `TEST_OUTPUT`, `CHROME_BIN`; ảnh/kết quả mặc định `/tmp/lm6-check/`. Phủ 320–1920px, breakpoint 600/601, iPhone 7 Plus 414 × 736 / 736 × 414, tràn chữ/hình, tọa độ bố cục, chạm/phím, zoom, SSR và mask tiền tố.
-- `scripts/check-responsive.mjs` kiểm tra cả 17 mẫu. Kiểm tra fallback bằng Chrome **không thay thế Safari/iPhone thật**; trước phát hành cần kiểm tra thiết bị thật (dọc/ngang, cuộn tới chú thích cuối, zoom, chạm, trình duyệt trong ứng dụng).
+- `scripts/check-responsive.mjs` kiểm tra điều hướng, số mẫu Phần 1, bố cục một số mẫu cũ và hiệu ứng HC4 ở Phần 2. Kiểm tra fallback bằng Chrome **không thay thế Safari/iPhone thật**; trước phát hành cần kiểm tra thiết bị thật (dọc/ngang, cuộn tới chú thích cuối, zoom, chạm, trình duyệt trong ứng dụng).
 
 ## PN10 — Chai bút & năm mũi tên (shape 15)
 

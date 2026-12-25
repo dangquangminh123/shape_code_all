@@ -21,6 +21,23 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'hc4-hanging-circles',
+    prefix: 'hc4',
+    name: 'Four hanging timeline circles',
+    vietnameseTitle: 'Bốn mốc thời gian treo bằng kẹp giấy',
+    description: 'Dây và kẹp hạ xuống trước, bốn thẻ tròn hiện ra rồi lần lượt sáng lên từ trái sang phải.',
+    status: 'ready',
+    route: '/shapes/hc4-hanging-circles',
+    publicSvgFolder: 'public/assets/shapes/hc4-hanging-circles/',
+    componentSourceFolder: 'src/components/shapes/hc4-hanging-circles/',
+    assets: [
+      { role: 'Viền và nhãn năm', level: 1, prefixedFileName: 'hc4-face-mask.svg',
+        dimensions: 'viewBox 980 230 2040 2040', description: 'Đường tròn và nhãn bo tròn từ SVG gốc.' },
+      { role: 'Kẹp giấy', level: 2, prefixedFileName: 'hc4-clip.webp',
+        dimensions: '2048 × 1707', description: 'Ảnh gốc dùng chung cho bốn kẹp, căn bằng viewBox.' },
+    ],
+  },
+  {
     id: 'el5-ecology-leaves',
     prefix: 'el5',
     name: 'Five ecology leaf callouts',

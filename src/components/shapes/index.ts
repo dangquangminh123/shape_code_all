@@ -68,3 +68,5 @@ export { default as Wb4WaterBottle } from './wb4-water-bottle/Wb4WaterBottle';
 export { default as Dh4DressRack } from './dh4-dress-rack/Dh4DressRack';
 
 export { default as EcologyLeaves } from './el5-ecology-leaves/EcologyLeaves';
+
+export { default as HangingCircles } from './hc4-hanging-circles/HangingCircles';

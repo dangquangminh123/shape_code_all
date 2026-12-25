@@ -13,6 +13,51 @@ let checks = 0;
 const failures = [];
 const b = await createBrowser();
 
+function record(label, pass) {
+  checks++;
+  console.log(pass ? 'PASS' : 'FAIL', label);
+  if (!pass) failures.push(label);
+}
+
+async function checkPartTwo() {
+  await b.navigate(`${base}/phan-2`, 414, 736, '.hc4-art[data-visible="true"]');
+  const sizes = [...widths.map(width => [width, 736]), [736, 414], [568, 320]];
+  for (const [width, height] of sizes) {
+    await b.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+    await sleep(120);
+    const result = await b.evaluate(`(() => {
+      const scene = document.querySelector('.hc4-art');
+      const circles = [...scene.querySelectorAll('.hc4-paper')].map(n => n.getBoundingClientRect());
+      const cords = [...scene.querySelectorAll('.hc4-hanger line')].map(n => n.getBoundingClientRect());
+      return {
+        route: document.querySelector('nav a[aria-current="page"]')?.textContent === 'Phần 2'
+          && !document.querySelector('.ssd-wrapper, .el5-section'),
+        fits: document.documentElement.scrollWidth <= ${width} && scene.getBoundingClientRect().bottom <= ${height} + 1,
+        circles: circles.length === 4 && circles.every((r, i) => r.left > 0 && r.right < innerWidth
+          && Math.abs(r.width - r.height) < 1 && r.width >= 60 && (!i || circles[i - 1].left < r.left)),
+        stagger: circles[2].top < circles[0].top && circles[0].top < circles[1].top && circles[1].top < circles[3].top,
+        cords: cords.length === 4 && cords.every((r, i) => Math.abs(r.top - scene.getBoundingClientRect().top) < 1
+          && Math.abs(r.left - circles[i].left - circles[i].width / 2) < 4),
+        reduced: scene.getAnimations({ subtree: true }).length === 0
+          && [...scene.querySelectorAll('.hc4-part')].every(n => getComputedStyle(n).opacity === '1'),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(result)) record(`HC4 ${width}x${height} ${name}`, pass);
+  }
+
+  await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  // Compare the browser's animation schedule without taking time-sensitive snapshots.
+  record('HC4 cords, cards, then four lights in order', await b.evaluate(`(() => {
+    const timings = selector => [...document.querySelectorAll(selector)]
+      .map(node => node.getAnimations()[0]?.effect.getComputedTiming());
+    const cords = timings('.hc4-hanger'), cards = timings('.hc4-card'), lights = timings('.hc4-halo');
+    return [...cords, ...cards, ...lights].every(Boolean) && lights.length === 4
+      && Math.max(...cords.map(t => t.endTime)) <= Math.min(...cards.map(t => t.delay))
+      && Math.max(...cards.map(t => t.endTime)) <= lights[0].delay
+      && lights.every((t, i) => !i || lights[i - 1].delay < t.delay);
+  })()`));
+}
+
 function legacyCSS(text) {
   const css = postcss.parse(text);
   css.walkAtRules('container', rule => rule.remove());
@@ -29,6 +74,8 @@ function legacyCSS(text) {
 }
 
 try {
+  // Measure the settled geometry, including after the 414px screenshot scrolls.
+  await b.send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   for (const mode of modes) {
     await b.navigate(`${base}/?responsive-test=${mode}`, widths[0], 736, '.pn10-ribbon');
     if (mode === 'legacy') {
@@ -56,7 +103,8 @@ try {
         const mobile=innerWidth<=520;
         const out={
           viewport:innerWidth===${width},
-          allModules:q('.app-main > *').length===17,
+          defaultPart:location.pathname==='/phan-1'&&el('nav a[aria-current="page"]')?.textContent==='Phần 1',
+          allModules:q('.app-main > :not(nav)').length===46&&!el('.hc4-section'),
           noPageOverflow:document.documentElement.scrollWidth<=innerWidth+1,
           stackCopyFits:q('.ssd-content-box').every(fits),
           giftCopyFits:q('.gb5-body-copy').every(fits),
@@ -82,7 +130,9 @@ try {
           trophyBounds:q('.tc5-cup,.tc5-caption').every(e=>inside(e,el('.tc5-artwork'))),
           trophyNoDecorations:q('.tc5-heading,.tc5-podium,.tc5-module header,.tc5-module h2').length===0&&!el('.tc5-module').textContent.includes('Năm bước nhỏ, một hành trình lớn.'),
           trophyNamed:el('.tc5-module').getAttribute('aria-label')==='Năm cúp thành tựu'&&!el('.tc5-module').hasAttribute('aria-labelledby'),
-          trophyCopy:q('.tc5-caption,.tc5-cup__number').every(fits),
+          // Desktop headings have negative margins. Check the actual text against its column.
+          trophyCopy:q('.tc5-cup__number').every(fits)&&q('.tc5-caption > *').filter(e=>r(e).width)
+            .every(e=>fits(e)&&r(e).left>=r(e.closest('.tc5-step')).left-1&&r(e).right<=r(e.closest('.tc5-step')).right+1),
           trophyTapTargets:q('.tc5-control').every(e=>r(e).height>=44&&r(e).width>=40),
           trophyWhite:cs(el('.tc5-module')).backgroundColor==='rgb(255, 255, 255)',
           pumpComposition:q('.pb4-control').length===4&&Math.abs(r(el('.pb4-artwork')).height/r(el('.pb4-artwork')).width-350/525)<.001,
@@ -108,12 +158,7 @@ try {
         }
         return out;
       })()`);
-      for (const [name, pass] of Object.entries(result)) {
-        checks++;
-        const label=`${mode} ${width}: ${name}`;
-        console.log(pass?'PASS':'FAIL',label);
-        if (!pass) failures.push(label);
-      }
+      for (const [name, pass] of Object.entries(result)) record(`${mode} ${width}: ${name}`, pass);
       if (width===414) {
         for (const [name,selector] of [['stack','.ssd-wrapper'],['tube','.vt4'],['rocket','.sr6-module'],['star','.s8f-module'],['heart','.wh9-module'],['gift','.gb5-timeline-zone'],['clipboard','.cb5-module'],['trophies','.tc5-module'],['pump-bottle','.pb4-module'],['levels-marks','.lm6-module']]) {
           await b.evaluate(`document.querySelector('${selector}').scrollIntoView({block:'start'})`);
@@ -122,6 +167,7 @@ try {
       }
     }
   }
+  await checkPartTwo();
   assert.equal(b.errors.length,0,JSON.stringify(b.errors));
 } finally { await b.close(); }
 await writeFile(`${output}/results.json`,JSON.stringify({checks,failures},null,2));

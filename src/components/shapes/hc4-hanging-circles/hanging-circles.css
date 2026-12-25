@@ -1,0 +1,105 @@
+.hc4-section {
+  background: #fff;
+}
+
+.hc4-art {
+  display: block;
+  width: 100%;
+  max-width: 1320px;
+  height: auto;
+  max-height: max(200px, calc(100vh - var(--gallery-nav-height, 0px)));
+  max-height: max(200px, calc(100svh - var(--gallery-nav-height, 0px)));
+  margin: 0 auto;
+  font-family: Arial, Helvetica, sans-serif;
+  text-anchor: middle;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.hc4-hanger {
+  pointer-events: none;
+}
+
+.hc4-card {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center top;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hc4-card:focus-visible .hc4-paper {
+  stroke: #18314b;
+  stroke-width: 8;
+}
+
+.hc4-halo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hc4-card[aria-pressed="true"] .hc4-halo {
+  opacity: .92;
+}
+
+.hc4-title {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.hc4-copy, .hc4-short {
+  fill: #515151;
+  font-size: 9px;
+}
+
+.hc4-short { display: none; }
+
+.hc4-year {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px), (max-height: 480px) and (orientation: landscape) {
+  .hc4-title { font-size: 15px; }
+  .hc4-copy { display: none; }
+  .hc4-short {
+    display: initial;
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hc4-art[data-visible="false"] .hc4-part {
+    opacity: 0;
+  }
+
+  .hc4-art[data-visible="true"] .hc4-hanger {
+    animation: hc4-lower 540ms cubic-bezier(.22, .74, .25, 1) calc(var(--hc4-order) * 60ms) backwards;
+  }
+
+  .hc4-art[data-visible="true"] .hc4-card {
+    animation: hc4-arrive 400ms ease-out 760ms backwards;
+  }
+
+  .hc4-art[data-visible="true"] .hc4-halo {
+    animation: hc4-glow 880ms ease-in-out calc(1180ms + var(--hc4-order) * 480ms);
+  }
+}
+
+@keyframes hc4-lower {
+  from { transform: translateY(-210px); opacity: 0; }
+  65% { opacity: 1; }
+  82% { transform: translateY(2px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes hc4-arrive {
+  from { transform: scale(.84); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes hc4-glow {
+  0% { opacity: 0; }
+  34% { opacity: 1; }
+  55% { opacity: .84; }
+}

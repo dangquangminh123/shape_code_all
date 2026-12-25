@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="980 230 2040 2040">
+  <!-- The two Illustrator contours, fitted to the rim and year in the 640 x 360 design. -->
+  <circle cx="2000" cy="1250" r="992.3" fill="none" stroke="white" stroke-width="55.4"/>
+  <path fill="white" transform="translate(2000 1867) scale(1.075 1.14) translate(-2000 -1692)"
+    d="M2430.3,1813.4h-860.6c-67.1,0-121.4-54.4-121.4-121.4v0c0-67.1,54.4-121.4,121.4-121.4h860.6
+    c67.1,0,121.4,54.4,121.4,121.4v0C2551.7,1759,2497.4,1813.4,2430.3,1813.4z"/>
+</svg>
