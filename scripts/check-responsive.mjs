@@ -47,11 +47,23 @@ async function checkGalleryReturn() {
     const slots = [...document.querySelectorAll('[data-shape]')];
     const mounted = slots.filter(slot => slot.firstElementChild).length;
     const stable = Math.abs(document.body.scrollHeight - height) <= 2;
-    for (const slot of slots) {
+    const reveal = async slot => {
       slot.scrollIntoView({ block: 'center' });
-      await waitFor('[data-shape="' + slot.dataset.shape + '"] > *');
+      const start = performance.now();
+      while (!slot.firstElementChild || getComputedStyle(slot).opacity !== '1') {
+        if (performance.now() - start > 8000) throw Error('Hidden shape ' + slot.dataset.shape);
+        await frame();
+      }
+    };
+    let maskLoaded = false;
+    for (const slot of slots) {
+      await reveal(slot);
+      if (slot.querySelector('.tc5-cup')) maskLoaded = trophyMask().includes('tc5-first-cup-mask.svg');
     }
-    return { elapsed, mounted, stable, deferred, maskLoaded: trophyMask().includes('tc5-first-cup-mask.svg'),
+    const released = !matchMedia('(scripting: enabled)').matches || trophyMask() === 'none';
+    await reveal(document.querySelector('.tc5-cup').closest('[data-shape]'));
+    const restored = trophyMask().includes('tc5-first-cup-mask.svg');
+    return { elapsed, mounted, stable, deferred, maskLoaded, released, restored,
       count: slots.filter(slot => slot.firstElementChild).length,
       last: !!document.querySelector('.el5-section') };
   })()`);
@@ -59,6 +71,7 @@ async function checkGalleryReturn() {
   record('return renders only nearby shapes', result.mounted > 0 && result.mounted < 6);
   record('return preserves scroll height', result.stable);
   record('offscreen trophy mask loads on approach', result.deferred && result.maskLoaded);
+  record('trophy mask is released and restored on reverse scroll', result.released && result.restored);
   record('scrolling restores all 46 shapes', result.count === 46 && result.last);
 }
 

@@ -11,39 +11,47 @@ export default function ShapeList({ children }: { children: ReactNode[] }) {
   // only nearby shapes. Both paths load SVG masks as the user scrolls.
   const hydrating = useSyncExternalStore(subscribe, () => false, () => true);
   const [hasMarkup] = useState(hydrating);
-  const [ready, setReady] = useState<Set<number> | null>(() => new Set([0, 1]));
+  // Absent = not visited, true = nearby, false = retain the mounted controls
+  // but release the offscreen masks. Null is the fallback for older browsers.
+  const [active, setActive] = useState<Map<number, boolean> | null>(() => new Map([[0, true], [1, true]]));
   const slots = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
     if (!window.IntersectionObserver || !window.ResizeObserver) {
-      setReady(null);
+      setActive(null);
       return;
     }
 
     // Reuse the last layout for the scrollbar and history restoration. Only
     // store numbers, so leaving the gallery releases the old SVG trees.
+    const canSkipPaint = CSS.supports('content-visibility', 'auto')
+      && CSS.supports('contain-intrinsic-height', 'auto 1px');
     const sizes = new ResizeObserver(entries => {
       for (const { target, contentRect } of entries) {
-        if (target.firstElementChild && contentRect.height > 0) {
-          measuredHeights.set(Number(target.getAttribute('data-shape')), contentRect.height);
+        if (!(target instanceof HTMLElement) || !target.firstElementChild || !contentRect.height) continue;
+        measuredHeights.set(Number(target.dataset.shape), contentRect.height);
+        // Only skip offscreen artwork after measuring it at its natural size.
+        if (canSkipPaint) {
+          target.style.containIntrinsicHeight = `auto ${contentRect.height}px`;
+          target.style.contentVisibility = 'auto';
         }
       }
     });
     const nearby = new IntersectionObserver(entries => {
-      const entering = entries.filter(entry => entry.isIntersecting);
-      if (!entering.length) return;
-      entering.forEach(({ target }) => nearby.unobserve(target));
-      setReady(previous => {
+      setActive(previous => {
         if (!previous) return null;
-        const next = new Set(previous);
-        entering.forEach(({ target }) => next.add(Number(target.getAttribute('data-shape'))));
+        const next = new Map(previous);
+        for (const { target, isIntersecting } of entries) {
+          const index = Number(target.getAttribute('data-shape'));
+          if (isIntersecting || next.has(index)) next.set(index, isIntersecting);
+        }
         return next;
       });
     }, { rootMargin: '900px 0px' });
 
     for (const slot of slots.current) {
       sizes.observe(slot);
-      if (slot.classList.contains(styles.deferred)) nearby.observe(slot);
+      nearby.observe(slot);
     }
     return () => {
       nearby.disconnect();
@@ -52,8 +60,8 @@ export default function ShapeList({ children }: { children: ReactNode[] }) {
   }, []);
 
   return children.map((child, index) => {
-    const load = ready === null || ready.has(index);
-    const show = hasMarkup || load;
+    const load = active === null || active.get(index);
+    const show = hasMarkup || active === null || active.has(index);
     return (
       <div
         key={index}
