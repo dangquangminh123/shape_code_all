@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy và bốn bước bắn cung.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung và năm cuộn giấy.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -30,6 +30,12 @@ Khi mẫu vào vùng nhìn, dây và kẹp hạ xuống trước. Bốn thẻ hi
 Khi một nửa mẫu đã vào màn hình, bia xuất hiện, mũi tên bay vào tâm rồi các ô mở theo thứ tự 01–04. Cuộn qua hết mẫu rồi quay lại để phát lại. Chế độ giảm chuyển động hiển thị ngay hình hoàn chỉnh.
 
 Các SVG trong `public/assets/shapes/bt4-bullseye/` được cắt gọn theo đường viền gốc. Bia dùng đường bao của shape 1 với các vòng elip đồng tâm. Mũi tên dùng đường cắt của shape cung. Bốn mặt nạ ghép đầu nhọn của shape 5, 2, 4, 3 với thân bo tròn cùng kích thước.
+
+## PR5 — Năm cuộn giấy
+
+[Xem riêng PR5](http://localhost:3210/shapes/pr5-paper-rolls) hoặc [xem dưới mẫu bia trong Phần 2](http://localhost:3210/phan-2#pr5-paper-rolls). Chỉnh màu, nhãn, nội dung dài, nội dung ngắn và React Icons trong `src/components/shapes/pr5-paper-rolls/PaperRolls.tsx`.
+
+Hai đường vẽ của SVG gốc nằm trong `public/assets/shapes/pr5-paper-rolls/`, cùng hệ tọa độ. Phần cuộn bên trái đứng yên khi mặt giấy, chữ, biểu tượng và nếp gấp trượt ra sau mép cuộn. Mỗi hàng mở xong trước khi hàng tiếp theo xuất hiện. Cuộn ra khỏi mẫu rồi quay lại để phát lại. Chế độ giảm chuyển động hiển thị ngay năm hàng.
 
 ## Một số mẫu trong Phần 1
 

@@ -21,6 +21,23 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'pr5-paper-rolls',
+    prefix: 'pr5',
+    name: 'Five unfolding paper rolls',
+    vietnameseTitle: 'Năm cuộn giấy trình bày kế hoạch kinh doanh',
+    description: 'Từng cuộn giấy hiện ở bên trái rồi tờ giấy có góc gấp và nội dung trượt sang phải.',
+    status: 'ready',
+    route: '/shapes/pr5-paper-rolls',
+    publicSvgFolder: 'public/assets/shapes/pr5-paper-rolls/',
+    componentSourceFolder: 'src/components/shapes/pr5-paper-rolls/',
+    assets: [
+      { role: 'Cuộn và thân giấy', level: 1, prefixedFileName: 'pr5-paper-mask.svg',
+        dimensions: 'viewBox 166 731 3668 890', description: 'Đường bao dùng cho phần trụ đứng và tờ giấy kéo ra.' },
+      { role: 'Góc gấp', level: 2, prefixedFileName: 'pr5-fold.svg',
+        dimensions: 'viewBox 166 731 3668 890', description: 'Nếp gấp ở góc trên bên phải của tờ giấy.' },
+    ],
+  },
+  {
     id: 'bt4-bullseye',
     prefix: 'bt4',
     name: 'Bullseye with four callouts',

@@ -1,0 +1,76 @@
+.pr5-section {
+  background: #fff;
+}
+
+.pr5-art {
+  display: block;
+  width: 100%;
+  max-width: clamp(330px, 80vh, 920px);
+  max-width: clamp(330px, 80svh, 920px);
+  height: auto;
+  margin: 0 auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pr5-heading {
+  fill: #79777a;
+  font-family: 'Times New Roman', serif;
+}
+
+.pr5-label {
+  font-size: 10px;
+}
+
+.pr5-number {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pr5-detail { font-size: 11px; }
+.pr5-copy { font-size: 8px; }
+.pr5-short { display: none; }
+
+@media (max-width: 580px), (max-height: 700px) {
+  .pr5-label { font-size: 11.5px; }
+  .pr5-number { font-size: 18px; }
+  .pr5-detail { font-size: 14px; }
+  .pr5-copy { display: none; }
+  .pr5-short { display: inline; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pr5-art[data-visible="false"] .pr5-part {
+    opacity: 0;
+  }
+
+  .pr5-art[data-visible="true"] .pr5-row {
+    --pr5-start: calc(var(--pr5-order) * 1220ms);
+  }
+
+  .pr5-art[data-visible="true"] .pr5-roll {
+    animation: pr5-appear 280ms ease-out var(--pr5-start) backwards;
+  }
+
+  .pr5-art[data-visible="true"] .pr5-sheet {
+    animation: pr5-pull 880ms cubic-bezier(.3, .03, .24, 1) calc(var(--pr5-start) + 300ms) backwards;
+  }
+
+  .pr5-art[data-visible="true"] .pr5-print {
+    animation: pr5-print 620ms ease-out calc(var(--pr5-start) + 470ms) backwards;
+  }
+}
+
+@keyframes pr5-appear {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pr5-pull {
+  from { transform: translateX(-373px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes pr5-print {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

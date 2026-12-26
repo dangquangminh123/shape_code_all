@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './hanging-circles.css';
 
 const assets = '/assets/shapes/hc4-hanging-circles';
@@ -27,8 +27,7 @@ const milestones = [
   },
 ] as const;
 
-export default function HangingCircles() {
-  const id = useId();
+export default function HangingCircles({ id = 'hc4' }: { id?: string }) {
   const scene = useRef<SVGSVGElement>(null);
   const [visible, setVisible] = useState(false);
   const [lit, setLit] = useState<number | null>(null);

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BsCircleFill } from 'react-icons/bs';
 import './bullseye.css';
 
@@ -34,8 +34,7 @@ const steps = [
   },
 ] as const;
 
-export default function Bullseye() {
-  const id = useId();
+export default function Bullseye({ id = 'bt4' }: { id?: string }) {
   const scene = useRef<SVGSVGElement>(null);
   const [visible, setVisible] = useState(false);
 

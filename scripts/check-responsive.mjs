@@ -128,6 +128,32 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(bullseye)) record(`BT4 ${width}x${height} ${name}`, pass);
+
+    const paper = await b.evaluate(`(() => {
+      const scene = document.querySelector('.pr5-art');
+      const frame = scene.getBoundingClientRect();
+      const rows = [...scene.querySelectorAll('.pr5-row')].reverse();
+      const rolls = rows.map(row => row.querySelector('.pr5-roll rect').getBoundingClientRect());
+      return {
+        sequence: rows.map(r => r.querySelector('.pr5-number').textContent).join() === '01,02,03,04,05'
+          && scene.querySelectorAll('.pr5-heading circle').length === 5,
+        column: rolls.every((r, i) => r.left >= 0 && r.top >= frame.top && r.bottom <= frame.bottom
+          && Math.abs(r.left - rolls[0].left) < 1 && (!i || (r.top < rolls[i-1].bottom && r.top > rolls[i-1].top))),
+        paper: rows.every((row, i) => {
+          const rect = row.querySelector('.pr5-sheet rect').getBoundingClientRect();
+          const icon = row.querySelector('.pr5-icon').getBoundingClientRect();
+          const lines = [...row.querySelectorAll('.pr5-print text, .pr5-print tspan')]
+            .map(n => n.getBoundingClientRect()).filter(r => r.width);
+          return rect.right <= innerWidth && row.querySelectorAll('.pr5-sheet use').length === 2
+            && icon.right < rect.right && lines.length >= 3
+            && lines.every(r => r.left > rolls[i].right && r.right < icon.left
+              && r.top > rect.top + .21 * rect.height && r.bottom < rect.top + .88 * rect.height);
+        }),
+        reduced: !scene.getAnimations({ subtree: true }).length
+          && [...scene.querySelectorAll('.pr5-part, .pr5-print')].every(n => getComputedStyle(n).opacity === '1'),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(paper)) record(`PR5 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -166,6 +192,40 @@ async function checkPartTwo() {
   })()`);
   record('BT4 target, arrow, then four steps in order', motion.ordered);
   record('BT4 replays after scrolling to the top and back', motion.replay);
+  record('PR5 unrolls each printed sheet before the next roll enters', await b.evaluate(`(async () => {
+    const scene = document.querySelector('.pr5-art');
+    scene.scrollIntoView({ block: 'center' });
+    const start = performance.now();
+    while (scene.dataset.visible !== 'true') {
+      if (performance.now() - start > 3000) return false;
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    let previousEnd = 0;
+    for (const row of [...scene.querySelectorAll('.pr5-row')].reverse()) {
+      const timing = cls => row.querySelector(cls).getAnimations()[0]?.effect.getComputedTiming();
+      const roll = timing('.pr5-roll'), sheet = timing('.pr5-sheet'), print = timing('.pr5-print');
+      if (!roll || !sheet || !print || roll.delay < previousEnd || sheet.delay < roll.endTime
+        || print.delay < sheet.delay || print.endTime > sheet.endTime) return false;
+      previousEnd = sheet.endTime;
+    }
+    return previousEnd > 0;
+  })()`));
+  await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });
+  record('PR5 replays on portrait 414x736 with part of its header still visible', await b.evaluate(`(async () => {
+    const scene = document.querySelector('.pr5-art');
+    const waitFor = async value => {
+      const start = performance.now();
+      while (scene.dataset.visible !== value) {
+        if (performance.now() - start > 3000) return false;
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      return true;
+    };
+    scrollTo(0, 0);
+    if (!await waitFor('false')) return false;
+    scene.scrollIntoView({ block: 'center' });
+    return await waitFor('true') && scene.getAnimations({ subtree: true }).length === 15;
+  })()`));
 }
 
 function legacyCSS(text) {
