@@ -99,6 +99,35 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(result)) record(`HC4 ${width}x${height} ${name}`, pass);
+
+    const bullseye = await b.evaluate(`(() => {
+      const scene = document.querySelector('.bt4-art');
+      const frame = scene.getBoundingClientRect();
+      const target = scene.querySelector('.bt4-target image').getBoundingClientRect();
+      // Compare the arrow tip and the tilted target's center in their cropped SVG viewBoxes.
+      const arrow = scene.querySelector('.bt4-arrow image').getBoundingClientRect();
+      const steps = [...scene.querySelectorAll('.bt4-step')];
+      const badges = steps.map(step => step.querySelector('svg').getBoundingClientRect());
+      return {
+        fits: frame.height <= innerHeight + 1 && target.left > 0 && target.top >= frame.top
+          && target.bottom <= frame.bottom && frame.right <= innerWidth + 1,
+        hit: Math.abs(arrow.left + arrow.width * .014 - target.left - target.width * .529) < 1
+          && Math.abs(arrow.top + arrow.height * .972 - target.top - target.height * .462) < 1,
+        labels: steps.map(s => s.querySelector('.bt4-number').textContent).join() === '01,02,03,04'
+          && badges.every((r, i) => r.left > arrow.right && Math.abs(r.width - r.height) < 1
+            && Math.abs(r.left - badges[0].left) < 1 && (!i || badges[i-1].bottom < r.top)),
+        copy: steps.every((step, i) => {
+          const badge = badges[i];
+          const lines = [...step.querySelectorAll('.bt4-title, .bt4-short, tspan')]
+            .map(el => el.getBoundingClientRect()).filter(r => r.width);
+          return lines.length >= 2 && lines.every(r => r.left > badge.right && r.right < frame.right
+            && r.top >= badge.top - badge.height * .17 && r.bottom <= badge.bottom + badge.height * .17);
+        }),
+        reduced: scene.getAnimations({ subtree: true }).length === 0
+          && [...scene.querySelectorAll('.bt4-part')].every(n => getComputedStyle(n).opacity === '1'),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(bullseye)) record(`BT4 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -112,6 +141,31 @@ async function checkPartTwo() {
       && Math.max(...cards.map(t => t.endTime)) <= lights[0].delay
       && lights.every((t, i) => !i || lights[i - 1].delay < t.delay);
   })()`));
+  const motion = await b.evaluate(`(async () => {
+    const scene = document.querySelector('.bt4-art');
+    const waitForVisibility = async visible => {
+      const start = performance.now();
+      while (scene.dataset.visible !== visible) {
+        if (performance.now() - start > 3000) return false;
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      return true;
+    };
+    const reveal = () => {
+      scene.scrollIntoView({ block: 'center' });
+      return waitForVisibility('true');
+    };
+    await reveal();
+    const timeline = [...scene.querySelectorAll('.bt4-target, .bt4-arrow, .bt4-step')]
+      .map(node => node.getAnimations()[0]?.effect.getComputedTiming());
+    const ordered = timeline.length === 6 && timeline.every((t, i) => t && (!i || timeline[i-1].endTime <= t.delay));
+    // At this size the next section touches the viewport edge even at the very top.
+    scrollTo(0, 0);
+    const replay = await waitForVisibility('false') && await reveal() && scene.getAnimations({ subtree: true }).length === 6;
+    return { ordered, replay };
+  })()`);
+  record('BT4 target, arrow, then four steps in order', motion.ordered);
+  record('BT4 replays after scrolling to the top and back', motion.replay);
 }
 
 function legacyCSS(text) {

@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) bắt đầu với bốn mốc thời gian treo bằng kẹp giấy.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy và bốn bước bắn cung.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -22,6 +22,14 @@ Phần 1 được dựng tĩnh khi build. Khi thay tệp mask, cần build lại
 [Xem riêng HC4](http://localhost:3210/shapes/hc4-hanging-circles). Sửa chữ, màu và tọa độ trong `src/components/shapes/hc4-hanging-circles/HangingCircles.tsx`. Khung SVG 640 × 360 giữ nguyên vị trí so le trên điện thoại. Bản màn hình nhỏ dùng câu ngắn và giữ nội dung đầy đủ trong nhãn truy cập.
 
 Khi mẫu vào vùng nhìn, dây và kẹp hạ xuống trước. Bốn thẻ hiện ra cùng lúc rồi sáng lần lượt từ 2014 đến 2017. Chạm, nhấp hoặc nhấn Enter/Space để bật hoặc tắt ánh sáng trên một thẻ. Escape tắt thẻ đang sáng. Chế độ giảm chuyển động hiển thị ngay cả bốn thẻ.
+
+## BT4 — Bốn bước bắn cung
+
+[Xem riêng BT4](http://localhost:3210/shapes/bt4-bullseye) hoặc [mở ngay trong Phần 2](http://localhost:3210/phan-2#bt4-bullseye). Sửa chữ và màu trong `src/components/shapes/bt4-bullseye/Bullseye.tsx`. Trên màn hình nhỏ, mỗi bước dùng một dòng mô tả ngắn. Nhãn truy cập giữ đủ nội dung.
+
+Khi một nửa mẫu đã vào màn hình, bia xuất hiện, mũi tên bay vào tâm rồi các ô mở theo thứ tự 01–04. Cuộn qua hết mẫu rồi quay lại để phát lại. Chế độ giảm chuyển động hiển thị ngay hình hoàn chỉnh.
+
+Các SVG trong `public/assets/shapes/bt4-bullseye/` được cắt gọn theo đường viền gốc. Bia dùng đường bao của shape 1 với các vòng elip đồng tâm. Mũi tên dùng đường cắt của shape cung. Bốn mặt nạ ghép đầu nhọn của shape 5, 2, 4, 3 với thân bo tròn cùng kích thước.
 
 ## Một số mẫu trong Phần 1
 

@@ -70,3 +70,5 @@ export { default as Dh4DressRack } from './dh4-dress-rack/Dh4DressRack';
 export { default as EcologyLeaves } from './el5-ecology-leaves/EcologyLeaves';
 
 export { default as HangingCircles } from './hc4-hanging-circles/HangingCircles';
+
+export { default as Bullseye } from './bt4-bullseye/Bullseye';

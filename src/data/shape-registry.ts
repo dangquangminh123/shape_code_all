@@ -21,6 +21,31 @@ export interface ShapeTemplateMeta {
 
 export const SHAPE_TEMPLATES_REGISTRY: ShapeTemplateMeta[] = [
   {
+    id: 'bt4-bullseye',
+    prefix: 'bt4',
+    name: 'Bullseye with four callouts',
+    vietnameseTitle: 'Bốn bước bắn cung',
+    description: 'Bia hiện trước, mũi tên bay vào tâm rồi bốn ô nội dung mở lần lượt từ trên xuống.',
+    status: 'ready',
+    route: '/shapes/bt4-bullseye',
+    publicSvgFolder: 'public/assets/shapes/bt4-bullseye/',
+    componentSourceFolder: 'src/components/shapes/bt4-bullseye/',
+    assets: [
+      { role: 'Bia', level: 1, prefixedFileName: 'bt4-target.svg',
+        dimensions: 'viewBox 958 156 2150 2215', description: 'Bia nghiêng với các vòng đỏ và trắng đồng tâm.' },
+      { role: 'Mũi tên', level: 2, prefixedFileName: 'bt4-arrow.svg',
+        dimensions: 'viewBox 637 117 2727 2110', description: 'Đầu tên, thân và đuôi dùng chung đường cắt.' },
+      { role: 'Ô 01', level: 3, prefixedFileName: 'bt4-step-01.svg',
+        dimensions: 'viewBox 138 447 3724 1857', description: 'Mặt nạ từ shape 5.' },
+      { role: 'Ô 02', level: 4, prefixedFileName: 'bt4-step-02.svg',
+        dimensions: 'viewBox 108 977 3542 848', description: 'Mặt nạ từ shape 2.' },
+      { role: 'Ô 03', level: 5, prefixedFileName: 'bt4-step-03.svg',
+        dimensions: 'viewBox 81 877 3672 815', description: 'Mặt nạ từ shape 4.' },
+      { role: 'Ô 04', level: 6, prefixedFileName: 'bt4-step-04.svg',
+        dimensions: 'viewBox 130 177 3740 1812', description: 'Mặt nạ từ shape 3.' },
+    ],
+  },
+  {
     id: 'hc4-hanging-circles',
     prefix: 'hc4',
     name: 'Four hanging timeline circles',
