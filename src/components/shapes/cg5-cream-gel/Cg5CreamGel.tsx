@@ -1,40 +1,18 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { gelFit, gelContour, tubeBody, tubeCap } from './cream-gel-geometry';
 import { gelSteps } from './cream-gel-steps';
 import './cg5-cream-gel.css';
 
 export default function Cg5CreamGel() {
   const id = useId();
-  const button = useRef<HTMLButtonElement>(null);
-  const [play, setPlay] = useState(0);
-
-  useEffect(() => {
-    const node = button.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setPlay(previous => previous || 1);
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .22) return;
-      setPlay(previous => previous || 1);
-      observer.disconnect();
-    }, { threshold: .22 });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="cg5-section" aria-label="Năm bước chăm sóc da với kem dưỡng">
-      <noscript><style>{'.cg5-art[data-motion="waiting"] .cg5-entry { opacity: 1 }'}</style></noscript>
-      <button ref={button} className="cg5-replay" type="button"
-        aria-label="Phát lại hiệu ứng bình kem và dải gel" onClick={() => setPlay(previous => previous + 1)}>
-        <svg key={play} className="cg5-art" viewBox="16 0 232 260"
-          data-motion={play ? 'playing' : 'waiting'} aria-hidden="true" focusable="false">
+      <div className="cg5-stage" role="img" aria-label="Bình kem và năm dải gel">
+        <svg className="cg5-art" viewBox="16 0 232 260"
+ aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id={`${id}-backdrop`} x1="0" x2="0" y1="0" y2="1">
               <stop stopColor="#b5c7cf" />
@@ -155,7 +133,7 @@ export default function Cg5CreamGel() {
             );
           })}
         </svg>
-      </button>
+      </div>
       <ol className="cg5-accessible-steps">
         {gelSteps.map(({ title, lines }) => <li key={title}>{title}. {lines.join(' ')}.</li>)}
       </ol>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { RC4_STEPS } from './rc4-rolled-arrows.config';
 import './rc4-rolled-arrows.css';
 
@@ -24,30 +24,11 @@ export interface Rc4RolledArrowsProps { className?: string; }
 export default function Rc4RolledArrows({ className = '' }: Rc4RolledArrowsProps) {
   const uid = useId().replace(/:/g, '');
   const headingId = useId();
-  const root = useRef<HTMLElement | null>(null);
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
-  const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const active = hovered ?? focused ?? selected;
-
-  useEffect(() => {
-    const node = root.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) {
-        setVisible(true);
-        observer.disconnect();
-      }
-    }, { threshold: .13 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const count = RC4_STEPS.length;
@@ -68,8 +49,8 @@ export default function Rc4RolledArrows({ className = '' }: Rc4RolledArrowsProps
   }
 
   return (
-    <section ref={root} aria-labelledby={headingId} data-rc4-root="true"
-      className={'rc4-module' + (visible ? ' is-visible' : '') + (className ? ' ' + className : '')}>
+    <section aria-labelledby={headingId} data-rc4-root="true"
+      className={'rc4-module' + (className ? ' ' + className : '')}>
       <h2 id={headingId} className="rc4-visually-hidden">
         Bốn mũi tên cuộn giấy – bốn bước phát triển
       </h2>

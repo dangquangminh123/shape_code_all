@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { FaEarthAfrica } from 'react-icons/fa6';
 import { artboard, center, fittedPetal, flowerTransform, fold, globeOutline, globeRadius, petals } from './flower-geometry';
 import { steps } from './strategy-flower.config';
@@ -17,35 +17,12 @@ const petalDelay = (index: number): BloomStyle => ({ '--gs8-delay': `${index * 1
 
 export default function Gs8StrategyFlower() {
   const id = useId();
-  const button = useRef<HTMLButtonElement>(null);
-  const [play, setPlay] = useState<number | null>(null);
-
-  useEffect(() => {
-    const node = button.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setPlay(previous => previous || 1);
-      return;
-    }
-
-    setPlay(previous => previous ?? 0);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .22) return;
-      setPlay(previous => previous || 1);
-      observer.disconnect();
-    }, { threshold: .22 });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="gs8-section" aria-label="Bông hoa tám bước hoạch định chiến lược">
-      <button ref={button} className="gs8-replay" type="button"
-        aria-label="Phát lại hiệu ứng nở cánh hoa"
-        onClick={() => setPlay(previous => (previous ?? 0) + 1)}>
-        <svg key={play} className="gs8-artwork" viewBox={`0 0 ${artboard.width} ${artboard.height}`}
-          data-bloom={play === null ? undefined : play === 0 ? 'waiting' : 'playing'}
+      <div className="gs8-stage" role="img" aria-label="Bông hoa tám bước">
+        <svg className="gs8-artwork" viewBox={`0 0 ${artboard.width} ${artboard.height}`}
+
           aria-hidden="true" focusable="false">
           <g className="gs8-flower" transform={flowerTransform}>
             <defs>
@@ -113,7 +90,7 @@ export default function Gs8StrategyFlower() {
             </g>
           ))}
         </svg>
-      </button>
+      </div>
       <ol className="gs8-screen-reader">
         {steps.map(({ title, lines }) => <li key={title}>{title}. {lines.join('. ')}.</li>)}
       </ol>

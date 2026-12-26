@@ -34,18 +34,18 @@ function SprayMist({ onFinish }: { onFinish: () => void }) {
 export default function Pb4PumpBottle() {
   const [selected, setSelected] = useState<number | null>(null);
   const [spraying, setSpraying] = useState(false);
-  const sprayStatus = useRef({ active: false, hasSprayed: false });
-  const cap = useRef<HTMLSpanElement>(null);
+  const sprayStatus = useRef(false);
+  const section = useRef<HTMLElement>(null);
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const spray = useCallback(() => {
-    if (sprayStatus.current.active) return;
-    sprayStatus.current = { active: true, hasSprayed: true };
+    if (sprayStatus.current) return;
+    sprayStatus.current = true;
     setSpraying(true);
   }, []);
 
   const finishSpray = useCallback(() => {
-    sprayStatus.current.active = false;
+    sprayStatus.current = false;
     setSpraying(false);
   }, []);
 
@@ -57,18 +57,12 @@ export default function Pb4PumpBottle() {
   }, [spraying, finishSpray]);
 
   useEffect(() => {
-    const nozzle = cap.current;
-    if (!nozzle || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.5) return;
-      observer.disconnect();
-      if (!sprayStatus.current.hasSprayed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        spray();
-      }
-    }, { threshold: 0.5 });
-    observer.observe(nozzle);
-    return () => observer.disconnect();
+    const node = section.current;
+    if (!node) return;
+    node.addEventListener('shape:enter', spray);
+    return () => {
+      node.removeEventListener('shape:enter', spray);
+    };
   }, [spray]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -85,7 +79,7 @@ export default function Pb4PumpBottle() {
   }
 
   return (
-    <section className="pb4-module" aria-label="Bốn bước chăm sóc làn da">
+    <section ref={section} className="pb4-module" aria-label="Bốn bước chăm sóc làn da">
       <div className="pb4-artwork">
         <span className="pb4-shadow" aria-hidden="true" />
         <button type="button" className="pb4-spray-control" aria-label="Phun sương từ chai"
@@ -95,7 +89,7 @@ export default function Pb4PumpBottle() {
               <span key={step.title} className={`pb4-band pb4-band--${index + 1}${selected === index ? ' is-selected' : ''}`} style={stepStyle(step)} />
             ))}
           </span>
-          <span ref={cap} className="pb4-cap" aria-hidden="true">
+          <span className="pb4-cap" aria-hidden="true">
             <span className={`pb4-cap__motion${spraying ? ' is-spraying' : ''}`}>
               <span className="pb4-cap__shape"><span /><span /></span>
               {spraying && <SprayMist onFinish={finishSpray} />}

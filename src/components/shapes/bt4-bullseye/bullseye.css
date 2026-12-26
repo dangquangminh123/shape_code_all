@@ -38,21 +38,17 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bt4-art[data-visible="false"] .bt4-part {
-    opacity: 0;
-  }
-
-  .bt4-art[data-visible="true"] .bt4-target {
+  .bt4-art[data-shape-playing] .bt4-target {
     transform-origin: 84.5px 179px;
     animation: bt4-rise 460ms cubic-bezier(.2, .78, .32, 1) backwards;
   }
 
-  .bt4-art[data-visible="true"] .bt4-arrow {
+  .bt4-art[data-shape-playing] .bt4-arrow {
     transform-origin: 84.3px 129.1px;
     animation: bt4-shoot 680ms linear 520ms backwards;
   }
 
-  .bt4-art[data-visible="true"] .bt4-step {
+  .bt4-art[data-shape-playing] .bt4-step {
     transform-origin: 133px 126px;
     animation: bt4-unfold 350ms cubic-bezier(.18, .78, .31, 1) calc(1240ms + var(--bt4-index) * 370ms) backwards;
   }

@@ -6,7 +6,7 @@
   background: #fff;
 }
 
-.sh4-replay {
+.sh4-stage {
   display: block;
   width: min(100%, 850px);
   min-width: 0;
@@ -14,14 +14,8 @@
   border: 0;
   border-radius: 3px;
   background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.sh4-replay:focus-visible {
-  outline: 2px solid #225c70;
-  outline-offset: 3px;
-}
 
 .sh4-scene {
   display: grid;
@@ -36,13 +30,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sh4-scene[data-motion='playing'] .sh4-frame {
+  .sh4-scene[data-shape-playing] .sh4-frame {
     --sh4-perspective: clamp(850px, 180vw, 1800px);
     transform-box: border-box;
     animation: sh4-frame-turn 1.65s ease-in-out both;
   }
 
-  .sh4-scene[data-motion='playing'] .sh4-bag-swing {
+  .sh4-scene[data-shape-playing] .sh4-bag-swing {
     transform-origin: 0 0;
     animation: sh4-breeze 3.8s var(--sh4-delay) ease-in-out both;
   }

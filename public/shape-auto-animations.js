@@ -1,92 +1,92 @@
-/** SHAPE AUTO MOTION v1.0.0 — native WAAPI, no geometry/CSS/React mutations. */
+/* Scroll-driven, one-shot entrances for both galleries. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || window.__shapeAutoMotion) return;
 
   const track = (selector, count, effect, delay = 0, stagger = 100, duration = 750, reverse = false) =>
     ({ selector, count, effect, delay, stagger, duration, reverse });
-  const idle = (selector, count, effect, duration = 4200) => ({ selector, count, effect, duration });
-  const recipe = (id, root, name, tracks, rest) => ({ id, root, name, tracks, idle: rest });
+  const recipe = (id, root, name, tracks = [], threshold = .2, exit = .05) =>
+    ({ id, root, name, tracks, threshold, exit });
   // Radial fills reveal in-place: art never separates from its independent SVG hitmap.
   const RECIPES = [
     recipe('step-stack-demo', '.ssd-wrapper', 'Bottom-up stack, overshoot, trailing copy', [
       track('.ssd-level', 3, 'stack', 0, 150, 850, true),
       track('.ssd-shape-content', 3, 'pop', 300, 150, 500, true),
       track('.ssd-content-box', 2, 'right', 550, 180, 700),
-    ], idle('.ssd-level-icon', 3, 'float')),
+    ]),
     recipe('ar5-arrow-ribbon', '.ar5-module', 'Arrow flight, medallion stamp, numbered tabs', [
       track('.ar5-row', 5, 'shoot', 0, 130, 780),
       track('.ar5-medallion', 5, 'pop', 330, 130, 580),
       track('.ar5-tab', 5, 'unfold', 500, 130, 600),
-    ], idle('.ar5-medallion-icon', 5, 'sway')),
+    ]),
     recipe('hfr6-heartwheel', '.hfr6', 'Clockwise sector reveal and double heartbeat', [
       track('.hfr6-sector__surface', 6, 'sector', 0, 130, 850),
       track('.hfr6-sector__content', 6, 'fade', 280, 130, 650),
       track('.hfr6-heart', 1, 'heart', 900, 0, 900),
-    ], idle('.hfr6-heart__emblem', 1, 'beat', 3200)),
+    ]),
     recipe('vt4-tube-ribbon', '.vt4', 'Tube lands, ribbons extend, foil catches light', [
       track('.vt4__tube', 1, 'tilt', 0, 0, 950),
       track('.vt4__option', 4, 'right', 300, 170, 800),
       track('.vt4__option-icon', 4, 'pop', 650, 170, 550),
-    ], idle('.vt4__tube-foil', 1, 'light', 4800)),
+    ]),
     recipe('ih8-heart-elements', '.ih8-module', 'Heart pieces converge, badges echo, core settles', [
       track('.ih8-petal', 8, 'converge', 0, 100, 850),
       track('.ih8-info__icon-badge', 8, 'pop', 350, 100, 600),
       track('.ih8-core', 1, 'heart', 900, 0, 800),
-    ], idle('.ih8-core__stars', 1, 'light')),
+    ]),
     recipe('sr6-startup-rocket', '.sr6-module', 'Six-stage assembly, launch, route and hover', [
       track('.sr6-rocket__piece', 6, 'launch', 0, 130, 850, true),
       track('.sr6-rocket', 1, 'lift', 1100, 0, 850),
       track('.sr6-timeline__arc', 1, 'wipe', 550, 0, 1200),
       track('.sr6-timeline__step', 6, 'right', 650, 150, 700),
-    ], idle('.sr6-rocket', 1, 'hover', 4200)),
+    ]),
     recipe('st7-squeeze-tubes', '.st7-module', 'Three squeeze releases and marker stamps', [
       track('.st7-piece', 3, 'squeeze', 0, 240, 1000),
       track('.st7-marker', 3, 'pop', 480, 240, 700),
       track('.st7-tube-caption', 3, 'fade', 500, 240, 650),
-    ], idle('.st7-tube-sheen', 3, 'light', 4600)),
+    ]),
     recipe('s8f-starflow', '.s8f-module', 'Five blades bloom in place, captions, star glint', [
       track('.s8f-blade__fill', 5, 'bloom', 0, 170, 900),
       track('.s8f-caption', 5, 'fade', 350, 170, 700),
       track('.s8f-star', 1, 'heart', 900, 0, 850),
-    ], idle('.s8f-star__emblem', 1, 'sway', 5000)),
+    ]),
     recipe('d8p-diamond-petals', '.d8p-module', 'Eight faceted reveals, copy, central lockup', [
       track('.d8p-petal__fill', 8, 'diamond', 0, 115, 850),
       track('.d8p-petal-content', 8, 'fade', 350, 115, 650),
       track('.d8p-core__lockup', 1, 'pop', 1050, 0, 800),
-    ], idle('.d8p-core__avatar', 1, 'float')),
+    ]),
     recipe('ta4-target-arrow', '.ta4-module', 'Target materializes, banners aim, callout follows', [
       track('.ta4-scene-svg', 1, 'fade', 0, 0, 750),
       track('.ta4-banner__fill', 4, 'wipe', 300, 180, 950),
       track('.ta4-banner-item', 4, 'fade', 650, 180, 650),
       track('.ta4-callout', 1, 'right', 1100, 0, 800),
-    ], idle('.ta4-callout__eyebrow-icon', 1, 'float')),
+    ]),
     recipe('wh9-heart-ring', '.wh9-module', 'Six-sector color wave, numbers and heart light', [
       track('.wh9-sector-paint > rect:first-child', 6, 'glow', 0, 180, 1000),
       track('.wh9-number', 6, 'pop', 350, 180, 600),
       track('.wh9-copy', 6, 'fade', 500, 180, 700),
       track('.wh9-art__heart-core', 1, 'fade', 1000, 0, 800),
-    ], idle('.wh9-art__heart', 1, 'light', 3800)),
+    ]),
     recipe('gb5-gift-boxes', '.gb5-root', 'Gift drop and bounce, bow gleam, miniature echo', [
       track('.gb5-card', 5, 'gift', 0, 170, 1000),
       track('.gb5-lid-number', 5, 'pop', 450, 170, 600),
       track('.gb5-mini-node', 5, 'pop', 850, 170, 650),
-    ], idle('.gb5-body-icon-wrap', 5, 'float', 4600)),
+    ]),
     recipe('pn10-pencil-ribbon', '.pn10-module', 'Pen lands, bands fill, ribbons unfold', [
       track('.pn10-marker', 1, 'pen', 0, 0, 900),
       track('.pn10-marker__band', 5, 'liquid', 250, 120, 650),
       track('.pn10-ribbon', 5, 'unfold', 400, 180, 900),
-    ], idle('.pn10-marker__sheen', 1, 'light', 5000)),
+    ]),
     recipe('cb5-clipboard', '.cb5-module', 'Paper settles, rows slide, checklist stamps', [
       track('.cb5-board', 1, 'tilt', 0, 0, 800),
       track('.cb5-row', 5, 'shoot', 250, 170, 750),
       track('.cb5-checklist__box svg', 5, 'check', 650, 170, 600),
-    ], idle('.cb5-clip__metal', 1, 'light', 4800)),
+    ]),
     recipe('tc5-trophy-cups', '.tc5-module', 'Victory rise, emblem stamps and silver gleam', [
       track('.tc5-step', 5, 'victory', 0, 180, 950),
       track('.tc5-cup__icon', 5, 'pop', 400, 180, 600),
       track('.tc5-caption', 5, 'fade', 650, 180, 650),
-    ], idle('.tc5-cup__facet', 5, 'light', 4400)),
+    ]),
     recipe('pb4-pump-bottle', '.pb4-module', 'Bottom-up bottle fill and label sequence', [
       track('.pb4-band', 4, 'liquid', 0, 180, 950, true),
       track('.pb4-step', 4, 'right', 450, 180, 750),
@@ -95,13 +95,13 @@
       track('.lm6-stage', 6, 'domino', 0, 150, 900),
       track('.lm6-number', 6, 'pop', 350, 150, 600),
       track('.lm6-reflection', 6, 'fade', 650, 150, 700),
-    ], idle('.lm6-surface--edge', 6, 'light', 4800)),
+    ]),
     recipe('ls4-ladder-steps', '.ls4-module', 'Four-step isometric staircase ascent, icon pop and ambient 3D sheen', [
       track('.ls4-step', 4, 'stair', 0, 160, 850),
       track('.ls4-step__icon-circle', 4, 'pop', 350, 160, 600),
       track('.ls4-step__text', 4, 'right', 480, 160, 650),
       track('.ls4-step__badge', 4, 'fade', 600, 160, 550),
-    ], idle('.ls4-facet--side', 4, 'light', 4600)),
+    ]),
     // THREE_SHAPES_MOTION_V2: structured motion without breaking SVG geometry
     recipe('rt6-reverse-timeline', '.rt6-module', 'Staircase light cascade + soft number stamps', [
       track('.rt6-step', 6, 'rt6-ribbon-light', 0, 150, 660),
@@ -110,13 +110,13 @@
       // Mobile has a separate card layout. Animate each complete card as one unit.
       track('.rt6-mobile-card', 6, 'rt6-mobile-card-enter', 0, 110, 640),
       track('.rt6-mobile-number', 6, 'rt6-badge-pop', 260, 110, 560),
-    ], idle('.rt6-step__badge, .rt6-mobile-number', 12, 'halo-breathe', 4800)),
+    ]),
     recipe('sq5-sqert-model', '.sq5-module', 'Five-petal clockwise illumination, central focus, legend sweep', [
       track('.sq5-petal', 5, 'sq5-petal-light', 0, 140, 690),
       track('.sq5-petal__letter', 5, 'fade', 250, 140, 400),
       track('.sq5-hub', 1, 'sq5-core-focus', 650, 0, 620),
       track('.sq5-item', 5, 'legend-cascade', 180, 100, 600),
-    ], idle('.sq5-hub', 1, 'halo-breathe', 5600)),
+    ]),
     recipe('ob3-option-banners', '.ob3-module', 'Three rigid banners slide in, icons pop, text revealed', [
       track('.ob3-row', 3, 'ob3-banner-enter', 0, 280, 760),
       track('.ob3-icon-host svg', 3, 'ob3-icon-pop', 320, 280, 510),
@@ -124,13 +124,13 @@
       track('.ob3-mid__content', 3, 'fade', 360, 280, 460),
       track('.ob3-right__label', 3, 'fade', 405, 280, 430),
       track('.ob3-right__copy', 3, 'fade', 455, 280, 440),
-    ], idle('.ob3-icon-host svg, .ob3-mobile__icon-strip svg', 6, 'halo-breathe', 5200)),
+    ]),
     recipe('ss5-study-skills', '.ss5-module', 'Five stacked books slide in, icons pop, copy revealed', [
       track('.ss5-book-row', 5, 'ss5-book-enter', 0, 135, 720),
       track('.ss5-icon-host svg', 5, 'ss5-icon-pop', 250, 135, 480),
       track('.ss5-copy-text', 5, 'fade', 320, 135, 420),
       track('.ss5-mobile-card', 5, 'ss5-mobile-card-enter', 0, 115, 600),
-    ], idle('.ss5-icon-host svg', 5, 'halo-breathe', 5000)),
+    ]),
     recipe('dt4-dual-tubes', '.dt4-module', 'Dual tubes settle, trapezoid ribbons spread, numbers and icons pop', [
       track('.dt4-tube--left', 1, 'dt4-tube-drop', 0, 0, 820),
       track('.dt4-tube--right', 1, 'dt4-tube-drop', 110, 0, 820),
@@ -139,7 +139,7 @@
       track('.dt4-tube-icon', 4, 'pop', 490, 130, 540),
       track('.dt4-row__copy', 4, 'fade', 550, 130, 480),
       track('.dt4-mobile-card', 4, 'dt4-mobile-enter', 0, 110, 560),
-    ], idle('.dt4-tube__gloss', 2, 'halo-breathe', 4800)),
+    ]),
     recipe('ec4-ecology-plant', '.ec4-module', 'Earth bowl settles, stem sprouts upward, leaves unfurl, step banners branch outward', [
       track('.ec4-bowl', 1, 'ec4-bowl-settle', 0, 0, 700),
       track('.ec4-stem', 1, 'liquid', 180, 0, 820),
@@ -148,14 +148,14 @@
       track('.ec4-badge', 4, 'pop', 720, 140, 520),
       track('.ec4-card__icon', 4, 'pop', 800, 140, 480),
       track('.ec4-mobile-card', 4, 'dt4-mobile-enter', 0, 110, 560),
-    ], idle('.ec4-leaf', 4, 'sway', 5200)),
+    ]),
     recipe('tp5-trophy-tiers', '.tp5-module', 'Trophy pedestal rises, 5 tiers stack bottom-up, handles open, legend slides in', [
       track('.tp5-pedestal', 1, 'tp5-pedestal-rise', 0, 0, 650),
       track('.tp5-band', 5, 'tp5-band-stack', 160, 120, 620, true),
       track('.tp5-handles', 1, 'tp5-handles-open', 580, 0, 700),
       track('.tp5-legend-item', 5, 'right', 380, 110, 580),
       track('.tp5-legend-icon', 5, 'pop', 520, 110, 480),
-    ], idle('.tp5-cup-sheen', 1, 'light', 4600)),
+    ]),
     recipe('lb6-lightbulb-ideas', '.lb6-module', 'Bulb base anchors, glass blooms, bolt sparks, 6 flanking pillars unfold', [
       track('.lb6-bulb-base', 1, 'lb6-base-anchor', 0, 0, 560),
       track('.lb6-bulb-head', 1, 'lb6-bulb-bloom', 110, 0, 680),
@@ -163,7 +163,7 @@
       track('.lb6-item--left', 3, 'left', 260, 120, 580),
       track('.lb6-item--right', 3, 'right', 260, 120, 580),
       track('.lb6-badge', 6, 'pop', 400, 80, 480),
-    ], idle('.lb6-bolt', 1, 'light', 3400)),
+    ]),
     recipe('ab4-arc-bulb', '.ab4-module', 'Bulb ignites with 9 radiating rays, arch sweeps overhead, 4 milestones pop outward', [
       track('.ab4-bulb-base', 1, 'ab4-base-lock', 0, 0, 540),
       track('.ab4-bulb-glass', 1, 'ab4-bulb-ignite', 90, 0, 640),
@@ -173,13 +173,13 @@
       track('.ab4-node', 4, 'pop', 480, 110, 520),
       track('.ab4-caption', 4, 'ab4-caption-fan', 580, 110, 540),
       track('.ab4-mobile-card', 4, 'dt4-mobile-enter', 0, 110, 560),
-    ], idle('.ab4-bulb-rays', 1, 'ab4-rays-pulse', 4200)),
+    ]),
     recipe('ac4-arrow-cycle', '.ac4-module', 'Folded tabs tuck in, 4 cyclic arrows glide clockwise A-B-C-D, corner captions appear', [
       track('.ac4-flap', 4, 'ac4-flap-tuck', 0, 110, 520),
       track('.ac4-arrow', 4, 'ac4-arrow-glide', 120, 130, 620),
       track('.ac4-arrow__letter', 4, 'pop', 320, 130, 460),
       track('.ac4-caption', 4, 'ac4-corner-enter', 360, 110, 560),
-    ], idle('.ac4-ring-sheen', 1, 'light', 4400)),
+    ]),
     recipe('km6-knowledge-rings', '.km6-module', 'Six 3-arrow rings swirl clockwise around hexagon, numbers stamp upright, 6 pillars reveal', [
       track('.km6-ring', 6, 'km6-ring-bloom', 0, 95, 620),
       track('.km6-ring__body', 6, 'km6-ring-swirl', 40, 95, 680),
@@ -188,31 +188,31 @@
       track('.km6-caption--right', 3, 'right', 300, 110, 560),
       track('.km6-caption--left', 3, 'left', 300, 110, 560),
       track('.km6-caption__icon', 6, 'pop', 440, 75, 460),
-    ], idle('.km6-hex-sheen', 1, 'light', 4600)),
+    ]),
     recipe('cs6-slanted-pillars', '.cs6-module', 'Six slanted 3D pillars glide into accordion alignment with dark fold wings and checkmark columns', [
       track('.cs6-bar', 6, 'cs6-bar-unfurl', 0, 95, 620),
       track('.cs6-wing', 5, 'cs6-wing-fold', 140, 95, 560),
       track('.cs6-detail', 6, 'up', 280, 85, 540),
       track('.cs6-detail__icon', 6, 'pop', 420, 85, 460),
-    ], idle('.cs6-ribbon-sheen', 1, 'light', 4500)),
+    ]),
     recipe('co3-cube-options', '.co3-module', 'Bottom-up 3D cubes land in place, stepped arrow banners shoot right, icons pop', [
       track('.co3-cube', 3, 'co3-cube-drop', 0, 140, 560, true),
       track('.co3-banner', 3, 'co3-banner-shoot', 160, 140, 620, true),
       track('.co3-banner__icon', 3, 'pop', 380, 140, 460, true),
-    ], idle('.co3-stack-sheen', 1, 'light', 4500)),
+    ]),
     recipe('kc3-knowledge-capture', '.kc3-module', 'Diamond caps crown each column, double-rimmed chevron banners unfurl downward', [
       track('.kc3-cap', 3, 'kc3-cap-drop', 0, 130, 580),
       track('.kc3-body', 3, 'kc3-chevron-unfold', 160, 130, 680),
       track('.kc3-cap__icon', 3, 'pop', 220, 130, 460),
       track('.kc3-body__copy', 3, 'fade', 380, 130, 500),
-    ], idle('.kc3-grid-sheen', 1, 'light', 4600)),
+    ]),
     recipe('hb4-hanger-banners', '.hb4-module', 'Hook-anchored pendulum arrival, banners unroll downward, pictograms settle', [
       // The complete button moves with its hanger, banner and hit area as one unit.
       track('.hb4-card', 4, 'hb4-hanger-settle', 0, 165, 1000),
       track('.hb4-banner', 4, 'hb4-banner-unroll', 180, 165, 820),
       track('.hb4-copy', 4, 'fade', 500, 165, 420),
       track('.hb4-icon', 4, 'hb4-icon-arrive', 650, 165, 550),
-    ], idle('.hb4-card', 4, 'hb4-pendulum', 5600)),
+    ]),
     recipe('cs5-cylinder-steps', '.cs5-module', 'Connectors draw, cylinders extend, translucent sleeves travel, numerals sharpen and icons acknowledge', [
       track('.cs5-connector-line', 5, 'cs5-connector-draw', 0, 130, 240),
       track('.cs5-cylinder', 5, 'cs5-cylinder-extend', 240, 130, 520),
@@ -220,7 +220,7 @@
       track('.cs5-sleeve', 5, 'cs5-sleeve-travel', 780, 130, 540),
       track('.cs5-number', 5, 'cs5-number-clarity', 1320, 130, 280),
       track('.cs5-icon', 5, 'cs5-icon-cue', 1420, 130, 280),
-    ], idle('.cs5-sleeve-glint', 5, 'cs5-sleeve-glint', 6200)),
+    ]),
     recipe('cd10-cosmetic-duo', '.cd10-module', 'Pump bottle and squeeze tube settle, nozzle presses, 10 alternating cosmetic bands cascade in', [
       track('.cd10-bottle', 1, 'cd10-bottle-land', 0, 0, 660),
       track('.cd10-pump-head', 1, 'cd10-pump-press', 260, 0, 620),
@@ -229,7 +229,22 @@
       track('.cd10-tube-step', 4, 'cd10-tube-fill', 300, 115, 560),
       track('.cd10-num', 10, 'pop', 420, 65, 460),
       track('.cd10-step-icon', 10, 'pop', 480, 65, 440),
-    ], idle('.cd10-pump-head', 1, 'pump', 4800)),
+    ]),
+    // CSS entrances use the same visibility and cooldown rules as WAAPI tracks.
+    recipe('jar6-business-infographic', '.jar6-module', 'Jar and six notes'),
+    recipe('fr4-scroll-ribbons', '.fr4-module', 'Four unrolling ribbons', [], .12),
+    recipe('rc4-rolled-arrows', '.rc4-module', 'Four rolled arrows', [], .13),
+    recipe('dv6-diversity-wheel', '.dv6-wheel', 'Six rotating figures', [], .12),
+    recipe('bc4-briefcase', '.bc4-artwork', 'Briefcase drop'),
+    recipe('gs8-strategy-flower', '.gs8-artwork', 'Flower bloom', [], .22),
+    recipe('cg5-cream-gel', '.cg5-art', 'Cream and gel', [], .22),
+    recipe('sh4-sale-hanger', '.sh4-scene', 'Swinging sale bags', [], .22),
+    recipe('wb4-water-bottle', '.wb4-art', 'Water level and labels', [], .24),
+    recipe('dh4-dress-rack', '.dh4-stage', 'Dress rack', [], .22),
+    recipe('el5-ecology-leaves', '.el5-art', 'Leaves and foliage', [], .22),
+    recipe('hc4-hanging-circles', '.hc4-art', 'Hanging lights'),
+    recipe('bt4-bullseye', '.bt4-art', 'Arrow and four steps', [], .5, .1),
+    recipe('pr5-paper-rolls', '.pr5-art', 'Five paper rolls', [], .5, .3),
   ];
 
   // Transform keyframes ADD to the live CSS/attribute transform, not a cached matrix.
@@ -388,74 +403,52 @@
       default: return [{ opacity: 0 }, { opacity: 1 }];
     }
   }
-  function restFrames(effect) {
-    switch (effect) {
-      // The glint starts outside the sleeve's clip wrapper (left:-35%, width:25%).
-      // 560% of its own width carries it fully beyond the other edge; rest is quiet.
-      case 'cs5-sleeve-glint': return [
-        { transform: 'translateX(0%)', opacity: 0, offset: 0 },
-        { transform: 'translateX(0%)', opacity: 0, offset: .56 },
-        { transform: 'translateX(280%)', opacity: .55, offset: .72 },
-        { transform: 'translateX(560%)', opacity: 0, offset: .88 },
-        { transform: 'translateX(560%)', opacity: 0, offset: 1 },
-      ];
-      case 'hb4-pendulum': return [
-        { transform: 'rotate(0deg)' },
-        { transform: 'rotate(.55deg)', offset: .25 },
-        { transform: 'rotate(-.4deg)', offset: .65 },
-        { transform: 'rotate(0deg)' },
-      ];
-      case 'quiet-opacity': return [
-        { opacity: 1 },
-        { opacity: .96, offset: .5 },
-        { opacity: 1 }
-      ];
-      case 'beat': return [1, 1.045, 1, 1.025, 1].map((s, i) => ({ transform: `scale(${s})`, offset: [0, .18, .35, .48, 1][i] }));
-      case 'hover': return [{ transform: identity }, { transform: 'translateY(-3px)', offset: .5 }, { transform: identity }];
-      case 'float': return [{ transform: identity }, { transform: 'translateY(-1.5px)', offset: .5 }, { transform: identity }];
-      case 'sway': return [{ transform: 'rotate(0deg)' }, { transform: 'rotate(1.5deg)', offset: .3 }, { transform: 'rotate(-1deg)', offset: .65 }, { transform: 'rotate(0deg)' }];
-      case 'pump': return [{ transform: identity }, { transform: 'translateY(1.5px)', offset: .2 }, { transform: identity, offset: .4 }, { transform: identity }];
-      case 'ribbon-wave': return [{ transform: identity }, { transform: 'translateY(-2.5px) scale(1.03)', offset: .4 }, { transform: identity }];
-      case 'turbine-breathe': return [{ transform: 'scale(1)', opacity: .9 }, { transform: 'scale(1.08)', opacity: 1, offset: .5 }, { transform: 'scale(1)', opacity: .9 }];
-      case 'seam-gleam': return [{ transform: 'rotate(0deg)' }, { transform: 'rotate(10deg)', offset: .25 }, { transform: 'rotate(-10deg)', offset: .75 }, { transform: 'rotate(0deg)' }];
-      case 'ab4-rays-pulse': return [{ transform: identity, opacity: 1 }, { transform: 'scale(1.045)', opacity: .82, offset: .5 }, { transform: identity, opacity: 1 }];
-      // THREE_SHAPES_MOTION_V2: very gentle highlight, no permanent movement.
-      case 'halo-breathe': return [
-        { filter: 'brightness(1)', offset: 0 },
-        { filter: 'brightness(1.16)', offset: .32 },
-        { filter: 'brightness(1)', offset: .55 },
-        { filter: 'brightness(1)', offset: 1 },
-      ];
-      default: return [{ opacity: .84 }, { opacity: 1, offset: .4 }, { opacity: .84 }];
-    }
-  }
-
+  const COOLDOWN = 60_000;
   const records = new Map();
+  const deadlines = new Map();
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const supported = typeof Element.prototype.animate === 'function' && typeof IntersectionObserver === 'function';
+  const supported = typeof Element.prototype.animate === 'function'
+    && typeof Element.prototype.getAnimations === 'function' && typeof IntersectionObserver === 'function';
   let paused = false;
   let instance = 0;
-  const allowed = record => supported && !paused && !media.matches && !document.hidden && record.visible && record.root.isConnected;
-  function cancel(record) {
-    record.generation++;
+
+  // Keep the deadline per design, even if Next remounts it when switching parts.
+  // Storage is optional (private browsing). No timer ever starts an animation.
+  function deadline(id) {
+    if (!deadlines.has(id)) {
+      let until = 0;
+      try { until = Number(sessionStorage.getItem('shape:next:' + id)) || 0; } catch {}
+      deadlines.set(id, until);
+    }
+    return deadlines.get(id);
+  }
+
+  function finish(record) {
+    if (record.phase !== 'entrance') return;
+    record.phase = 'complete';
+    record.root.removeAttribute('data-shape-playing');
     record.animations.forEach(animation => animation.cancel());
     record.animations.clear();
-    record.phase = 'waiting';
+    const until = Date.now() + COOLDOWN;
+    deadlines.set(record.recipe.id, until);
+    try { sessionStorage.setItem('shape:next:' + record.recipe.id, String(until)); } catch {}
   }
+
   function targets(record, spec) {
     return Array.from(record.root.querySelectorAll(spec.selector));
   }
+
   function validate(record) {
-    return [...record.recipe.tracks, ...(record.recipe.idle ? [record.recipe.idle] : [])].map(spec => ({
+    return record.recipe.tracks.map(spec => ({
       selector: spec.selector, expected: spec.count, matched: targets(record, spec).length,
     })).filter(result => result.matched !== result.expected);
   }
+
   function animate(record, node, keyframes, timing) {
     const style = getComputedStyle(node);
     // Hidden responsive layers do not need an animation allocation.
-    if (!node.getClientRects().length || style.display === 'none') return null;
+    if (!node.getClientRects().length || style.display === 'none') return;
     try {
-      const animations = [];
       const keys = ['transform', 'opacity', 'clipPath', 'filter'];
       keys.forEach(property => {
         if (!keyframes.some(frame => property in frame)) return;
@@ -470,122 +463,151 @@
         });
         animation.id = `shape-auto:${record.recipe.id}:${record.instance}:${record.phase}`;
         record.animations.add(animation);
-        animations.push(animation);
-        if (timing.iterations !== Infinity) animation.onfinish = () => {
-          record.animations.delete(animation);
-          animation.cancel(); // No frozen transform/clip/opacity after entrance.
-        };
       });
-      return animations;
     } catch (error) {
       record.errors.push(`${node.className?.baseVal || node.className}: ${error.message}`);
       console.warn('[ShapeAutoMotion]', record.recipe.id, error);
-      return null;
-    }
-  }
-  function startIdle(record) {
-    record.phase = 'idle';
-    const spec = record.recipe.idle;
-    // No idle track is valid: all other shape recipes continue to work.
-    // Exactly one small accent per shape, never all repeated surfaces.
-    const node = spec ? targets(record, spec).find(element => element.getClientRects().length) : null;
-    if (node) animate(record, node, restFrames(spec.effect), {
-      duration: spec.duration, iterations: Infinity, easing: 'ease-in-out', fill: 'none',
-    });
-    sync(record);
-  }
-  function start(record) {
-    cancel(record);
-    record.errors = [];
-    record.mismatches = validate(record);
-    record.phase = 'entrance';
-    record.plays++;
-    const generation = record.generation;
-    const pending = [];
-    record.recipe.tracks.forEach(spec => {
-      const nodes = targets(record, spec);
-      if (spec.reverse) nodes.reverse();
-      nodes.forEach((node, index) => {
-        const animations = animate(record, node, frames(spec.effect, index), {
-          duration: spec.duration, delay: spec.delay + index * spec.stagger,
-          easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards',
-        });
-        if (animations) animations.forEach(animation => pending.push(animation.finished));
-      });
-    });
-    Promise.all(pending).then(() => {
-      if (record.generation !== generation || !record.root.isConnected) return;
-      // Finish callbacks can run in a later task. Retire all entrance effects now.
-      record.animations.forEach(animation => animation.cancel());
-      record.animations.clear();
-      startIdle(record);
-    }).catch(() => {}); // Cancellation during unmount/replay is expected.
-  }
-  function sync(record) {
-    if (media.matches || !supported) { cancel(record); return; }
-    if (!allowed(record)) {
-      record.animations.forEach(animation => {
-        if (animation.playState === 'running') {
-          // Resolve a pending play synchronously, otherwise pause settles on a later frame.
-          const time = animation.currentTime ?? 0;
-          animation.pause();
-          animation.currentTime = time;
-        }
-      });
       return;
     }
-    if (record.phase === 'waiting') start(record);
-    else record.animations.forEach(animation => { if (animation.playState === 'paused') animation.play(); });
   }
-  const observer = supported ? new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const record = records.get(entry.target);
-      if (!record) return;
-      const visible = entry.isIntersecting && entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0;
-      if (record.visible && !visible) cancel(record); // Offscreen is static; re-entry replays.
-      record.visible = visible;
-      sync(record);
+
+  function start(record) {
+    const { root, recipe } = record;
+    record.errors = [];
+    record.phase = 'entrance';
+    const play = ++record.plays;
+    if (recipe.tracks.length) {
+      for (const spec of recipe.tracks) {
+        const nodes = targets(record, spec);
+        if (spec.reverse) nodes.reverse();
+        nodes.forEach((node, index) => animate(record, node, frames(spec.effect, index), {
+          duration: spec.duration, delay: spec.delay + index * spec.stagger,
+          easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards',
+        }));
+      }
+    } else {
+      root.setAttribute('data-shape-playing', '');
+      // Include delayed CSS tracks, but leave hover, selection and manual controls alone.
+      const prefix = recipe.id.split('-')[0] + '-';
+      root.getAnimations({ subtree: true }).forEach(animation => {
+        if (animation.animationName?.startsWith(prefix)) record.animations.add(animation);
+      });
+    }
+    root.dispatchEvent(new Event('shape:enter'));
+    const finished = Array.from(record.animations, animation => animation.finished);
+    Promise.allSettled(finished).then(() => {
+      if (record.plays === play) finish(record);
     });
-  }, { threshold: [0, .01], rootMargin: '0px' }) : null;
+  }
+
+  // Consume a visit even during cooldown. Compact designs can remain partly
+  // visible throughout a phone page, so leaving and returning to the center
+  // also counts as a fresh visit. Staying centered never starts a new run.
+  function visit(record, rect) {
+    if (!record.root.isConnected || paused || media.matches || document.hidden) return;
+    // The first design on a tall phone can sit entirely above the midpoint
+    // even at scrollY = 0. Use its own initial center in that case.
+    const focus = Math.min(innerHeight / 2, rect.top + scrollY + rect.height / 2);
+    const centered = rect.top <= focus && rect.bottom >= focus;
+    const returning = record.visit === 'away' && centered;
+    const arriving = !record.visit || returning;
+    if (centered) record.visit = 'center';
+    else if (record.visit === 'center') record.visit = 'away';
+    else if (!record.visit) record.visit = 'edge';
+    if (arriving && record.phase !== 'entrance' && Date.now() >= deadline(record.recipe.id)) start(record);
+  }
+
+  let route = location.pathname;
+  let lastScroll = -Infinity;
+  let frame = 0;
+  function scroll() {
+    if (document.hidden || paused || media.matches || route !== location.pathname) return;
+    lastScroll = performance.now();
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      // Includes the first artwork, which can already be in view at page load.
+      for (const record of records.values()) {
+        if (!record.visible) continue;
+        const rect = record.root.getBoundingClientRect();
+        const height = Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top);
+        if (height >= rect.height * record.recipe.threshold) visit(record, rect);
+      }
+    });
+  }
+
+  const observer = supported ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const record = records.get(entry.target);
+      if (!record) continue;
+      const { threshold, exit } = record.recipe;
+      const ratio = entry.intersectionRatio;
+      record.visible = entry.isIntersecting && ratio >= threshold;
+      if (!entry.isIntersecting || ratio < exit) {
+        record.visit = null;
+        finish(record);
+      } else if (record.visible && performance.now() - lastScroll < 250) {
+        // Observer notifications can arrive a frame after the scroll, notably
+        // when a piece was just mounted by the first gallery's lazy loader.
+        visit(record, entry.boundingClientRect);
+      } else if (!record.visible && record.visit === 'center') {
+        record.visit = 'away';
+      }
+    }
+  }, { threshold: [...new Set(RECIPES.flatMap(r => [r.threshold, r.exit]))] }) : null;
 
   function scan() {
+    if (route !== location.pathname) {
+      route = location.pathname;
+      lastScroll = -Infinity;
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
     records.forEach((record, root) => {
       if (root.isConnected) return;
-      cancel(record);
+      finish(record);
       observer?.unobserve(root);
       records.delete(root);
     });
     RECIPES.forEach(recipe => document.querySelectorAll(recipe.root).forEach(root => {
       if (records.has(root)) return;
-      const record = { root, recipe, instance: ++instance, generation: 0, visible: false,
-        phase: 'waiting', plays: 0, animations: new Set(), errors: [], mismatches: [] };
+      const record = { root, recipe, instance: ++instance, visible: false, visit: null,
+        phase: 'waiting', plays: 0, animations: new Set(), errors: [] };
       records.set(root, record);
-      record.mismatches = validate(record);
-      if (record.mismatches.length) console.warn('[ShapeAutoMotion] Selector mismatch', recipe.id, record.mismatches);
       observer?.observe(root);
     }));
   }
-  let scheduled = false;
-  const mutations = new MutationObserver(() => {
-    if (scheduled) return;
-    scheduled = true;
-    queueMicrotask(() => { scheduled = false; scan(); });
-  });
+  function sync(record) {
+    if (media.matches) return finish(record);
+    record.animations.forEach(animation => {
+      if (paused || document.hidden) {
+        if (animation.playState === 'running') animation.pause();
+      } else if (animation.playState === 'paused') animation.play();
+    });
+  }
+
+  const mutations = new MutationObserver(scan);
   function mount() {
     scan();
     mutations.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('scroll', scroll, { passive: true });
+    // A standalone example can fit entirely in the viewport with no scrollbar.
+    const scrollInPlace = () => {
+      if (document.documentElement.scrollHeight > innerHeight + 1) return;
+      for (const record of records.values()) record.visit = null;
+      scroll();
+    };
+    window.addEventListener('wheel', scrollInPlace, { passive: true });
+    window.addEventListener('touchmove', scrollInPlace, { passive: true });
   }
   media.addEventListener('change', () => records.forEach(sync));
   document.addEventListener('visibilitychange', () => records.forEach(sync));
-  window.addEventListener('pagehide', () => records.forEach(cancel));
-  window.addEventListener('pageshow', () => { scan(); records.forEach(sync); });
+  window.addEventListener('pagehide', () => records.forEach(finish));
+  window.addEventListener('pageshow', scan);
 
   window.__shapeAutoMotion = {
-    version: '1.0.0',
-    list: () => RECIPES.map(recipe => ({
-      id: recipe.id, root: recipe.root, name: recipe.name,
-      tracks: recipe.tracks.map(spec => ({ ...spec })), idle: { ...recipe.idle },
-    })),
+    version: '2.0.0',
+    list: () => RECIPES.map(recipe => ({ ...recipe, tracks: recipe.tracks.map(spec => ({ ...spec })) })),
     status: () => {
       scan();
       return RECIPES.map(recipe => {
@@ -594,17 +616,10 @@
           running: Array.from(record.animations).some(animation => animation.playState === 'running'),
           animations: record.animations.size, mismatches: validate(record), errors: [...record.errors],
         }));
-        return { id: recipe.id, root: recipe.root, mounted: instances.length > 0,
+        return { id: recipe.id, root: recipe.root, mounted: instances.length > 0, nextPlayAt: deadline(recipe.id),
           visible: instances.some(record => record.visible), running: instances.some(record => record.running),
           paused, reducedMotion: media.matches, supported, instances };
       });
-    },
-    replay: id => {
-      scan();
-      const matching = Array.from(records.values()).filter(record => record.recipe.id === id);
-      matching.forEach(record => { cancel(record); sync(record); });
-      // Offscreen, paused and reduced-motion instances remain queued, not force-started.
-      return matching.length > 0;
     },
     pause: () => { paused = true; records.forEach(sync); },
     resume: () => { paused = false; records.forEach(sync); },
@@ -612,4 +627,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();
 })();
-

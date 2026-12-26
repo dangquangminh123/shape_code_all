@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { FaCircle } from 'react-icons/fa6';
 import { bags } from './sale-hanger-bags';
 import { bagFit, bagOutline, hangerFit, hangerOutline, hookJoint, railY } from './sale-hanger-geometry';
@@ -12,33 +12,11 @@ const frameOrigin = `${hookJoint.x / sceneSize * 100}% ${hookJoint.y / sceneSize
 
 export default function Sh4SaleHanger() {
   const id = useId();
-  const button = useRef<HTMLButtonElement>(null);
-  const [play, setPlay] = useState(0);
-
-  useEffect(() => {
-    const node = button.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setPlay(previous => previous || 1);
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .22) return;
-      setPlay(previous => previous || 1);
-      observer.disconnect();
-    }, { threshold: .22 });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="sh4-section" aria-label="Móc treo bốn túi SALE">
-      <button className="sh4-replay" ref={button} type="button"
-        aria-label="Phát lại hiệu ứng khung móc xoay và túi SALE đung đưa"
-        onClick={() => setPlay(previous => previous + 1)}>
-        <span key={play} className="sh4-scene" data-motion={play ? 'playing' : 'waiting'} aria-hidden="true">
+      <div className="sh4-stage" role="img" aria-label="Khung móc và bốn túi SALE">
+        <span className="sh4-scene" aria-hidden="true">
           <svg className="sh4-art" viewBox={viewBox} focusable="false">
             <defs>
               <clipPath id={`${id}-hook`}><rect x="190" y="60" width="75" height={hookJoint.y - 60} /></clipPath>
@@ -103,7 +81,7 @@ export default function Sh4SaleHanger() {
             </g>
           </svg>
         </span>
-      </button>
+      </div>
     </section>
   );
 }

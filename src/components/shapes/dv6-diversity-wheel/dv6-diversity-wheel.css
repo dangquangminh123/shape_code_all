@@ -7,7 +7,7 @@
   background: white;
 }
 
-.dv6-replay {
+.dv6-stage {
   display: block;
   width: clamp(224px, 50%, 480px);
   max-width: 100%;
@@ -15,15 +15,8 @@
   border: 0;
   appearance: none;
   background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.dv6-replay:focus-visible {
-  outline: 2px solid #503694;
-  outline-offset: 4px;
-  border-radius: 4px;
-}
 
 .dv6-wheel {
   display: block;
@@ -32,7 +25,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dv6-wheel.is-playing .dv6-figure {
+  .dv6-wheel[data-shape-playing] .dv6-figure {
     --dv6-spin-duration: 800ms;
     transform-box: fill-box;
     transform-origin: center;
@@ -40,10 +33,6 @@
   }
 }
 
-/* Keep the complete artwork visible without JavaScript or with reduced motion. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .dv6-wheel:not(.is-playing) .dv6-figure { opacity: 0; }
-}
 
 @keyframes dv6-spin-in {
   from { opacity: 0; transform: rotate(0turn) scale(.45); }

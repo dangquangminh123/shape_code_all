@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { BsCircleFill } from 'react-icons/bs';
 import './bullseye.css';
 
@@ -35,28 +35,9 @@ const steps = [
 ] as const;
 
 export default function Bullseye({ id = 'bt4' }: { id?: string }) {
-  const scene = useRef<SVGSVGElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = scene.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      // The SVG's blank margin can still touch the viewport after the artwork leaves.
-      if (entry.intersectionRatio < 0.1) setVisible(false);
-      else if (entry.intersectionRatio >= 0.5) setVisible(true);
-    }, { threshold: [0.1, 0.5] });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section id="bt4-bullseye" className="bt4-section" aria-label="Bốn bước bắn cung">
-      <noscript><style>{'.bt4-art[data-visible="false"] .bt4-part { opacity: 1 }'}</style></noscript>
-      <svg ref={scene} className="bt4-art" viewBox="0 10 334 230" data-visible={visible}>
+      <svg className="bt4-art" viewBox="0 10 334 230">
         <defs>
           <radialGradient id={`${id}-ground`}>
             <stop stopColor="#1d1113" stopOpacity=".66" />

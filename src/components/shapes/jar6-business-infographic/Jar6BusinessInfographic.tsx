@@ -36,6 +36,7 @@ const shakeFrames = [
 
 export default function Jar6BusinessInfographic() {
   const headingId = useId();
+  const section = useRef<HTMLElement>(null);
   const jar = useRef<HTMLDivElement>(null);
   const motion = useRef<Animation | null>(null);
   const controls = useRef<Array<HTMLButtonElement | null>>([]);
@@ -49,20 +50,11 @@ export default function Jar6BusinessInfographic() {
   }, []);
 
   useEffect(() => {
-    const node = jar.current;
+    const node = section.current;
     if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      shake();
-      return () => motion.current?.cancel();
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      shake();
-    }, { threshold: .2 });
-    observer.observe(node);
+    node.addEventListener('shape:enter', shake);
     return () => {
-      observer.disconnect();
+      node.removeEventListener('shape:enter', shake);
       motion.current?.cancel();
     };
   }, [shake]);
@@ -85,7 +77,7 @@ export default function Jar6BusinessInfographic() {
   }
 
   return (
-    <section className="jar6-module" aria-labelledby={headingId} data-jar6-root="true">
+    <section ref={section} className="jar6-module" aria-labelledby={headingId} data-jar6-root="true">
       <div className="jar6-artboard">
         <header className="jar6-heading">
           <h2 id={headingId}>BUSINESS INFOGRAPHICS</h2>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { LuChartNoAxesCombined, LuLightbulb, LuMessagesSquare, LuSearch } from 'react-icons/lu';
 import { PiUsersThreeThin } from 'react-icons/pi';
 import './paper-rolls.css';
@@ -83,30 +83,10 @@ const steps = [
 const layers = steps.map((step, index) => ({ ...step, index })).reverse();
 
 export default function PaperRolls({ id = 'pr5' }: { id?: string }) {
-  const scene = useRef<SVGSVGElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = scene.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-
-    // On a 414 × 736 screen the heading still peeks out below the target at scrollY = 0.
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .3) setVisible(false);
-      else if (entry.intersectionRatio >= .5) setVisible(true);
-    }, { threshold: [.3, .5] });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section id="pr5-paper-rolls" className="pr5-section">
-      <noscript><style>{'.pr5-art[data-visible="false"] .pr5-part { opacity: 1 }'}</style></noscript>
-      <svg className="pr5-art" ref={scene} viewBox="72 0 482 626" role="img"
-        aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`} data-visible={visible}>
+      <svg className="pr5-art" viewBox="72 0 482 626" role="img"
+        aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`}>
         <title id={`${id}-title`}>Kế hoạch kinh doanh của tiệm bánh</title>
         <desc id={`${id}-desc`}>
           {steps.map(s => `Bước ${s.number}, ${s.label}. ${s.lines.join(' ')}`).join(' ')}

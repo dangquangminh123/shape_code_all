@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId } from 'react';
 import { FaCircle } from 'react-icons/fa6';
 import './dv6-diversity-wheel.css';
 
@@ -19,35 +19,11 @@ const ribbon = { x: 0, y: -360, width: 243, height: 359.5 };
 
 export default function Dv6DiversityWheel() {
   const id = useId().replace(/:/g, '');
-  const button = useRef<HTMLButtonElement>(null);
-  const [play, setPlay] = useState(0);
-
-  useEffect(() => {
-    const node = button.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setPlay(1);
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setPlay(current => current || 1);
-        observer.disconnect();
-      }
-    }, { threshold: 0.12 });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="dv6-section" aria-label="Vòng kết nối sáu sắc màu">
-      <button className="dv6-replay" type="button" ref={button}
-        aria-label="Phát lại hiệu ứng sáu hình người lần lượt xoay 360 độ"
-        onClick={() => setPlay(current => current + 1)}>
-        {/* Remount definitions and their references together on every replay. */}
-        <svg key={play} className={play ? 'dv6-wheel is-playing' : 'dv6-wheel'}
+      <div className="dv6-stage" role="img" aria-label="Vòng kết nối sáu sắc màu">
+        <svg className="dv6-wheel"
           viewBox="-460 -420 920 840" aria-hidden="true" focusable="false">
           <defs>
             <mask id={id + '-body'} maskUnits="userSpaceOnUse" {...ribbon}>
@@ -87,7 +63,7 @@ export default function Dv6DiversityWheel() {
             </g>
           ))}
         </svg>
-      </button>
+      </div>
     </section>
   );
 }

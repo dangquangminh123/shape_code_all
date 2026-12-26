@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import './hanging-circles.css';
 
 const assets = '/assets/shapes/hc4-hanging-circles';
@@ -28,28 +28,11 @@ const milestones = [
 ] as const;
 
 export default function HangingCircles({ id = 'hc4' }: { id?: string }) {
-  const scene = useRef<SVGSVGElement>(null);
-  const [visible, setVisible] = useState(false);
   const [lit, setLit] = useState<number | null>(null);
-
-  useEffect(() => {
-    const node = scene.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) setVisible(false);
-      else if (entry.intersectionRatio >= 0.2) setVisible(true);
-    }, { threshold: [0, 0.2] });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="hc4-section" aria-label="Bốn mốc thời gian của xưởng đèn giấy">
-      <noscript><style>{'.hc4-art[data-visible="false"] .hc4-part { opacity: 1 }'}</style></noscript>
-      <svg ref={scene} className="hc4-art" viewBox="0 0 640 360" data-visible={visible}>
+      <svg className="hc4-art" viewBox="0 0 640 360">
         <defs>
           <filter id={`${id}-soft`} x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="5.5" />

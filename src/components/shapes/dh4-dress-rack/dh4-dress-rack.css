@@ -64,20 +64,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dh4-stage[data-motion='waiting'] .dh4-arrival {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .dh4-stage[data-motion='entering'] .dh4-rack-drop {
+  .dh4-stage[data-shape-playing] .dh4-rack-drop {
     animation: dh4-drop-rack .68s cubic-bezier(.28, .78, .31, 1) both;
   }
 
-  .dh4-stage[data-motion='entering'] .dh4-hook {
+  .dh4-stage[data-shape-playing] .dh4-hook {
     animation: dh4-seat-hook .44s var(--dh4-hook-delay) ease-out both;
   }
 
-  .dh4-stage[data-motion='entering'] .dh4-garment {
+  .dh4-stage[data-shape-playing] .dh4-garment {
     animation: dh4-lift-dress .65s var(--dh4-dress-delay) cubic-bezier(.21, .66, .27, 1) both;
   }
 }

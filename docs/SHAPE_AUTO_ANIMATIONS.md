@@ -1,3 +1,16 @@
+# Hiệu ứng khi cuộn ở Phần 1 và Phần 2
+
+Xem [quy tắc phát lại trong README](../README.md#hiệu-ứng-khi-cuộn). Mỗi mẫu có một mã riêng trong `RECIPES` của `public/shape-auto-animations.js`. Dùng cùng mã trên trang thư viện và trang xem riêng để giữ thời gian chờ của mẫu.
+
+- Với Web Animations, khai báo các lớp cần chuyển động bằng `track()`.
+- Với CSS, đăng ký `recipe()` không có track. Chỉ chạy keyframe khi phần tử gốc có `[data-shape-playing]`. Tên keyframe bắt đầu bằng mã ngắn của mẫu kèm dấu gạch nối, ví dụ `pr5-`. Bộ điều khiển chờ các keyframe đó hoàn thành, bao gồm thời gian trễ của từng lớp.
+- Hình mặc định phải hiển thị đầy đủ khi bỏ thuộc tính trên. Tránh vòng lặp vô hạn và bộ hẹn giờ tự phát lại trong component.
+- Dùng `window.__shapeAutoMotion.status()` để xem mốc `nextPlayAt` và số lượt `plays` của từng phiên bản đang hiển thị. Kiểm tra bằng `node scripts/check-auto-motion.mjs`.
+
+---
+
+> Tài liệu bên dưới được lưu lại cho bản vá v1.0.0 cũ. Dự án hiện tại đã tích hợp bộ điều khiển v2. Không chạy lại trình cài đặt v1 trên mã hiện tại.
+
 # SHAPE AUTO MOTION v1.0.0
 
 An **installable patch**, not a gallery redesign or a list of animation libraries.

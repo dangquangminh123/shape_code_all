@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId } from 'react';
 import { FaChartSimple, FaHouse, FaMagnifyingGlass, FaUserTie } from 'react-icons/fa6';
 import { briefcaseGeometry } from './briefcase-geometry';
 import './bc4-briefcase.css';
@@ -43,33 +43,12 @@ function VectorShape({
 
 export default function Bc4Briefcase() {
   const id = useId();
-  const artwork = useRef<HTMLButtonElement>(null);
-  const [play, setPlay] = useState<number | null>(null);
-
-  useEffect(() => {
-    const node = artwork.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setPlay(current => current || 1);
-      return;
-    }
-    setPlay(current => current ?? 0);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .2) return;
-      setPlay(current => current || 1);
-      observer.disconnect();
-    }, { threshold: .2 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="bc4-section" aria-label="Chiếc cặp với bốn bước xây dựng dự án">
-      <button className="bc4-replay" ref={artwork} type="button"
-        aria-label="Phát lại hiệu ứng thả rơi chiếc cặp"
-        onClick={() => setPlay(current => (current ?? 0) + 1)}>
-        <svg key={play} className="bc4-artwork" viewBox="84 145 456 409"
-          data-motion={play === null ? undefined : play ? 'playing' : 'waiting'}
+      <div className="bc4-stage" role="img" aria-label="Chiếc cặp bốn bước">
+        <svg className="bc4-artwork" viewBox="84 145 456 409"
+
           aria-hidden="true" focusable="false">
           <defs>
             <clipPath id={`${id}-seam-top`} clipPathUnits="userSpaceOnUse">
@@ -113,7 +92,7 @@ export default function Bc4Briefcase() {
             <path d={seam} fill="none" stroke="#fff" strokeWidth="6.5" />
           </g>
         </svg>
-      </button>
+      </div>
       <ol className="bc4-visually-hidden">
         {panels.map(({ title, lines }) => <li key={title}>{title}. {lines.join('. ')}.</li>)}
       </ol>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { FR4_SIZE, FR4_STEPS, type Fr4Step } from './fr4-scroll-ribbons.config';
 import './fr4-scroll-ribbons.css';
 
@@ -53,8 +53,6 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
   const unique = useId().replace(/:/g, '');
   const headingId = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const root = useRef<HTMLElement | null>(null);
-  const [unfolded, setUnfolded] = useState(false);
   const [focused, setFocused] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -62,24 +60,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
   const shadow = 'fr4-shadow-' + unique;
   const rollLight = 'fr4-roll-light-' + unique;
 
-  // Each roll unspools when its section enters the viewport, only once.
   // Hover and selection shade only the paper, keeping the printed artwork clear.
-  useEffect(() => {
-    const target = root.current;
-    if (!target) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setUnfolded(true);
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setUnfolded(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.12 });
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, []);
 
   function keyboard(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next = event.key === 'ArrowDown' || event.key === 'ArrowRight'
@@ -98,7 +79,7 @@ export default function Fr4ScrollRibbons({ className = '' }: Fr4ScrollRibbonsPro
   }
 
   return (
-    <section ref={root} className={'fr4-module' + (unfolded ? ' is-unfolded' : '') + (className ? ' ' + className : '')} data-fr4-root="true"
+    <section className={'fr4-module' + (className ? ' ' + className : '')} data-fr4-root="true"
       aria-labelledby={headingId}>
       <h2 className="fr4-visually-hidden" id={headingId}>
         Bốn dải ribbon cuộn giấy — bốn bước phát triển

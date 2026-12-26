@@ -38,7 +38,7 @@ async function checkGalleryReturn() {
     const trophyMask = () => getComputedStyle(document.querySelector('.tc5-cup')).webkitMaskImage;
     const deferred = !matchMedia('(scripting: enabled)').matches || trophyMask() === 'none';
     document.querySelector('nav a[href="/phan-2"]').click();
-    await waitFor('.hc4-art[data-visible="true"]');
+    await waitFor('.hc4-art');
     const start = performance.now();
     document.querySelector('nav a[href="/phan-1"]').click();
     await waitFor('.ssd-wrapper');
@@ -76,7 +76,7 @@ async function checkGalleryReturn() {
 }
 
 async function checkPartTwo() {
-  await b.navigate(`${base}/phan-2`, 414, 736, '.hc4-art[data-visible="true"]');
+  await b.navigate(`${base}/phan-2`, 414, 736, '.hc4-art');
   const sizes = [...widths.map(width => [width, 736]), [736, 414], [568, 320]];
   for (const [width, height] of sizes) {
     await b.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
@@ -157,6 +157,22 @@ async function checkPartTwo() {
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  async function reveal(selector, scroll) {
+    const active = await b.evaluate(`(async () => {
+      const scene = document.querySelector('${selector}');
+      ${scroll}
+      const start = performance.now();
+      while (!scene.hasAttribute('data-shape-playing')) {
+        if (performance.now() - start > 3000) return false;
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      return true;
+    })()`);
+    record(`${selector} starts on scroll`, active);
+  }
+
+  record('Part 2 waits for scrolling', await b.evaluate('!document.querySelector("[data-shape-playing]")'));
+  await reveal('.hc4-art', 'scrollTo(0, 16)');
   // Compare the browser's animation schedule without taking time-sensitive snapshots.
   record('HC4 cords, cards, then four lights in order', await b.evaluate(`(() => {
     const timings = selector => [...document.querySelectorAll(selector)]
@@ -167,39 +183,16 @@ async function checkPartTwo() {
       && Math.max(...cards.map(t => t.endTime)) <= lights[0].delay
       && lights.every((t, i) => !i || lights[i - 1].delay < t.delay);
   })()`));
-  const motion = await b.evaluate(`(async () => {
+  await reveal('.bt4-art', "scene.scrollIntoView({ block: 'center' })");
+  record('BT4 target, arrow, then four steps in order', await b.evaluate(`(() => {
     const scene = document.querySelector('.bt4-art');
-    const waitForVisibility = async visible => {
-      const start = performance.now();
-      while (scene.dataset.visible !== visible) {
-        if (performance.now() - start > 3000) return false;
-        await new Promise(resolve => requestAnimationFrame(resolve));
-      }
-      return true;
-    };
-    const reveal = () => {
-      scene.scrollIntoView({ block: 'center' });
-      return waitForVisibility('true');
-    };
-    await reveal();
     const timeline = [...scene.querySelectorAll('.bt4-target, .bt4-arrow, .bt4-step')]
       .map(node => node.getAnimations()[0]?.effect.getComputedTiming());
-    const ordered = timeline.length === 6 && timeline.every((t, i) => t && (!i || timeline[i-1].endTime <= t.delay));
-    // At this size the next section touches the viewport edge even at the very top.
-    scrollTo(0, 0);
-    const replay = await waitForVisibility('false') && await reveal() && scene.getAnimations({ subtree: true }).length === 6;
-    return { ordered, replay };
-  })()`);
-  record('BT4 target, arrow, then four steps in order', motion.ordered);
-  record('BT4 replays after scrolling to the top and back', motion.replay);
-  record('PR5 unrolls each printed sheet before the next roll enters', await b.evaluate(`(async () => {
+    return timeline.length === 6 && timeline.every((t, i) => t && (!i || timeline[i-1].endTime <= t.delay));
+  })()`));
+  await reveal('.pr5-art', "scene.scrollIntoView({ block: 'center' })");
+  record('PR5 unrolls each printed sheet before the next roll enters', await b.evaluate(`(() => {
     const scene = document.querySelector('.pr5-art');
-    scene.scrollIntoView({ block: 'center' });
-    const start = performance.now();
-    while (scene.dataset.visible !== 'true') {
-      if (performance.now() - start > 3000) return false;
-      await new Promise(resolve => requestAnimationFrame(resolve));
-    }
     let previousEnd = 0;
     for (const row of [...scene.querySelectorAll('.pr5-row')].reverse()) {
       const timing = cls => row.querySelector(cls).getAnimations()[0]?.effect.getComputedTiming();
@@ -211,21 +204,12 @@ async function checkPartTwo() {
     return previousEnd > 0;
   })()`));
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });
-  record('PR5 replays on portrait 414x736 with part of its header still visible', await b.evaluate(`(async () => {
-    const scene = document.querySelector('.pr5-art');
-    const waitFor = async value => {
-      const start = performance.now();
-      while (scene.dataset.visible !== value) {
-        if (performance.now() - start > 3000) return false;
-        await new Promise(resolve => requestAnimationFrame(resolve));
-      }
-      return true;
-    };
-    scrollTo(0, 0);
-    if (!await waitFor('false')) return false;
-    scene.scrollIntoView({ block: 'center' });
-    return await waitFor('true') && scene.getAnimations({ subtree: true }).length === 15;
-  })()`));
+  await b.evaluate('scrollTo(0, 0)');
+  await sleep(150);
+  await b.evaluate('scrollTo(0, document.body.scrollHeight)');
+  await sleep(150);
+  record('414x736 early returns stay static', await b.evaluate(`__shapeAutoMotion.status()
+    .filter(r => r.mounted).every(r => r.instances[0].plays === 1 && !r.running)`));
 }
 
 function legacyCSS(text) {

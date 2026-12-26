@@ -97,33 +97,29 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wb4-art[data-water='waiting'] .wb4-filled {
-    opacity: 0;
-  }
-
-  .wb4-art[data-water='entering'] .wb4-water-level {
+  .wb4-art[data-shape-playing] .wb4-water-level {
     animation: wb4-rise 3s .3s linear both;
   }
 
-  .wb4-art[data-water='entering'] .wb4-liquid-rise {
+  .wb4-art[data-shape-playing] .wb4-liquid-rise {
     animation: wb4-rise 3s .3s linear both;
     --wb4-rise-height: 660px;
   }
 
-  .wb4-art[data-water='entering'] .wb4-copy {
+  .wb4-art[data-shape-playing] .wb4-copy {
     animation: wb4-appear .53s var(--wb4-copy-delay) ease-out both;
   }
 
-  .wb4-art[data-water='entering'] .wb4-inlet {
+  .wb4-art[data-shape-playing] .wb4-inlet {
     animation: wb4-inlet-opacity 3.3s linear both;
   }
 
-  .wb4-art[data-water='entering'] .wb4-inlet path {
+  .wb4-art[data-shape-playing] .wb4-inlet path {
     stroke-dasharray: 100 101;
     animation: wb4-inlet-draw .77s linear both;
   }
 
-  .wb4-art[data-water='entering'] .wb4-stream-window {
+  .wb4-art[data-shape-playing] .wb4-stream-window {
     transform-box: fill-box;
     transform-origin: center top;
     animation: wb4-close-window 3s .3s linear both;

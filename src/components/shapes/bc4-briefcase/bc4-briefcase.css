@@ -6,7 +6,7 @@
   padding: clamp(20px, 4vw, 56px) 12px;
   background: #fff;
 }
-.bc4-replay {
+.bc4-stage {
   display: block;
   width: 100%;
   max-width: 710px;
@@ -16,12 +16,6 @@
   appearance: none;
   -webkit-appearance: none;
   background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.bc4-replay:focus-visible {
-  outline: 2px solid #265e73;
-  outline-offset: 3px;
 }
 .bc4-artwork {
   --bc4-duration: 960ms;
@@ -51,11 +45,10 @@
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bc4-artwork[data-motion="waiting"] :is(.bc4-face, .bc4-shadow) { opacity: 0; }
-  .bc4-artwork[data-motion="playing"] .bc4-face {
+  .bc4-artwork[data-shape-playing] .bc4-face {
     animation: bc4-drop var(--bc4-duration) both;
   }
-  .bc4-artwork[data-motion="playing"] .bc4-shadow {
+  .bc4-artwork[data-shape-playing] .bc4-shadow {
     animation: bc4-shadow-land var(--bc4-duration) both;
   }
 }

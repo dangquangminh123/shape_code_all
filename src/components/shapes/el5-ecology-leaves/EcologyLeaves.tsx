@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
 import { FaRecycle, FaSeedling } from 'react-icons/fa6';
 import { GiWindTurbine } from 'react-icons/gi';
 import { MdElectricCar } from 'react-icons/md';
@@ -65,25 +65,7 @@ function breeze(card: SVGGElement) {
 
 export default function EcologyLeaves() {
   const id = useId();
-  const art = useRef<SVGSVGElement>(null);
-  const [entered, setEntered] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
-
-  useEffect(() => {
-    const node = art.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setEntered(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .22) return;
-      setEntered(true);
-      observer.disconnect();
-    }, { threshold: .22 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   const current = selected === null ? null : leaves[selected];
 
@@ -94,8 +76,7 @@ export default function EcologyLeaves() {
 
   return (
     <section className="el5-section" aria-label="Năm bước sống xanh">
-      <noscript><style>{'.el5-art[data-motion="waiting"] .el5-arrival { opacity: 1 }'}</style></noscript>
-      <svg ref={art} className="el5-art" viewBox="0 0 1560 780" data-motion={entered ? 'entering' : 'waiting'}>
+      <svg className="el5-art" viewBox="0 0 1560 780">
         <defs>
           <path id={`${id}-leaf`} d={leaf.path} />
           <path id={`${id}-foliage`} d={foliage.path} />

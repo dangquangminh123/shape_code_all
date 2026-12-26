@@ -69,19 +69,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hc4-art[data-visible="false"] .hc4-part {
-    opacity: 0;
-  }
-
-  .hc4-art[data-visible="true"] .hc4-hanger {
+  .hc4-art[data-shape-playing] .hc4-hanger {
     animation: hc4-lower 540ms cubic-bezier(.22, .74, .25, 1) calc(var(--hc4-order) * 60ms) backwards;
   }
 
-  .hc4-art[data-visible="true"] .hc4-card {
+  .hc4-art[data-shape-playing] .hc4-card {
     animation: hc4-arrive 400ms ease-out 760ms backwards;
   }
 
-  .hc4-art[data-visible="true"] .hc4-halo {
+  .hc4-art[data-shape-playing] .hc4-halo {
     animation: hc4-glow 880ms ease-in-out calc(1180ms + var(--hc4-order) * 480ms);
   }
 }

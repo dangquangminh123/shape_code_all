@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { FiAward, FiClock, FiShield, FiUsers } from 'react-icons/fi';
 import { banner, dress, fitContour, hanger, rack } from './dress-rack-contours';
 import './dh4-dress-rack.css';
@@ -46,31 +46,10 @@ function sway(node: SVGGElement) {
 
 export default function Dh4DressRack() {
   const id = useId();
-  const scene = useRef<HTMLDivElement>(null);
-  const [entered, setEntered] = useState(false);
-
-  useEffect(() => {
-    const node = scene.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setEntered(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .22) return;
-      setEntered(true);
-      observer.disconnect();
-    }, { threshold: .22 });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="dh4-section" aria-label="Giá treo bộ sưu tập bốn váy">
-      <noscript><style>{'.dh4-stage[data-motion="waiting"] .dh4-arrival { opacity: 1 }'}</style></noscript>
-      <div ref={scene} className="dh4-stage" data-motion={entered ? 'entering' : 'waiting'}>
+      <div className="dh4-stage">
         <svg className="dh4-art" viewBox="0 0 290 187">
           <defs>
             <path id={`${id}-rack`} d={rack.path} />

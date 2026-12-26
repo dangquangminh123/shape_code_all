@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useState, type CSSProperties } from 'react';
 import {
   artboard, bottleCenter, drop, lowerBottle, lowerFit, placeContour, ribbon, rowHeight, upperBottle, upperFit,
 } from './water-bottle-geometry';
@@ -15,27 +15,7 @@ const sloshDuration = 2100;
 
 export default function Wb4WaterBottle() {
   const id = useId();
-  const section = useRef<HTMLElement>(null);
-  const [entered, setEntered] = useState(false);
   const [sloshing, setSloshing] = useState(false);
-
-  useEffect(() => {
-    const node = section.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setEntered(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .24) return;
-      setEntered(true);
-      observer.disconnect();
-    }, { threshold: .24 });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!sloshing) return;
@@ -46,10 +26,9 @@ export default function Wb4WaterBottle() {
   const startShake = () => setSloshing(true);
 
   return (
-    <section ref={section} className="wb4-section" aria-label="Bốn bước giữ gìn nguồn nước">
-      <noscript><style>{'.wb4-art[data-water="waiting"] .wb4-filled { opacity: 1 }'}</style></noscript>
+    <section className="wb4-section" aria-label="Bốn bước giữ gìn nguồn nước">
       <div className="wb4-stage">
-        <svg className="wb4-art" data-water={entered ? 'entering' : 'waiting'} viewBox={viewBox}
+        <svg className="wb4-art" viewBox={viewBox}
           aria-hidden="true" focusable="false">
           <defs>
             <path id={`${id}-drop`} d={drop.path} />

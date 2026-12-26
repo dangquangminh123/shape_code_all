@@ -6,7 +6,7 @@
   background: #fff;
 }
 
-.cg5-replay {
+.cg5-stage {
   display: block;
   width: min(100%, 770px);
   min-width: 0;
@@ -14,14 +14,8 @@
   border: 0;
   border-radius: 2px;
   background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.cg5-replay:focus-visible {
-  outline: 2px solid #216282;
-  outline-offset: 4px;
-}
 
 .cg5-art {
   display: block;
@@ -66,27 +60,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cg5-art[data-motion='waiting'] .cg5-entry {
-    opacity: 0;
-  }
-
-  .cg5-art[data-motion='playing'] .cg5-tube-entry {
+  .cg5-art[data-shape-playing] .cg5-tube-entry {
     animation: cg5-tube-appear .72s ease-out both;
   }
 
-  .cg5-art[data-motion='playing'] .cg5-tube-sway {
+  .cg5-art[data-shape-playing] .cg5-tube-sway {
     transform-box: view-box;
     transform-origin: 63px 227px;
     animation: cg5-sway 4s .72s ease-in-out both;
   }
 
-  .cg5-art[data-motion='playing'] .cg5-gel-flow {
+  .cg5-art[data-shape-playing] .cg5-gel-flow {
     transform-box: fill-box;
     transform-origin: left center;
     animation: cg5-gel-spread 1.7s var(--cg5-delay) cubic-bezier(.38, .13, .21, 1) both;
   }
 
-  .cg5-art[data-motion='playing'] .cg5-gel-copy {
+  .cg5-art[data-shape-playing] .cg5-gel-copy {
     animation: cg5-copy-in .43s calc(var(--cg5-delay) + .83s) ease-out both;
   }
 }

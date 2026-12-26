@@ -39,23 +39,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pr5-art[data-visible="false"] .pr5-part {
-    opacity: 0;
-  }
-
-  .pr5-art[data-visible="true"] .pr5-row {
+  .pr5-art[data-shape-playing] .pr5-row {
     --pr5-start: calc(var(--pr5-order) * 1220ms);
   }
 
-  .pr5-art[data-visible="true"] .pr5-roll {
+  .pr5-art[data-shape-playing] .pr5-roll {
     animation: pr5-appear 280ms ease-out var(--pr5-start) backwards;
   }
 
-  .pr5-art[data-visible="true"] .pr5-sheet {
+  .pr5-art[data-shape-playing] .pr5-sheet {
     animation: pr5-pull 880ms cubic-bezier(.3, .03, .24, 1) calc(var(--pr5-start) + 300ms) backwards;
   }
 
-  .pr5-art[data-visible="true"] .pr5-print {
+  .pr5-art[data-shape-playing] .pr5-print {
     animation: pr5-print 620ms ease-out calc(var(--pr5-start) + 470ms) backwards;
   }
 }

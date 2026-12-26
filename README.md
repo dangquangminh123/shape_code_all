@@ -17,17 +17,27 @@ Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi tr
 
 Phần 1 được dựng tĩnh khi build. Khi thay tệp mask, cần build lại để cập nhật trang này. Truy cập trực tiếp vẫn có đủ 46 mẫu trong HTML. Khi chuyển giữa hai phần, Next.js tải trước dữ liệu của phần còn lại. Lúc quay về Phần 1, `ShapeList.tsx` dùng chiều cao đã đo để giữ chỗ và dựng từng mẫu khi còn cách màn hình 900px. Mẫu đã dựng vẫn giữ trạng thái khi cuộn trong cùng trang.
 
+## Hiệu ứng khi cuộn
+
+Cả hai phần dùng chung `public/shape-auto-animations.js`. Khi mở trang, các mẫu đang trong tầm nhìn hiển thị đầy đủ và chờ lượt cuộn đầu tiên. Các mẫu tiếp theo chạy khi người xem cuộn tới.
+
+- Mỗi mẫu chạy một lượt rồi giữ hình hoàn chỉnh. Nếu cuộn hẳn ra ngoài khi hiệu ứng đang chạy, lượt đó kết thúc ngay.
+- Mỗi mẫu chờ riêng **60 giây kể từ khi kết thúc**. Cuộn lại sớm vẫn thấy hình tĩnh. Hết 60 giây, người xem phải cuộn trở lại mẫu để phát lượt mới. Đứng yên không kích hoạt hiệu ứng.
+- Trên màn hình cao, mẫu có thể luôn hiện một phần. Cuộn qua rồi đưa mẫu trở lại vùng giữa màn hình cũng được tính là một lượt ghé lại. Với trang ngắn không có thanh cuộn, thao tác lăn chuột hoặc vuốt sẽ kích hoạt mẫu đủ thời gian chờ.
+- Mốc thời gian được lưu trong `sessionStorage` của tab để chuyển phần hoặc tải lại trang vẫn giữ thời gian chờ. Khi trình duyệt chặn lưu trữ, mốc này chỉ được giữ trong bộ nhớ của trang.
+- Bật chế độ giảm chuyển động để xem ngay bản tĩnh. Các thao tác chọn nội dung, bật đèn và nhấn vòi xịt vẫn hoạt động riêng.
+
 ## HC4 — Bốn mốc thời gian treo
 
 [Xem riêng HC4](http://localhost:3210/shapes/hc4-hanging-circles). Sửa chữ, màu và tọa độ trong `src/components/shapes/hc4-hanging-circles/HangingCircles.tsx`. Khung SVG 640 × 360 giữ nguyên vị trí so le trên điện thoại. Bản màn hình nhỏ dùng câu ngắn và giữ nội dung đầy đủ trong nhãn truy cập.
 
-Khi mẫu vào vùng nhìn, dây và kẹp hạ xuống trước. Bốn thẻ hiện ra cùng lúc rồi sáng lần lượt từ 2014 đến 2017. Chạm, nhấp hoặc nhấn Enter/Space để bật hoặc tắt ánh sáng trên một thẻ. Escape tắt thẻ đang sáng. Chế độ giảm chuyển động hiển thị ngay cả bốn thẻ.
+Khi cuộn tới mẫu, dây và kẹp hạ xuống trước. Bốn thẻ hiện ra cùng lúc rồi sáng lần lượt từ 2014 đến 2017. Chạm, nhấp hoặc nhấn Enter/Space để bật hoặc tắt ánh sáng trên một thẻ. Escape tắt thẻ đang sáng. Chế độ giảm chuyển động hiển thị ngay cả bốn thẻ.
 
 ## BT4 — Bốn bước bắn cung
 
 [Xem riêng BT4](http://localhost:3210/shapes/bt4-bullseye) hoặc [mở ngay trong Phần 2](http://localhost:3210/phan-2#bt4-bullseye). Sửa chữ và màu trong `src/components/shapes/bt4-bullseye/Bullseye.tsx`. Trên màn hình nhỏ, mỗi bước dùng một dòng mô tả ngắn. Nhãn truy cập giữ đủ nội dung.
 
-Khi một nửa mẫu đã vào màn hình, bia xuất hiện, mũi tên bay vào tâm rồi các ô mở theo thứ tự 01–04. Cuộn qua hết mẫu rồi quay lại để phát lại. Chế độ giảm chuyển động hiển thị ngay hình hoàn chỉnh.
+Khi cuộn tới ít nhất một nửa mẫu, bia xuất hiện, mũi tên bay vào tâm rồi các ô mở theo thứ tự 01–04. Chế độ giảm chuyển động hiển thị ngay hình hoàn chỉnh.
 
 Các SVG trong `public/assets/shapes/bt4-bullseye/` được cắt gọn theo đường viền gốc. Bia dùng đường bao của shape 1 với các vòng elip đồng tâm. Mũi tên dùng đường cắt của shape cung. Bốn mặt nạ ghép đầu nhọn của shape 5, 2, 4, 3 với thân bo tròn cùng kích thước.
 
@@ -35,7 +45,7 @@ Các SVG trong `public/assets/shapes/bt4-bullseye/` được cắt gọn theo đ
 
 [Xem riêng PR5](http://localhost:3210/shapes/pr5-paper-rolls) hoặc [xem dưới mẫu bia trong Phần 2](http://localhost:3210/phan-2#pr5-paper-rolls). Chỉnh màu, nhãn, nội dung dài, nội dung ngắn và React Icons trong `src/components/shapes/pr5-paper-rolls/PaperRolls.tsx`.
 
-Hai đường vẽ của SVG gốc nằm trong `public/assets/shapes/pr5-paper-rolls/`, cùng hệ tọa độ. Phần cuộn bên trái đứng yên khi mặt giấy, chữ, biểu tượng và nếp gấp trượt ra sau mép cuộn. Mỗi hàng mở xong trước khi hàng tiếp theo xuất hiện. Cuộn ra khỏi mẫu rồi quay lại để phát lại. Chế độ giảm chuyển động hiển thị ngay năm hàng.
+Hai đường vẽ của SVG gốc nằm trong `public/assets/shapes/pr5-paper-rolls/`, cùng hệ tọa độ. Phần cuộn bên trái đứng yên khi mặt giấy, chữ, biểu tượng và nếp gấp trượt ra sau mép cuộn. Mỗi hàng mở xong trước khi hàng tiếp theo xuất hiện. Chế độ giảm chuyển động hiển thị ngay năm hàng.
 
 ## Một số mẫu trong Phần 1
 
@@ -54,12 +64,14 @@ npm run build
 
 Để đo thời gian chuyển phần, chạy `npm run build` rồi `npm start`. Mở terminal khác và chạy `node scripts/check-responsive.mjs`. Bài kiểm tra bấm Phần 2 rồi quay về Phần 1, ghi thời gian hiển thị mẫu đầu tiên, kiểm tra chiều cao trang và cuộn qua đủ 46 mẫu.
 
+Chạy `node scripts/check-auto-motion.mjs` trên cùng máy chủ để kiểm tra từng lượt cuộn, mốc 60 giây, màn hình điện thoại cao và chế độ giảm chuyển động của hai phần.
+
 ## CS5 — Năm thanh trụ ngang
 
 - Route riêng: `/shapes/cs5-cylinder-steps`. Component `<Cs5CylinderSteps />` được nối sau HB4, là mẫu thứ **34** trên trang chủ.
 - Giữ bố cục ảnh **602 × 612**: năm khung chú thích bên trái, icon đúng loại, nét nối/chấm tròn ở giữa và năm thanh trụ dài bằng nhau bên phải. Dải số **01–05** trong suốt dịch dần sang phải. Nền module và lòng khung chú thích trong suốt.
 - Component/config/CSS: `src/components/shapes/cs5-cylinder-steps/`. Tài nguyên: `public/assets/shapes/cs5-cylinder-steps/`. Giữ nguyên hai SVG mới `shape 1(1).svg`, `shape 2(1).svg` trong `originals/`; mask dùng path/ellipse/rect nguồn và phép chia lát để giữ đầu trụ, mặt elip và mép lõm đúng tỉ lệ ảnh.
-- Hoạt cảnh riêng: nét nối chạy từ trái sang phải, thân trụ mở ngang, dải số trượt đến vị trí riêng từng hàng, số rõ dần rồi icon nhấn nhẹ. Khi nghỉ chỉ một dải có ánh sáng quét nhẹ; dùng engine WAAPI và các cơ chế pause/reduced-motion hiện có.
+- Hoạt cảnh riêng: nét nối chạy từ trái sang phải, thân trụ mở ngang, dải số trượt đến vị trí riêng từng hàng, số rõ dần rồi icon nhấn nhẹ. Khi chạy xong, cả năm dải giữ nguyên trạng thái cuối.
 - Năm hàng giữ nguyên quan hệ trái–phải trên điện thoại; nội dung ngắn thay mô tả dài dưới 600px. Có `mask` và `-webkit-mask`, typography theo container, tên truy cập đầy đủ và phím điều hướng. Click/Enter/Space chọn hoặc bỏ chọn; mũi tên/Home/End đổi focus, Escape bỏ chọn.
 - Tái tạo tài nguyên: `node scripts/generate_cs5_assets.mjs`. Đổi chữ/màu trong config không cần tạo lại mask. Không thêm dependency.
 
@@ -71,7 +83,7 @@ Xem [tài liệu CS5](docs/CS5_CYLINDER_STEPS.md) để đối chiếu tọa đ�
 - Giữ bố cục bốn móc treo **thấp–cao–thấp–cao**, banner đáy tròn, số 01–04 và các icon đầu người/bóng đèn, hai bánh răng, dữ liệu, bia có mũi tên. Canvas triển khai **735 × 400**, tối đa rộng **1.320px**; nền trong suốt, tiêu đề kế thừa màu chữ của trang và màu riêng cho từng cột.
 - Component, CSS và cấu hình: `src/components/shapes/hb4-hanger-banners/`. Sửa nội dung và màu trong `hb4-hanger-banners.config.ts`; vị trí, kích thước và các lớp mask nằm trong `hb4-hanger-banners.css`.
 - Hai SVG được giữ nguyên byte trong `public/assets/shapes/hb4-hanger-banners/originals/`. Ba mask dùng lại path/circle gốc: móc treo từ `shape 2.svg`, thân banner và đĩa icon từ `shape 1.svg`. Thân được xoay −90° rồi cắt phần chữ nhật dư để giữ đáy tròn; `manifest.json` ghi nguồn, phép biến đổi và SHA-256. Tái tạo bằng `node scripts/generate_hb4_assets.mjs` từ thư mục gốc repo.
-- Hoạt cảnh riêng: cả cụm móc/banner đung đưa quanh điểm treo, thân mở từ trên xuống, chữ hiện dần và icon vào sau; khi nghỉ chỉ một cụm đung đưa nhẹ. Dùng engine WAAPI hiện có, cùng cơ chế pause/resume, dừng ngoài màn hình và reduced motion.
+- Hoạt cảnh riêng: cả cụm móc/banner đung đưa quanh điểm treo, thân mở từ trên xuống, chữ hiện dần và icon vào sau. Cả cụm dừng sau khi xuất hiện. Dùng engine WAAPI hiện có, cùng cơ chế pause/resume, dừng ngoài màn hình và reduced motion.
 - Giữ bốn cột ở mọi chiều rộng. Từ **600px trở xuống**, mô tả ngắn thay mô tả dài; tên truy cập của nút vẫn chứa đầy đủ nội dung. Chữ nhỏ trên điện thoại là đánh đổi để giữ bố cục tham chiếu; người dùng vẫn có thể pinch-zoom. Có cả `mask` và `-webkit-mask`, không cần thư viện mới hoặc JavaScript đo layout.
 - Click/chạm/Enter/Space để chọn hoặc bỏ chọn; Tab, ←/→/↑/↓, Home/End để chuyển focus; Escape bỏ chọn và giữ focus. Móc, thân và vùng bấm cùng chuyển động; hình/chữ vẫn hiển thị khi không chạy JavaScript.
 

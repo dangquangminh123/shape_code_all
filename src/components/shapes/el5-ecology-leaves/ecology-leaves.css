@@ -93,20 +93,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .el5-art[data-motion='waiting'] .el5-arrival {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .el5-art[data-motion='entering'] .el5-copy-arrival {
+  .el5-art[data-shape-playing] .el5-copy-arrival {
     animation: el5-copy-in .82s calc(var(--el5-delay) + .22s) ease-out both;
   }
 
-  .el5-art[data-motion='entering'] .el5-leaf-arrival {
+  .el5-art[data-shape-playing] .el5-leaf-arrival {
     animation: el5-leaf-in 1.55s var(--el5-delay) ease-in-out both;
   }
 
-  .el5-art[data-motion='entering'] .el5-foliage-arrival {
+  .el5-art[data-shape-playing] .el5-foliage-arrival {
     animation: el5-foliage-in 1.18s calc(var(--el5-delay) + var(--el5-offset, .29s)) ease-in-out both;
   }
 

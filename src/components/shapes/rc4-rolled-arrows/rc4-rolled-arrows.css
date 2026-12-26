@@ -30,8 +30,8 @@
   transform-box: view-box;
   transform-origin: 767px 0;
 }
-.rc4-module.is-visible .rc4-roll-motion,
-.rc4-module.is-visible .rc4-cast-shadow {
+.rc4-module[data-shape-playing] .rc4-roll-motion,
+.rc4-module[data-shape-playing] .rc4-cast-shadow {
   animation: rc4-unfurl-left 1250ms cubic-bezier(.2,.72,.26,1) both;
   animation-delay: var(--rc4-delay, 0ms);
 }
