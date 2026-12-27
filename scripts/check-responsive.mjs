@@ -77,7 +77,7 @@ async function checkGalleryReturn() {
 
 async function checkPartTwo() {
   await b.navigate(`${base}/phan-2`, 414, 736, '.hc4-art');
-  const sizes = [...widths.map(width => [width, 736]), [782, 900], [685, 560], [736, 414], [568, 320]];
+  const sizes = [...widths.map(width => [width, 736]), [1435, 980], [782, 900], [685, 560], [736, 414], [568, 320]];
   for (const [width, height] of sizes) {
     await b.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
     await sleep(120);
@@ -313,6 +313,8 @@ async function checkPartTwo() {
       return {
         fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
           && Math.abs(560 * scale - box.height) < 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+        noBands: !scene.querySelector(':scope > rect, :scope > line')
+          && getComputedStyle(scene.parentElement).backgroundColor === 'rgb(255, 255, 255)',
         leaves: leaves.length === 4 && leaves.every((leaf, i) => {
           const r = leaf.querySelector('use').getBoundingClientRect();
           const label = leaf.querySelector('.cl4-label').getBoundingClientRect();
@@ -334,6 +336,41 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(clover)) record(`CL4 ${width}x${height} ${name}`, pass);
+
+    const sixPanel = await b.evaluate(`(() => {
+      const scene = document.querySelector('.sc6-art');
+      const box = scene.getBoundingClientRect();
+      const panels = [...scene.querySelectorAll('.sc6-panel')];
+      const handle = scene.querySelector('.sc6-handle').getBoundingClientRect();
+      const buckle = scene.querySelector('[mask="url(#sc6-buckle)"]').getBoundingClientRect();
+      const center = r => r.left + r.width / 2;
+      const headings = panels.map(p => p.querySelector('.sc6-heading').getBoundingClientRect());
+      return {
+        fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
+          && Math.abs(box.width * 980 / 929 - box.height) < 1 && document.documentElement.scrollWidth <= innerWidth,
+        order: panels.map(n => n.querySelector('.sc6-number').textContent).join('') === '010203040506'
+          && headings[0].right < headings[1].left && headings[1].right < headings[2].left
+          && headings[3].left > headings[4].right && headings[4].left > headings[5].right,
+        hardware: Math.abs(center(handle) - center(box)) < 1 && Math.abs(center(buckle) - center(box)) < 1
+          && handle.bottom < headings[0].top && buckle.bottom < headings[4].top,
+        contents: panels.length === 6 && panels.every((panel, i) => {
+          const lines = [...panel.querySelectorAll('tspan')].filter(n => n.getBoundingClientRect().width);
+          const number = panel.querySelector('.sc6-number').getBoundingClientRect();
+          const icon = panel.querySelector('.sc6-icon').getBoundingClientRect();
+          const title = headings[i];
+          const first = lines[0].getBoundingClientRect(), last = lines.at(-1).getBoundingClientRect();
+          return lines.length === 3 && number.bottom < title.top && title.bottom < first.top && last.bottom < icon.top
+            && icon.bottom < (i < 3 ? buckle.top : box.bottom)
+            && (i !== 4 || number.right < buckle.left)
+            && lines.every(n => {
+              const line = n.getBoundingClientRect();
+              return Math.abs(center(line) - center(title)) < 1 && line.width < 238 * box.width / 929;
+            });
+        }),
+        reduced: !scene.getAnimations({ subtree: true }).length && getComputedStyle(scene.querySelector('.sc6-case')).transform === 'none',
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(sixPanel)) record(`SC6 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -472,23 +509,40 @@ async function checkPartTwo() {
     }) && starts.size === 4;
   })()`));
   await reveal('.cl4-art', "scene.scrollIntoView({ block: 'center' })");
-  record('CL4 leaves unfold from the center, sway and show paired labels', await b.evaluate(`(() => {
+  record('CL4 leaves cross the scene, flip and land before paired labels appear', await b.evaluate(`(() => {
     const scene = document.querySelector('.cl4-art');
     const leaves = [...scene.querySelectorAll('.cl4-leaf')];
     const letters = [...scene.querySelectorAll('.cl4-letter')];
     const effect = node => node.getAnimations()[0]?.effect;
-    let previous = -1;
+    const landing = Math.max(...leaves.map(leaf => effect(leaf.parentElement).getComputedTiming().endTime));
+    const paths = new Set();
     return leaves.length === 4 && leaves.every((leaf, i) => {
-      const bloom = effect(leaf), label = effect(leaf.querySelector('.cl4-label')), letter = effect(letters[i]);
-      if (!bloom || !label || !letter) return false;
-      const { delay, duration } = bloom.getTiming();
-      const frames = bloom.getKeyframes().filter(f => f.transform).map(f => new DOMMatrix(f.transform));
-      const start = label.getTiming().delay;
-      if (delay <= previous || start !== letter.getTiming().delay || start < delay + duration * .4) return false;
-      previous = delay;
-      return Math.abs(frames[0].a) < .15 && frames[2].b * frames[3].b < 0 && Math.abs(frames.at(-1).a - 1) < .001
-        && label.getComputedTiming().endTime <= bloom.getComputedTiming().endTime;
-    });
+      const drift = effect(leaf.closest('.cl4-drift')), flutter = effect(leaf.closest('.cl4-flutter'));
+      const xs = drift.getKeyframes().map(f => new DOMMatrix(f.transform).e);
+      const frames = flutter.getKeyframes().map(f => new DOMMatrix(f.transform));
+      const ys = frames.map(m => m.f);
+      const start = effect(leaf.querySelector('.cl4-label')).getTiming().delay;
+      paths.add(xs.join(','));
+      return start >= landing && start === effect(letters[i]).getTiming().delay
+        && Math.max(...xs) - Math.min(...xs) > 320 && Math.max(...ys) - Math.min(...ys) > 250
+        && frames.some(m => m.a * m.d - m.b * m.c < 0) && frames.at(-1).isIdentity && xs.at(-1) === 0;
+    }) && paths.size === 4;
+  })()`));
+  await reveal('.sc6-art', "scene.scrollIntoView({ block: 'center' })");
+  record('SC6 falls together, then only the body swings from the top and settles', await b.evaluate(`(() => {
+    const scene = document.querySelector('.sc6-art');
+    const drop = scene.querySelector('.sc6-drop'), handle = scene.querySelector('.sc6-handle');
+    const body = scene.querySelector('.sc6-case');
+    const fall = drop.getAnimations()[0]?.effect, swing = body.getAnimations()[0]?.effect;
+    if (!fall || !swing || handle.parentElement !== drop || body.parentElement !== drop
+      || scene.getAnimations({subtree:true}).length !== 2) return false;
+    const moves = effect => effect.getKeyframes().map(f => new DOMMatrix(f.transform));
+    const downward = moves(fall), turns = moves(swing);
+    return downward[0].f < -904 && downward.at(-1).isIdentity
+      && fall.getComputedTiming().endTime === swing.getTiming().delay
+      && getComputedStyle(body).transformOrigin === '717.5px 213.5px'
+      && turns[1].b > .04 && turns[2].b < -.03 && turns.at(-1).isIdentity
+      && turns.slice(2).every((m, i) => Math.abs(m.b) < Math.abs(turns[i+1].b));
   })()`));
   await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });

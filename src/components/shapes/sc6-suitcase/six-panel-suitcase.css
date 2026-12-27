@@ -1,0 +1,56 @@
+.sc6-section { background: #fff; }
+
+.sc6-art {
+  display: block;
+  width: 100%;
+  max-width: min(929px, 94.79vh);
+  max-width: min(929px, 94.79svh);
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sc6-number { font-size: 41px; font-weight: 700; }
+.sc6-heading { font-size: 29px; font-weight: 700; letter-spacing: -.65px; }
+.sc6-copy { font-size: 20.5px; letter-spacing: .75px; }
+.sc6-short { display: none; }
+
+@media (max-width: 800px), (max-height: 845px) {
+  .sc6-copy { display: none; }
+  .sc6-short { display: block; font-size: 25px; letter-spacing: .5px; }
+}
+
+@media (max-width: 640px), (max-height: 676px) {
+  .sc6-number { font-size: 47px; }
+  .sc6-heading { font-size: 34px; }
+  .sc6-short { font-size: 27px; letter-spacing: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sc6-art[data-shape-playing] .sc6-drop {
+    --sc6-fall: 720ms;
+    animation: sc6-fall var(--sc6-fall) cubic-bezier(.46, 0, .92, .68) backwards;
+  }
+
+  /* Only the body pivots once the handle has reached its final position. */
+  .sc6-art[data-shape-playing] .sc6-case {
+    transform-origin: 717.5px 213.5px;
+    animation: sc6-swing 1840ms ease-in-out var(--sc6-fall) backwards;
+  }
+}
+
+@keyframes sc6-fall {
+  from { transform: translateY(-920px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sc6-swing {
+  from { transform: rotate(0deg); animation-timing-function: ease-out; }
+  12% { transform: rotate(3.3deg); }
+  35% { transform: rotate(-2.35deg); }
+  57% { transform: rotate(1.35deg); }
+  77% { transform: rotate(-.6deg); }
+  92% { transform: rotate(.22deg); }
+  to { transform: rotate(0deg); }
+}

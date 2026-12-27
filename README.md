@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu, SWOT cá nhân, vali bốn ngăn, bốn tờ giấy treo và cỏ bốn lá SWOT.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu, SWOT cá nhân, vali bốn ngăn, bốn tờ giấy treo, cỏ bốn lá SWOT và vali sáu ngăn.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -81,9 +81,15 @@ Bốn tờ giấy và bóng đổ dùng chung mặt nạ `public/assets/shapes/h
 
 ## CL4 — Cỏ bốn lá SWOT
 
-[Xem riêng CL4](http://localhost:3210/shapes/cl4-swot-clover) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#cl4-swot-clover). Khi cuộn tới, bốn lá lần lượt nở từ tâm theo nếp gấp chéo, cách nhau 0,32 giây. Lá đung đưa nhẹ rồi dừng lại. Nhãn trên lá và chữ cái tương ứng ở tâm hiện dần cùng nhau. Hiệu ứng kéo dài 4,4 giây.
+[Xem riêng CL4](http://localhost:3210/shapes/cl4-swot-clover) hoặc [xem trong Phần 2](http://localhost:3210/phan-2#cl4-swot-clover). Bốn lá bay vào từ bốn hướng, đổi độ cao, lật mặt rồi ghép lại thành cỏ bốn lá. Khi cả bốn lá đã vào vị trí, từng nhãn và chữ tương ứng ở tâm hiện dần. Hiệu ứng kéo dài 4,51 giây.
 
-Ba mặt nạ SVG trong `public/assets/shapes/cl4-swot-clover/` tạo dáng lá, góc tư và hình tròn ở tâm. Chỉnh màu, chữ và vị trí trong `src/components/shapes/cl4-swot-clover/SwotClover.tsx`. Chỉnh nhịp nở và góc đung đưa trong `swot-clover.css` cùng thư mục.
+Ba mặt nạ SVG trong `public/assets/shapes/cl4-swot-clover/` tạo dáng lá, góc tư và hình tròn ở tâm. Chỉnh màu, chữ và vị trí trong `src/components/shapes/cl4-swot-clover/SwotClover.tsx`. Chỉnh quỹ đạo và nhịp lật của từng lá trong `swot-clover.css` cùng thư mục.
+
+## SC6 — Vali sáu ngăn
+
+[Xem riêng SC6](http://localhost:3210/shapes/sc6-suitcase) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#sc6-suitcase). Cả vali rơi thẳng xuống trong 0,72 giây. Tay cầm dừng lại, thân vali cùng khóa và sáu ngăn đung đưa quanh điểm treo trong 1,84 giây. Thứ tự các ngăn từ trái sang phải là 01–02–03 ở trên và 06–05–04 ở dưới.
+
+Bốn mặt nạ mới trong `public/assets/shapes/sc6-suitcase/` tạo nắp và đáy. Vali dùng chung mặt nạ tay cầm và khóa với SC4. Chỉnh màu, React Icons, nội dung đầy đủ và bản rút gọn cho điện thoại trong `src/components/shapes/sc6-suitcase/SixPanelSuitcase.tsx`. Chỉnh thời gian rơi và góc đung đưa trong `six-panel-suitcase.css` cùng thư mục.
 
 ## Một số mẫu trong Phần 1
 

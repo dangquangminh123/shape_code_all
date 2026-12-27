@@ -252,7 +252,8 @@
     recipe('sc4-suitcase', '.sc4-art', 'Four-panel suitcase lands and rocks', [], .85, .15),
     // The first slot is 85px from the top of the 900px artwork.
     recipe('hp4-hanging-papers', '.hp4-art', 'Four hanging papers swing into view', [], .1, .04),
-    recipe('cl4-swot-clover', '.cl4-art', 'SWOT clover blooms in a breeze', [], .55, .12),
+    recipe('cl4-swot-clover', '.cl4-art', 'Four SWOT leaves fly together', [], .55, .12),
+    recipe('sc6-suitcase', '.sc6-art', 'Six-panel suitcase swings below a fixed handle', [], .85, .15),
   ];
 
   // Transform keyframes ADD to the live CSS/attribute transform, not a cached matrix.

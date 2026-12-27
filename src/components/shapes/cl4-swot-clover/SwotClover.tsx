@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { LuCircle } from 'react-icons/lu';
 import './swot-clover.css';
 
@@ -91,6 +92,17 @@ function CloverMasks() {
   );
 }
 
+// Apply the same flight to the drop shadow and the leaf, keeping the shadows behind all four leaves.
+function FlyingLeaf({ leaf: { letter, sx, sy }, children }: { leaf: typeof leaves[number], children: ReactNode }) {
+  return (
+    <g transform={`scale(${sx} ${sy})`}>
+      <g className={`cl4-drift cl4-${letter}`}>
+        <g className="cl4-flutter">{children}</g>
+      </g>
+    </g>
+  );
+}
+
 export default function SwotClover() {
   return (
     <section id="cl4-swot-clover" className="cl4-section">
@@ -99,37 +111,31 @@ export default function SwotClover() {
         <desc id="cl4-description" lang="en">Strength, weakness, opportunity, threat.</desc>
         <CloverMasks />
         <g transform="translate(347 275)">
-          {/* Keep all the shadows behind the foliage, including while leaves overlap. */}
           <g filter="url(#cl4-blur)" fill="#14151a">
-            {leaves.map(({ letter, sx, sy }) => (
-              <g key={letter} transform={`scale(${sx} ${sy})`}>
-                <g className={`cl4-growth cl4-${letter}`}>
-                  {[2, 5, 8, 11, 14, 17, 20].map(d => (
-                    <use key={d} href="#cl4-rim" x={-sx * d} y={sy * d} opacity=".082" />
-                  ))}
-                </g>
-              </g>
+            {leaves.map(leaf => (
+              <FlyingLeaf key={leaf.letter} leaf={leaf}>
+                {[2, 5, 8, 11, 14, 17, 20].map(d => (
+                  <use key={d} href="#cl4-rim" x={-leaf.sx * d} y={leaf.sy * d} opacity=".082" />
+                ))}
+              </FlyingLeaf>
             ))}
           </g>
 
-          {leaves.map(leaf => {
-            const { letter, sx, sy } = leaf;
-            return (
-              <g key={letter} transform={`scale(${sx} ${sy})`}>
-                <g className={`cl4-growth cl4-leaf cl4-${letter}`}>
-                  <use href="#cl4-rim" fill="white" />
-                  <use href="#cl4-shape" x="7.5" y="7.5" fill={`url(#cl4-edge-${letter})`} />
-                  <g transform="translate(17.5 17.5) scale(.91342)">
-                    <use href="#cl4-shape" fill={`url(#cl4-face-${letter})`} />
-                    <use href="#cl4-shape" fill="url(#cl4-crease)" />
-                  </g>
-                  <g transform={`scale(${sx} ${sy})`}>
-                    <LeafLabel {...leaf} />
-                  </g>
+          {leaves.map(leaf => (
+            <FlyingLeaf key={leaf.letter} leaf={leaf}>
+              <g className="cl4-leaf">
+                <use href="#cl4-rim" fill="white" />
+                <use href="#cl4-shape" x="7.5" y="7.5" fill={`url(#cl4-edge-${leaf.letter})`} />
+                <g transform="translate(17.5 17.5) scale(.91342)">
+                  <use href="#cl4-shape" fill={`url(#cl4-face-${leaf.letter})`} />
+                  <use href="#cl4-shape" fill="url(#cl4-crease)" />
+                </g>
+                <g transform={`scale(${leaf.sx} ${leaf.sy})`}>
+                  <LeafLabel {...leaf} />
                 </g>
               </g>
-            );
-          })}
+            </FlyingLeaf>
+          ))}
 
           <g className="cl4-center">
             <LuCircle x={-112.2} y={-112.2} size={224.4} fill="white" strokeWidth={0} />

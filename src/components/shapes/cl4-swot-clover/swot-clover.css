@@ -24,41 +24,73 @@
 .cl4-letter.cl4-O { font: bold 55px 'Times New Roman', serif; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cl4-S { --cl4-start: 100ms; --cl4-tilt: -3.8deg; }
-  .cl4-W { --cl4-start: 420ms; --cl4-tilt: 3.2deg; }
-  .cl4-O { --cl4-start: 740ms; --cl4-tilt: 3.6deg; }
-  .cl4-T { --cl4-start: 1060ms; --cl4-tilt: -3.3deg; }
+  /* Distances in the reflected coordinate system of each leaf. */
+  .cl4-S {
+    --start: 0ms; --turn: 1;
+    --x0: 289px; --x1: -286px; --x2: 71px; --x3: -222px; --x4: 45px;
+    --y0: -98px; --y1: 39px; --y2: -274px; --y3: -175px; --y4: 16px; --y5: -62px;
+  }
+  .cl4-W {
+    --start: 115ms; --turn: -.74;
+    --x0: 289px; --x1: -334px; --x2: 38px; --x3: -218px; --x4: 34px;
+    --y0: -219px; --y1: -262px; --y2: 21px; --y3: -66px; --y4: -237px; --y5: -32px;
+  }
+  .cl4-O {
+    --start: 230ms; --turn: -1.13;
+    --x0: -213px; --x1: -335px; --x2: 8px; --x3: -118px; --x4: 67px;
+    --y0: -482px; --y1: -71px; --y2: 28px; --y3: -269px; --y4: -195px; --y5: 10px;
+  }
+  .cl4-T {
+    --start: 345ms; --turn: .63;
+    --x0: -225px; --x1: -325px; --x2: 48px; --x3: -288px; --x4: 71px;
+    --y0: 247px; --y1: -166px; --y2: -262px; --y3: 35px; --y4: -99px; --y5: -4px;
+  }
 
+  .cl4-art[data-shape-playing] {
+    --flight: 3400ms;
+    --landing: calc(var(--flight) + 345ms);
+  }
+  .cl4-art[data-shape-playing] .cl4-drift {
+    animation: cl4-drift var(--flight) ease-in-out var(--start) backwards;
+  }
+  .cl4-art[data-shape-playing] .cl4-flutter {
+    transform-origin: 123px 123px;
+    animation: cl4-flutter var(--flight) ease-in-out var(--start) backwards;
+  }
   .cl4-art[data-shape-playing] .cl4-center {
     transform-origin: 0 0;
-    animation: cl4-bud 1050ms ease-out backwards;
+    animation: cl4-bud 540ms ease-out calc(var(--landing) - 290ms) backwards;
   }
-
-  .cl4-art[data-shape-playing] .cl4-growth {
-    transform-origin: 0 0;
-    animation: cl4-bloom 3340ms ease-in-out var(--cl4-start) backwards;
-  }
-
   .cl4-art[data-shape-playing] .cl4-label,
   .cl4-art[data-shape-playing] .cl4-letter {
-    animation: cl4-reveal 880ms ease-out calc(var(--cl4-start) + 1530ms) backwards;
+    animation: cl4-reveal 420ms ease-out calc(var(--landing) + var(--start)) backwards;
   }
+}
+
+/* Separate horizontal turns from the updrafts so the leaves follow curves. */
+@keyframes cl4-drift {
+  from { transform: translateX(var(--x0)); }
+  23% { transform: translateX(var(--x1)); }
+  47% { transform: translateX(var(--x2)); }
+  65% { transform: translateX(var(--x3)); }
+  83% { transform: translateX(var(--x4)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes cl4-flutter {
+  from { opacity: 0; transform: translateY(var(--y0)) rotate(calc(-470deg * var(--turn))) scale(.48, .55); }
+  16% { opacity: 1; transform: translateY(var(--y1)) rotate(calc(-276deg * var(--turn))) scale(.64, .53); }
+  36% { transform: translateY(var(--y2)) rotate(calc(-338deg * var(--turn))) scale(-.69, .6); }
+  55% { transform: translateY(var(--y3)) rotate(calc(-148deg * var(--turn))) scale(-.56, .72); }
+  72% { transform: translateY(var(--y4)) rotate(calc(-48deg * var(--turn))) scale(.72, .65); }
+  84% { transform: translateY(var(--y5)) rotate(calc(-80deg * var(--turn))) scale(.8, .72); }
+  96% { transform: translateY(3px) rotate(calc(4deg * var(--turn))) scale(1.01); }
+  to { transform: translateY(0) rotate(0deg) scale(1); }
 }
 
 @keyframes cl4-bud {
   from { opacity: 0; transform: scale(.1); }
   to { opacity: 1; transform: scale(1); }
-}
-
-/* Grow along the diagonal first, then unfold across the crease and settle in the breeze. */
-@keyframes cl4-bloom {
-  from { opacity: 0; transform: rotate(45deg) scale(.1, .03) rotate(-45deg); }
-  24% { opacity: .78; transform: rotate(45deg) scale(.73, .34) rotate(-45deg); }
-  46% { opacity: 1; transform: rotate(calc(45deg + var(--cl4-tilt))) scale(1.015, 1) rotate(-45deg); }
-  62% { transform: rotate(calc(45deg - var(--cl4-tilt) * .7)) scale(1, .985) rotate(-45deg); }
-  78% { transform: rotate(calc(45deg + var(--cl4-tilt) * .42)) scale(1) rotate(-45deg); }
-  91% { transform: rotate(calc(45deg - var(--cl4-tilt) * .16)) scale(1) rotate(-45deg); }
-  to { opacity: 1; transform: rotate(45deg) scale(1) rotate(-45deg); }
 }
 
 @keyframes cl4-reveal {
