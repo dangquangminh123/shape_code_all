@@ -77,7 +77,7 @@ async function checkGalleryReturn() {
 
 async function checkPartTwo() {
   await b.navigate(`${base}/phan-2`, 414, 736, '.hc4-art');
-  const sizes = [...widths.map(width => [width, 736]), [736, 414], [568, 320]];
+  const sizes = [...widths.map(width => [width, 736]), [782, 900], [736, 414], [568, 320]];
   for (const [width, height] of sizes) {
     await b.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
     await sleep(120);
