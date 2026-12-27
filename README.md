@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu và SWOT cá nhân.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu, SWOT cá nhân và vali bốn ngăn.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -63,9 +63,15 @@ Ba SVG gốc được tách thành bốn mặt nạ trong `public/assets/shapes/
 
 ## SW4 — Bốn câu hỏi SWOT cá nhân
 
-[Xem riêng SW4](http://localhost:3210/shapes/sw4-personal-swot) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#sw4-personal-swot). Khi cuộn tới, bốn mảnh bay theo bốn hướng và ghép lại trong 1,9 giây. Chữ S, W, O, T hiện trên các mảnh, tiếp theo là nhãn, đường nối và câu hỏi. Toàn bộ hiệu ứng kéo dài 2,7 giây.
+[Xem riêng SW4](http://localhost:3210/shapes/sw4-personal-swot) hoặc [xem trong Phần 2](http://localhost:3210/phan-2#sw4-personal-swot). Khi cuộn tới, bốn mảnh bay chéo qua khung, lượn và lật mặt như lá trong gió rồi ghép lại sau 3,55 giây. Chữ S, W, O, T hiện trên các mảnh, tiếp theo là nhãn, đường nối và câu hỏi. Toàn bộ hiệu ứng kéo dài 4,35 giây.
 
 Bốn mặt nạ SVG trong `public/assets/shapes/sw4-personal-swot/` dùng chung khung bố cục 1024 × 1024. Sửa câu hỏi, nhãn và màu trong `src/components/shapes/sw4-personal-swot/PersonalSwot.tsx`. Chỉnh đường bay và thời gian trong `personal-swot.css` cùng thư mục.
+
+## SC4 — Vali bốn ngăn
+
+[Xem riêng SC4](http://localhost:3210/shapes/sc4-suitcase) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#sc4-suitcase). Khi cuộn tới, cả chiếc vali rơi từ trên xuống, chạm đáy rồi lắc nhẹ qua hai bên với biên độ giảm dần. Hiệu ứng dừng sau 1,8 giây.
+
+Khung SVG 1089 × 980 giữ nguyên thứ tự 02, 03 phía trên và 01, 04 phía dưới. Ba mặt nạ quai, nắp và khóa nằm trong `public/assets/shapes/sc4-suitcase/`. Hai nửa nắp dùng chung một mặt nạ đối xứng. Chỉnh thân dưới, nội dung, màu và React Icons trong `src/components/shapes/sc4-suitcase/Suitcase.tsx`. Chỉnh hiệu ứng trong `suitcase.css` cùng thư mục.
 
 ## Một số mẫu trong Phần 1
 

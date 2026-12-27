@@ -24,41 +24,27 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .sw4-art[data-shape-playing] {
-    --sw4-landing: 1900ms;
+    --sw4-landing: 3550ms;
   }
 
-  .sw4-s {
-    --sw4-from: -246px, -190px;
-    --sw4-drift: -113px, -221px;
-    --sw4-turn: -183px, -48px;
-    --sw4-angle: -48deg;
-  }
-
-  .sw4-w {
-    --sw4-from: 194px, -158px;
-    --sw4-drift: 211px, -17px;
-    --sw4-turn: 64px, -130px;
-    --sw4-angle: 54deg;
-  }
-
-  .sw4-o {
-    --sw4-from: -259px, 193px;
-    --sw4-drift: -243px, 27px;
-    --sw4-turn: -66px, 143px;
-    --sw4-angle: 41deg;
-  }
-
-  .sw4-t {
-    --sw4-from: 171px, 201px;
-    --sw4-drift: 25px, 207px;
-    --sw4-turn: 153px, 72px;
-    --sw4-angle: -52deg;
-  }
+  /* Independent crosswinds and updrafts keep the arcs continuous through each turn. */
+  .sw4-s { --sw4-wind: sw4-sweep-s; --sw4-lift: sw4-lift-s; --sw4-spin: 1; --sw4-phase: 0ms; }
+  .sw4-w { --sw4-wind: sw4-sweep-w; --sw4-lift: sw4-lift-w; --sw4-spin: -.76; --sw4-phase: -270ms; }
+  .sw4-o { --sw4-wind: sw4-sweep-o; --sw4-lift: sw4-lift-o; --sw4-spin: -1.2; --sw4-phase: -490ms; }
+  .sw4-t { --sw4-wind: sw4-sweep-t; --sw4-lift: sw4-lift-t; --sw4-spin: .64; --sw4-phase: -730ms; }
 
   .sw4-art[data-shape-playing] .sw4-piece {
+    animation: var(--sw4-wind) var(--sw4-landing) ease-in-out backwards;
+  }
+
+  .sw4-art[data-shape-playing] .sw4-lift {
+    animation: var(--sw4-lift) var(--sw4-landing) ease-in-out backwards;
+  }
+
+  .sw4-art[data-shape-playing] .sw4-lift rect {
     transform-box: fill-box;
     transform-origin: center;
-    animation: sw4-gather var(--sw4-landing) ease-in-out backwards;
+    animation: sw4-flutter calc(var(--sw4-landing) - var(--sw4-phase)) ease-in-out var(--sw4-phase) backwards;
   }
 
   .sw4-art[data-shape-playing] .sw4-initial {
@@ -82,13 +68,83 @@
   }
 }
 
-@keyframes sw4-gather {
-  from { opacity: 0; transform: translate(var(--sw4-from)) rotate(var(--sw4-angle)) scale(.72); }
-  14% { opacity: 1; }
-  30% { transform: translate(var(--sw4-drift)) rotate(calc(var(--sw4-angle) * -.4)) scale(.94); }
-  56% { transform: translate(var(--sw4-turn)) rotate(calc(var(--sw4-angle) * .34)) scale(.98); }
-  89% { transform: translate(0, 0) rotate(0deg) scale(1.025); }
-  to { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+@keyframes sw4-sweep-s {
+  from { transform: translateX(-210px); }
+  24% { transform: translateX(396px); }
+  46% { transform: translateX(-215px); }
+  65% { transform: translateX(119px); }
+  83% { transform: translateX(-201px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sw4-lift-s {
+  from { transform: translateY(-504px); }
+  38% { transform: translateY(321px); }
+  70% { transform: translateY(-236px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sw4-sweep-w {
+  from { transform: translateX(517px); }
+  25% { transform: translateX(-484px); }
+  46% { transform: translateX(203px); }
+  62% { transform: translateX(-231px); }
+  81% { transform: translateX(197px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sw4-lift-w {
+  from { transform: translateY(210px); }
+  22% { transform: translateY(-214px); }
+  51% { transform: translateY(458px); }
+  77% { transform: translateY(-170px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sw4-sweep-o {
+  from { transform: translateX(-588px); }
+  30% { transform: translateX(323px); }
+  51% { transform: translateX(-238px); }
+  64% { transform: translateX(173px); }
+  81% { transform: translateX(-202px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sw4-lift-o {
+  from { transform: translateY(-357px); }
+  27% { transform: translateY(225px); }
+  49% { transform: translateY(-351px); }
+  77% { transform: translateY(219px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sw4-sweep-t {
+  from { transform: translateX(139px); }
+  29% { transform: translateX(-480px); }
+  49% { transform: translateX(141px); }
+  68% { transform: translateX(-503px); }
+  88% { transform: translateX(135px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sw4-lift-t {
+  from { transform: translateY(584px); }
+  47% { transform: translateY(-408px); }
+  67% { transform: translateY(16px); }
+  83% { transform: translateY(178px); }
+  to { transform: translateY(0); }
+}
+
+/* Narrow and flip the silhouette as each leaf turns edge-on in the wind. */
+@keyframes sw4-flutter {
+  from { transform: rotate(calc(-525deg * var(--sw4-spin))) scale(.58, .61); }
+  19% { transform: rotate(calc(-310deg * var(--sw4-spin))) scale(.84, .69); }
+  33% { transform: rotate(calc(-365deg * var(--sw4-spin))) scale(-.71, .64); }
+  49% { transform: rotate(calc(-183deg * var(--sw4-spin))) scale(-.85, .91); }
+  65% { transform: rotate(calc(-65deg * var(--sw4-spin))) scale(.7, .63); }
+  81% { transform: rotate(calc(-117deg * var(--sw4-spin))) scale(.95, .78); }
+  97% { transform: rotate(calc(4deg * var(--sw4-spin))) scale(1.015); }
+  to { transform: rotate(0deg) scale(1); }
 }
 
 @keyframes sw4-letter {

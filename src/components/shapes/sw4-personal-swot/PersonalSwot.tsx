@@ -61,13 +61,12 @@ export default function PersonalSwot() {
           ))}
         </defs>
 
-        <rect width="1024" height="33.5" fill="#db1f2a" />
-        <rect y="990.5" width="1024" height="33.5" fill="#21205e" />
-
         {pieces.map(({ key, color, x, y, width, height }) => (
           <g key={key} transform={`translate(${x} ${y})`}>
             <g className={`sw4-piece sw4-${key}`}>
-              <rect fill={color} width={width} height={height} mask={`url(#sw4-mask-${key})`} />
+              <g className="sw4-lift">
+                <rect fill={color} width={width} height={height} mask={`url(#sw4-mask-${key})`} />
+              </g>
             </g>
           </g>
         ))}

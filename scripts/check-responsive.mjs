@@ -225,6 +225,7 @@ async function checkPartTwo() {
       return {
         fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
           && Math.abs(box.width - box.height) < 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+        noBands: !scene.querySelector(':scope > rect'),
         positions: pieces.length === 4 && rows.length === 4 && rows.every((row, i) => {
           const piece = pieces[i];
           const pin = row.querySelector('.sw4-pin').getBoundingClientRect();
@@ -247,6 +248,29 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(swot)) record(`SW4 ${width}x${height} ${name}`, pass);
+
+    const suitcase = await b.evaluate(`(() => {
+      const scene = document.querySelector('.sc4-art');
+      const box = scene.getBoundingClientRect();
+      const panels = [...scene.querySelectorAll('.sc4-panel')];
+      const center = r => r.x + r.width / 2;
+      return {
+        fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
+          && Math.abs(box.width * 980 / 1089 - box.height) < 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+        contents: panels.length === 4 && panels.every((panel, i) => {
+          const bounds = name => panel.querySelector('.sc4-' + name).getBBox();
+          const number = bounds('number'), title = bounds('heading'), body = bounds('body'), icon = bounds('icon');
+          const top = i === 1 || i === 2;
+          return panel.querySelectorAll('tspan').length === 3 && Math.abs(center(title) - center(body)) < 2
+            && (i < 2 ? center(number) < center(title) && body.x > 157 && body.x + body.width < 481
+              : center(number) > center(title) && body.x > 608 && body.x + body.width < 932)
+            && number.y > (top ? 222 : 563) && number.y + number.height < title.y
+            && title.y + title.height < body.y && body.y + body.height < icon.y && icon.y + icon.height < (top ? 573 : 890);
+        }),
+        reduced: !scene.getAnimations({ subtree: true }).length && getComputedStyle(scene.querySelector('.sc4-case')).transform === 'none',
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(suitcase)) record(`SC4 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -346,10 +370,26 @@ async function checkPartTwo() {
     const scene = document.querySelector('.sw4-art');
     const effects = selector => [...scene.querySelectorAll(selector)].map(n => n.getAnimations()[0]?.effect);
     const pieces = effects('.sw4-piece');
+    const leaves = effects('.sw4-piece, .sw4-lift, .sw4-lift rect');
     const contents = effects('.sw4-initial, .sw4-name, .sw4-pin, .sw4-line, .sw4-question');
-    return pieces.length === 4 && contents.length === 20 && [...pieces, ...contents].every(Boolean)
+    return pieces.length === 4 && leaves.length === 12 && contents.length === 20 && [...leaves, ...contents].every(Boolean)
       && new Set(pieces.map(e => e.getKeyframes()[0].transform)).size === 4
-      && Math.max(...pieces.map(e => e.getComputedTiming().endTime)) <= Math.min(...contents.map(e => e.getTiming().delay));
+      && pieces.every(e => {
+        const xs = e.getKeyframes().map(f => new DOMMatrix(f.transform).e);
+        return Math.max(...xs) - Math.min(...xs) > 500;
+      })
+      // Computed durations involving negative delays can carry sub-millisecond rounding errors.
+      && Math.round(Math.max(...leaves.map(e => e.getComputedTiming().endTime))) <= Math.min(...contents.map(e => e.getTiming().delay));
+  })()`));
+  await reveal('.sc4-art', "scene.scrollIntoView({ block: 'center' })");
+  record('SC4 falls as one piece, rocks both ways and settles', await b.evaluate(`(() => {
+    const scene = document.querySelector('.sc4-art');
+    const animations = scene.getAnimations({ subtree: true });
+    const effect = animations[0]?.effect;
+    if (animations.length !== 1 || effect.target !== scene.querySelector('.sc4-case')) return false;
+    const frames = effect.getKeyframes().map(f => new DOMMatrix(f.transform));
+    return frames[0].f <= -891 && frames.some(m => m.b > .02) && frames.some(m => m.b < -.02)
+      && frames.at(-1).isIdentity && effect.getTiming().iterations === 1;
   })()`));
   await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });

@@ -1,0 +1,46 @@
+.sc4-section { background: #fff; }
+
+.sc4-art {
+  display: block;
+  width: 100%;
+  max-width: min(1089px, 111.12vh);
+  max-width: min(1089px, 111.12svh);
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sc4-number { font-size: 40px; font-weight: 700; }
+.sc4-heading { font-size: 28px; font-weight: 700; letter-spacing: -.55px; }
+.sc4-body { font-size: 20px; letter-spacing: .65px; }
+
+@media (max-width: 960px), (max-height: 864px) {
+  .sc4-body { font-size: 24px; }
+}
+
+@media (max-width: 760px), (max-height: 680px) {
+  .sc4-number { font-size: 46px; }
+  .sc4-heading { font-size: 36px; }
+  .sc4-body { font-size: 30px; letter-spacing: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sc4-art[data-shape-playing] .sc4-case {
+    transform-origin: 544.5px 890.5px;
+    animation: sc4-drop 1800ms ease-in-out backwards;
+  }
+}
+
+/* The pivot sits at the base. Lift the center a little as each corner touches down. */
+@keyframes sc4-drop {
+  from { transform: translateY(-905px); animation-timing-function: cubic-bezier(.42, 0, 1, .65); }
+  39% { transform: translateY(0); animation-timing-function: ease-out; }
+  47% { transform: translateY(-30px) rotate(-3.4deg); animation-timing-function: ease-in; }
+  55% { transform: translateY(0); animation-timing-function: ease-out; }
+  64% { transform: translateY(-14px) rotate(2.2deg); animation-timing-function: ease-in; }
+  72% { transform: translateY(0); animation-timing-function: ease-out; }
+  80% { transform: translateY(-7px) rotate(-1.1deg); }
+  92% { transform: translateY(-2.5px) rotate(.4deg); }
+  to { transform: translateY(0) rotate(0); }
+}
