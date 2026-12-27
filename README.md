@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung và năm cuộn giấy.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy và mũi tên quấn bốn dải giấy.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -46,6 +46,14 @@ Các SVG trong `public/assets/shapes/bt4-bullseye/` được cắt gọn theo đ
 [Xem riêng PR5](http://localhost:3210/shapes/pr5-paper-rolls) hoặc [xem dưới mẫu bia trong Phần 2](http://localhost:3210/phan-2#pr5-paper-rolls). Chỉnh màu, nhãn, nội dung dài, nội dung ngắn và React Icons trong `src/components/shapes/pr5-paper-rolls/PaperRolls.tsx`.
 
 Hai đường vẽ của SVG gốc nằm trong `public/assets/shapes/pr5-paper-rolls/`, cùng hệ tọa độ. Phần cuộn bên trái đứng yên khi mặt giấy, chữ, biểu tượng và nếp gấp trượt ra sau mép cuộn. Mỗi hàng mở xong trước khi hàng tiếp theo xuất hiện. Chế độ giảm chuyển động hiển thị ngay năm hàng.
+
+## DA4 — Mũi tên quấn bốn dải giấy
+
+[Xem riêng DA4](http://localhost:3210/shapes/da4-dart-ribbons) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#da4-dart-ribbons). Khi cuộn tới, bia xuất hiện bên phải. Mũi tên bay ngang từ trái vào tâm rồi từng dải giấy mở ra theo thứ tự 1–4.
+
+Ba SVG nằm trong `public/assets/shapes/da4-dart-ribbons/`. Mỗi dải dùng chung một mặt nạ cho lớp chữ phía sau thân tên và nếp quấn mang số phía trước. Cả hai lớp của mỗi dải chạy cùng lúc. Hình dùng hệ tọa độ 1797 × 980 với tâm bia và đầu tên ở (1548, 524).
+
+Sửa nội dung, nhãn ngắn cho màn hình nhỏ, màu và React Icons trong `src/components/shapes/da4-dart-ribbons/DartRibbons.tsx`. Bản di động giữ nguyên bố cục ngang và cung cấp lời mô tả đầy đủ cho trình đọc màn hình.
 
 ## Một số mẫu trong Phần 1
 

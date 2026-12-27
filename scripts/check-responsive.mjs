@@ -154,6 +154,34 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(paper)) record(`PR5 ${width}x${height} ${name}`, pass);
+
+    const dart = await b.evaluate(`(() => {
+      const scene = document.querySelector('.da4-art');
+      const rect = selector => scene.querySelector(selector).getBoundingClientRect();
+      const board = rect('.da4-target image'), arrow = rect('.da4-dart image');
+      const backs = [...scene.querySelectorAll('.da4-back')].reverse();
+      const badges = [...scene.querySelectorAll('.da4-badge')];
+      return {
+        fits: arrow.left >= 0 && board.right <= innerWidth + 1 && board.width > 0
+          && document.documentElement.scrollWidth <= innerWidth + 1,
+        hitsCenter: Math.abs(arrow.right - (board.left + board.width * 134 / 312)) < 1
+          && Math.abs(arrow.top + arrow.height / 2 - board.top - board.height / 2) < 1,
+        fourWraps: backs.length === 4 && badges.map(n => n.textContent).join() === '1,2,3,4'
+          && badges.every((node, i) => {
+            const r = node.getBoundingClientRect();
+            return r.top > arrow.top && r.bottom < arrow.bottom &&
+              (!i || r.left > badges[i-1].getBoundingClientRect().right);
+          }),
+        printFits: backs.every(back => {
+          const icon = back.querySelector('circle').getBoundingClientRect();
+          const label = back.querySelector('.da4-copy').getBoundingClientRect();
+          const center = icon.left + icon.width / 2;
+          return label.width > 0 && label.top > icon.bottom && label.bottom < arrow.top + arrow.height * .2
+            && Math.abs(label.left + label.width / 2 - center) + label.width / 2 < icon.width * .77;
+        }),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(dart)) record(`DA4 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -203,6 +231,18 @@ async function checkPartTwo() {
     }
     return previousEnd > 0;
   })()`));
+  await reveal('.da4-art', "scene.scrollIntoView({ block: 'center' })");
+  record('DA4 target, dart, then numbered wraps in sync with the four strips', await b.evaluate(`(() => {
+    const scene = document.querySelector('.da4-art');
+    const timings = selector => [...scene.querySelectorAll(selector)]
+      .map(node => node.getAnimations()[0]?.effect.getComputedTiming());
+    const [target] = timings('.da4-target'), [dart] = timings('.da4-dart');
+    const backs = timings('.da4-back').reverse(), fronts = timings('.da4-front');
+    return target && dart && target.endTime <= dart.delay && fronts.length === 4 && backs.length === 4
+      && fronts.every((front, i) => front && backs[i] && front.delay === backs[i].delay
+        && front.endTime === backs[i].endTime && front.delay >= (i ? fronts[i-1].endTime : dart.endTime));
+  })()`));
+  await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });
   await b.evaluate('scrollTo(0, 0)');
   await sleep(150);

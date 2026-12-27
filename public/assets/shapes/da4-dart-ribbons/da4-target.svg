@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1414 192 312 664" preserveAspectRatio="none">
+  <defs>
+    <clipPath id="rim">
+      <path transform="translate(1414 192) scale(0.28386861977981986 0.2884448305821025) translate(-1533.2 -106)" d="M2632.3,1157.5c0,46.9,0,93.9,0,140.8c-0.7,3-1.9,6-2,9c-1.5,37.2-2.7,74.3-4.4,111.5 c-1,20.6-2.6,41.2-4.5,61.7c-3,32.1-6.5,64.2-9.9,96.2c-2.8,25.9-5.3,51.8-8.9,77.6c-4.8,34.2-9.9,68.4-16.3,102.4 c-8,42.6-15.6,85.4-26.5,127.4c-21.6,83.2-56,161.7-93.6,238.7c-18,37-35.7,74.5-57.8,109.1c-48.2,75.5-111.4,135.1-196.9,168 c-8.4,3.2-17.8,5-26.8,5.8c-16.1,1.4-32.4,1.6-48.6,2.3c-29.2,0-58.4,0-87.6,0c-3-0.7-6-1.7-9-2c-17.2-1.5-34.6-1.9-51.6-4.5 c-28.7-4.3-56.7-12.1-81.8-27.1c-36.9-22-68.2-50.7-96-83.3c-35.5-41.7-63.8-88.2-90.6-135.6c-12.7-22.4-27.2-44.3-35.9-68.3 c-35.2-96.7-61.7-196.1-85.2-296.2c-12.5-53.2-24.4-106.6-34.1-160.3c-5.6-31-7.1-62.7-9.5-94.2c-3.4-45.9-5.8-92-8.7-137.9 c-1-16.5-1.9-33-3.3-49.4c-2.4-27.3-5.2-54.6-7.7-81.9c-0.7-7.9-2.3-15.9-1.8-23.7c0.8-13.6,2.9-27.2,4.5-40.7 c0.4-3.7,1.7-7.4,1.9-11.1c1.6-26.8,2.4-53.6,4.5-80.4c2.9-36.9,6.1-73.9,10.4-110.7c5.6-47.6,11-95.3,18.9-142.5 c11.2-66.7,23.6-133.2,37.3-199.4c30.7-147.9,87.6-284.8,172.9-410.4c38.5-56.7,84.3-102.7,148.6-128.8c11.6-4.7,23.3-9.1,35-13.6 c83.4,0,166.8,0,250.2,0c3.4,2.1,6.6,4.5,10.2,6.3c64.6,32.2,120.1,74.9,160.8,135.2c79.3,117.7,132.1,247.1,168.4,383.3 c12.4,46.5,20.4,94.1,29.3,141.5c7.3,39,13.3,78.2,18.9,117.5c5.6,39,10.9,78,14.8,117.2c4.4,44.1,7,88.3,10.5,132.5 C2630.8,1145.3,2631.6,1151.4,2632.3,1157.5z"/>
+    </clipPath>
+    <linearGradient id="edge" x2=".1" y2="1">
+      <stop stop-color="#c41838"/>
+      <stop offset=".12" stop-color="#f75969"/>
+      <stop offset=".31" stop-color="#ff8492"/>
+      <stop offset=".58" stop-color="#f14d61"/>
+      <stop offset="1" stop-color="#ca1335"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1=".5" x2="1" y2=".48">
+      <stop stop-color="#ff475a"/>
+      <stop offset=".48" stop-color="#fc4d62"/>
+      <stop offset="1" stop-color="#ff5365"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1=".2" y1=".3" x2=".9" y2=".88">
+      <stop stop-color="#fff"/>
+      <stop offset=".63" stop-color="#fdfefe"/>
+      <stop offset="1" stop-color="#e6e7e9"/>
+    </linearGradient>
+    <linearGradient id="bands" x1="0" y1="0" x2="1" y2=".1">
+      <stop stop-color="#f54355"/>
+      <stop offset=".5" stop-color="#ef5164"/>
+      <stop offset="1" stop-color="#f3465c"/>
+    </linearGradient>
+    <linearGradient id="center">
+      <stop stop-color="#d61f41"/>
+      <stop offset="1" stop-color="#ff475b"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#rim)">
+    <path d="M1548 192H1591A135 332 0 0 1 1591 856H1548Z" fill="url(#edge)"/>
+  </g>
+  <ellipse cx="1548" cy="524" rx="134.6" ry="332" fill="url(#face)"/>
+  <ellipse cx="1548" cy="524" rx="106.5" ry="262.5" fill="url(#ivory)" stroke="#ad193e" stroke-opacity=".13" stroke-width="2"/>
+  <ellipse cx="1548" cy="524" rx="78" ry="192.5" fill="url(#bands)"/>
+  <ellipse cx="1548" cy="524" rx="49.6" ry="123.6" fill="url(#ivory)" stroke="#ad193e" stroke-opacity=".16" stroke-width="2"/>
+  <ellipse cx="1548" cy="524" rx="21.8" ry="53.4" fill="url(#center)"/>
+</svg>
