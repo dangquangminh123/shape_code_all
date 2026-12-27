@@ -2,10 +2,11 @@ import HangingCircles from '@/components/shapes/hc4-hanging-circles/HangingCircl
 import Bullseye from '@/components/shapes/bt4-bullseye/Bullseye';
 import PaperRolls from '@/components/shapes/pr5-paper-rolls/PaperRolls';
 import DartRibbons from '@/components/shapes/da4-dart-ribbons/DartRibbons';
+import PencilSteps from '@/components/shapes/pc4-pencil-steps/PencilSteps';
 
 export const metadata = {
   title: 'Phần 2 | Shape Showcase',
-  description: 'Bộ sưu tập shape phần 2 gồm các mốc thời gian treo bằng kẹp giấy, bia bắn cung, năm cuộn giấy và mũi tên quấn bốn dải giấy.',
+  description: 'Bộ sưu tập shape phần 2 gồm các mốc thời gian treo bằng kẹp giấy, bia bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy và bút chì bốn màu.',
 };
 
 export default function PartTwoPage() {
@@ -15,6 +16,7 @@ export default function PartTwoPage() {
       <Bullseye />
       <PaperRolls />
       <DartRibbons />
+      <PencilSteps />
     </>
   );
 }

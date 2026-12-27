@@ -182,6 +182,39 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(dart)) record(`DA4 ${width}x${height} ${name}`, pass);
+
+    const pencil = await b.evaluate(`(() => {
+      const scene = document.querySelector('.pc4-art');
+      const box = scene.getBoundingClientRect();
+      const tabs = [...scene.querySelectorAll('.pc4-tab')];
+      const blocks = [...scene.querySelectorAll('.pc4-block')].map(node => node.getBoundingClientRect());
+      const tip = scene.querySelector('.pc4-nib').getBoundingClientRect();
+      return {
+        fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
+          && document.documentElement.scrollWidth <= innerWidth + 1,
+        diagonal: blocks.length === 4 && blocks.every((block, i) => {
+          const previous = i ? blocks[i - 1] : tip;
+          return block.left > previous.left && block.top < previous.top && block.bottom > previous.top;
+        }),
+        arrows: tabs.length === 4 && tabs.every((tab, i) => {
+          const rect = tab.querySelector('rect').getBoundingClientRect();
+          const block = blocks[i];
+          return rect.top < block.bottom && rect.bottom > block.top
+            && (i % 2 ? rect.right > block.left && rect.right < block.right
+              : rect.left < block.right && rect.left > block.left);
+        }),
+        contents: tabs.every((tab, i) => {
+          const label = tab.querySelector('.pc4-label').getBoundingClientRect();
+          const icon = tab.querySelector('.pc4-icon').getBoundingClientRect();
+          const rect = tab.querySelector('rect').getBoundingClientRect();
+          return label.top >= rect.top && label.bottom <= rect.bottom
+            && label.left >= 0 && label.right <= innerWidth && icon.left >= 0 && icon.right <= innerWidth
+            && (i % 2 ? icon.right < label.left : icon.left > label.right);
+        }),
+        reduced: !scene.getAnimations({ subtree: true }).length && tabs.every(t => getComputedStyle(t).opacity === '1'),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(pencil)) record(`PC4 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -255,6 +288,26 @@ async function checkPartTwo() {
         && point(.1).x > 300 && point(.1).y < 385 && point(.25).x > 200
         && point(.38).y > 455 && point(.62).x < 110 && point(1).y < 80;
     });
+  })()`));
+  await b.evaluate(`(() => {
+    const rect = document.querySelector('.pc4-art').getBoundingClientRect();
+    scrollBy(0, rect.top + rect.height * .75 - innerHeight);
+  })()`);
+  await sleep(120);
+  record('PC4 waits until the pencil point enters the viewport', await b.evaluate(`(() => {
+    const scene = document.querySelector('.pc4-art');
+    return scene.querySelector('.pc4-nib').getBoundingClientRect().bottom > innerHeight &&
+      !scene.hasAttribute('data-shape-playing');
+  })()`));
+  await reveal('.pc4-art', "scene.scrollIntoView({ block: 'center' })");
+  record('PC4 point, four barrel blocks with matching tabs, then heading', await b.evaluate(`(() => {
+    const scene = document.querySelector('.pc4-art');
+    const timing = selector => [...scene.querySelectorAll(selector)].map(n => n.getAnimations()[0]?.effect.getComputedTiming());
+    const blocks = timing('.pc4-block'), tabs = timing('.pc4-tab');
+    const [point] = timing('.pc4-nib'), [heading] = timing('.pc4-heading');
+    return point && heading && blocks.length === 4 && tabs.length === 4
+      && blocks.every((piece, i) => piece && tabs[i] && piece.delay >= (i ? tabs[i-1].endTime : point.endTime)
+        && tabs[i].delay >= piece.endTime) && heading.delay >= tabs[3].endTime;
   })()`));
   await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });

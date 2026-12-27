@@ -246,6 +246,8 @@
     recipe('bt4-bullseye', '.bt4-art', 'Arrow and four steps', [], .5, .1),
     recipe('pr5-paper-rolls', '.pr5-art', 'Five paper rolls', [], .5, .3),
     recipe('da4-dart-ribbons', '.da4-art', 'Dart and four wrapped ribbons', [], .5, .15),
+    // The first piece to assemble is the graphite tip at y = 432 of 500.
+    recipe('pc4-pencil-steps', '.pc4-art', 'Pencil assembly from point to cap', [], .87, .15),
   ];
 
   // Transform keyframes ADD to the live CSS/attribute transform, not a cached matrix.

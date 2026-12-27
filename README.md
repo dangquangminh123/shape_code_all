@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy và mũi tên quấn bốn dải giấy.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy và bút chì bốn màu.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -54,6 +54,12 @@ Hai đường vẽ của SVG gốc nằm trong `public/assets/shapes/pr5-paper-r
 Ba SVG nằm trong `public/assets/shapes/da4-dart-ribbons/`. Mỗi dải có một mặt nạ động dùng chung cho hai mặt giấy. Mép giấy đi từ nếp gấp sát thân tên, vòng qua số phía trước, luồn xuống dưới rồi đi lên phía sau để lộ chữ và biểu tượng. Dải kế tiếp chỉ bắt đầu sau khi dải trước quấn xong. Hình dùng hệ tọa độ 1797 × 980 với tâm bia và đầu tên ở (1548, 524).
 
 Sửa nội dung, nhãn ngắn cho màn hình nhỏ, màu và React Icons trong `src/components/shapes/da4-dart-ribbons/DartRibbons.tsx`. Bản di động giữ nguyên bố cục ngang và cung cấp lời mô tả đầy đủ cho trình đọc màn hình.
+
+## PC4 — Bút chì bốn màu
+
+[Xem riêng PC4](http://localhost:3210/shapes/pc4-pencil-steps) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#pc4-pencil-steps). Khi cuộn xuống tới ngòi bút, hiệu ứng lắp ráp bắt đầu. Từng đoạn thân bút trượt theo trục nghiêng, lần lượt từ xanh dương đến đỏ, vàng và xanh lá. Sau khi mỗi đoạn vào vị trí, mũi tên cùng màu mang nội dung trượt vào từ bên cạnh.
+
+Ba SVG gốc được tách thành bốn mặt nạ trong `public/assets/shapes/pc4-pencil-steps/` cho ngòi, thân bút và hai hướng mũi tên. Các đường nối giữa bốn đoạn dùng chung hệ tọa độ 750 × 500. Sửa chữ, câu ngắn cho điện thoại, React Icons và màu trong `src/components/shapes/pc4-pencil-steps/PencilSteps.tsx`.
 
 ## Một số mẫu trong Phần 1
 
