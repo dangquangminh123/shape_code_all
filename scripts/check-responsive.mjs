@@ -77,7 +77,7 @@ async function checkGalleryReturn() {
 
 async function checkPartTwo() {
   await b.navigate(`${base}/phan-2`, 414, 736, '.hc4-art');
-  const sizes = [...widths.map(width => [width, 736]), [782, 900], [736, 414], [568, 320]];
+  const sizes = [...widths.map(width => [width, 736]), [782, 900], [685, 560], [736, 414], [568, 320]];
   for (const [width, height] of sizes) {
     await b.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
     await sleep(120);
@@ -300,6 +300,40 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(papers)) record(`HP4 ${width}x${height} ${name}`, pass);
+
+    const clover = await b.evaluate(`(() => {
+      const scene = document.querySelector('.cl4-art');
+      const box = scene.getBoundingClientRect();
+      const scale = box.width / 685;
+      const x = box.left + 347 * scale, y = box.top + 275 * scale;
+      const leaves = [...scene.querySelectorAll('.cl4-leaf')];
+      const letters = [...scene.querySelectorAll('.cl4-letter')];
+      const ctx = document.createElement('canvas').getContext('2d');
+      const quadrant = (rect, i) => (i % 2 ? rect.left > x : rect.right < x) && (i < 2 ? rect.bottom < y : rect.top > y);
+      return {
+        fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
+          && Math.abs(560 * scale - box.height) < 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+        leaves: leaves.length === 4 && leaves.every((leaf, i) => {
+          const r = leaf.querySelector('use').getBoundingClientRect();
+          const label = leaf.querySelector('.cl4-label').getBoundingClientRect();
+          return Math.abs(r.width - 248 * scale) < 1 && Math.abs(r.height - r.width) < 1
+            && quadrant(label, i) && label.left > r.left && label.right < r.right
+            && label.top > r.top && label.bottom < r.bottom && (i < 2 ? label.bottom < y - 94 * scale : label.top > y + 94 * scale);
+        }),
+        center: letters.map(n => n.textContent).join('') === 'SWOT' && letters.every((n, i) => {
+          // SVG text bounds include empty descender space. Check the visible capitals against the ring.
+          ctx.font = getComputedStyle(n).font;
+          const metrics = ctx.measureText(n.textContent);
+          const baseline = n.y.baseVal[0].value;
+          const r = n.getBBox();
+          const dx = Math.max(-r.x, r.x + r.width);
+          const dy = Math.max(metrics.actualBoundingBoxAscent - baseline, baseline + metrics.actualBoundingBoxDescent);
+          return quadrant(n.getBoundingClientRect(), i) && Math.hypot(dx, dy) < 88.3;
+        }),
+        reduced: !scene.getAnimations({ subtree: true }).length && leaves.every(leaf => getComputedStyle(leaf).opacity === '1'),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(clover)) record(`CL4 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -436,6 +470,25 @@ async function checkPartTwo() {
       starts.add(moves[0].toString());
       return moves[0].m23 * moves[1].m23 < 0 && moves.at(-1).isIdentity && frames.at(-1).opacity === '1';
     }) && starts.size === 4;
+  })()`));
+  await reveal('.cl4-art', "scene.scrollIntoView({ block: 'center' })");
+  record('CL4 leaves unfold from the center, sway and show paired labels', await b.evaluate(`(() => {
+    const scene = document.querySelector('.cl4-art');
+    const leaves = [...scene.querySelectorAll('.cl4-leaf')];
+    const letters = [...scene.querySelectorAll('.cl4-letter')];
+    const effect = node => node.getAnimations()[0]?.effect;
+    let previous = -1;
+    return leaves.length === 4 && leaves.every((leaf, i) => {
+      const bloom = effect(leaf), label = effect(leaf.querySelector('.cl4-label')), letter = effect(letters[i]);
+      if (!bloom || !label || !letter) return false;
+      const { delay, duration } = bloom.getTiming();
+      const frames = bloom.getKeyframes().filter(f => f.transform).map(f => new DOMMatrix(f.transform));
+      const start = label.getTiming().delay;
+      if (delay <= previous || start !== letter.getTiming().delay || start < delay + duration * .4) return false;
+      previous = delay;
+      return Math.abs(frames[0].a) < .15 && frames[2].b * frames[3].b < 0 && Math.abs(frames.at(-1).a - 1) < .001
+        && label.getComputedTiming().endTime <= bloom.getComputedTiming().endTime;
+    });
   })()`));
   await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });

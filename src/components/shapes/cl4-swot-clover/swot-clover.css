@@ -1,0 +1,67 @@
+.cl4-section { background: #fff; }
+
+.cl4-art {
+  display: block;
+  width: 100%;
+  max-width: min(900px, 122.32vh);
+  max-width: min(900px, 122.32svh);
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.cl4-label, .cl4-letter {
+  fill: white;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 40%);
+}
+
+.cl4-label { font-size: 25px; }
+.cl4-O .cl4-label { font-size: 22px; }
+.cl4-letter { font-size: 51px; }
+.cl4-letter.cl4-O { font: bold 55px 'Times New Roman', serif; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cl4-S { --cl4-start: 100ms; --cl4-tilt: -3.8deg; }
+  .cl4-W { --cl4-start: 420ms; --cl4-tilt: 3.2deg; }
+  .cl4-O { --cl4-start: 740ms; --cl4-tilt: 3.6deg; }
+  .cl4-T { --cl4-start: 1060ms; --cl4-tilt: -3.3deg; }
+
+  .cl4-art[data-shape-playing] .cl4-center {
+    transform-origin: 0 0;
+    animation: cl4-bud 1050ms ease-out backwards;
+  }
+
+  .cl4-art[data-shape-playing] .cl4-growth {
+    transform-origin: 0 0;
+    animation: cl4-bloom 3340ms ease-in-out var(--cl4-start) backwards;
+  }
+
+  .cl4-art[data-shape-playing] .cl4-label,
+  .cl4-art[data-shape-playing] .cl4-letter {
+    animation: cl4-reveal 880ms ease-out calc(var(--cl4-start) + 1530ms) backwards;
+  }
+}
+
+@keyframes cl4-bud {
+  from { opacity: 0; transform: scale(.1); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Grow along the diagonal first, then unfold across the crease and settle in the breeze. */
+@keyframes cl4-bloom {
+  from { opacity: 0; transform: rotate(45deg) scale(.1, .03) rotate(-45deg); }
+  24% { opacity: .78; transform: rotate(45deg) scale(.73, .34) rotate(-45deg); }
+  46% { opacity: 1; transform: rotate(calc(45deg + var(--cl4-tilt))) scale(1.015, 1) rotate(-45deg); }
+  62% { transform: rotate(calc(45deg - var(--cl4-tilt) * .7)) scale(1, .985) rotate(-45deg); }
+  78% { transform: rotate(calc(45deg + var(--cl4-tilt) * .42)) scale(1) rotate(-45deg); }
+  91% { transform: rotate(calc(45deg - var(--cl4-tilt) * .16)) scale(1) rotate(-45deg); }
+  to { opacity: 1; transform: rotate(45deg) scale(1) rotate(-45deg); }
+}
+
+@keyframes cl4-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
