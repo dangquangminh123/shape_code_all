@@ -18,6 +18,7 @@
 .da4-icon { color: #252426; }
 .da4-heading { font-size: 40px; }
 .da4-short, .da4-contrast { display: none; }
+.da4-art:not([data-shape-playing]) .da4-wrap { mask: none; }
 
 @media (max-width: 1100px), (max-height: 600px) {
   .da4-detail { display: none; }
@@ -41,9 +42,11 @@
     animation: da4-caption 320ms ease-out 1030ms backwards;
   }
 
-  .da4-art[data-shape-playing] .da4-wrap {
-    transform-origin: 220px 427px;
-    animation: da4-unroll 440ms cubic-bezier(.22, .75, .29, 1) calc(1350ms + var(--da4-index) * 480ms) backwards;
+  .da4-art[data-shape-playing] .da4-trace {
+    --da4-duration: 1320ms;
+    stroke-dasharray: 100 101;
+    animation: da4-wind var(--da4-duration) cubic-bezier(.42, .27, .65, .52) backwards;
+    animation-delay: calc(1350ms + var(--da4-index) * (var(--da4-duration) + 50ms));
   }
 }
 
@@ -67,8 +70,7 @@
   to { opacity: 1; }
 }
 
-@keyframes da4-unroll {
-  from { opacity: 0; transform: scaleY(.08); }
-  26% { opacity: 1; }
-  to { opacity: 1; transform: scaleY(1); }
+@keyframes da4-wind {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }

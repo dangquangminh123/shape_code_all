@@ -232,15 +232,29 @@ async function checkPartTwo() {
     return previousEnd > 0;
   })()`));
   await reveal('.da4-art', "scene.scrollIntoView({ block: 'center' })");
-  record('DA4 target, dart, then numbered wraps in sync with the four strips', await b.evaluate(`(() => {
+  record('DA4 target, dart, then one continuous path per ribbon in order', await b.evaluate(`(() => {
     const scene = document.querySelector('.da4-art');
-    const timings = selector => [...scene.querySelectorAll(selector)]
-      .map(node => node.getAnimations()[0]?.effect.getComputedTiming());
-    const [target] = timings('.da4-target'), [dart] = timings('.da4-dart');
-    const backs = timings('.da4-back').reverse(), fronts = timings('.da4-front');
-    return target && dart && target.endTime <= dart.delay && fronts.length === 4 && backs.length === 4
-      && fronts.every((front, i) => front && backs[i] && front.delay === backs[i].delay
-        && front.endTime === backs[i].endTime && front.delay >= (i ? fronts[i-1].endTime : dart.endTime));
+    const timing = selector => scene.querySelector(selector).getAnimations()[0]?.effect.getComputedTiming();
+    const target = timing('.da4-target'), dart = timing('.da4-dart');
+    const paths = [...scene.querySelectorAll('.da4-trace')];
+    const backs = [...scene.querySelectorAll('.da4-back')].reverse();
+    const fronts = [...scene.querySelectorAll('.da4-front')];
+    if (!target || !dart || target.endTime > dart.delay || paths.length !== 4) return false;
+    let previousEnd = dart.endTime;
+    return paths.every((path, index) => {
+      const effect = path.getAnimations()[0]?.effect;
+      const run = effect?.getComputedTiming();
+      if (!run || run.delay < previousEnd) return false;
+      previousEnd = run.endTime;
+      const frames = effect.getKeyframes();
+      const mask = 'url(#' + path.parentNode.id + ')';
+      const point = fraction => path.getPointAtLength(path.getTotalLength() * fraction);
+      // Tucked tip, number across the front, loop below the shaft, then upright copy.
+      return [fronts[index], backs[index]].every(g => g.getAttribute('mask') === mask && !g.getAnimations().length)
+        && parseFloat(frames[0].strokeDashoffset) > 0 && parseFloat(frames.at(-1).strokeDashoffset) === 0
+        && point(.1).x > 300 && point(.1).y < 385 && point(.25).x > 200
+        && point(.38).y > 455 && point(.62).x < 110 && point(1).y < 80;
+    });
   })()`));
   await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });

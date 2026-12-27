@@ -83,8 +83,9 @@ function PrintedStrip({ strip }: { strip: Strip }) {
 
 function Wrap({ strip, index, front }: { strip: Strip; index: number; front: boolean }) {
   return (
-    <g transform={`translate(${433 + index * 126} 97)`} style={{ '--da4-index': index } as CSSProperties}>
-      <g className={front ? 'da4-wrap da4-front' : 'da4-wrap da4-back'} fill={strip.color}>
+    <g transform={`translate(${433 + index * 126} 97)`}>
+      <g className={front ? 'da4-wrap da4-front' : 'da4-wrap da4-back'} fill={strip.color}
+        mask={`url(#da4-reveal-${index})`}>
         {front ? (
           <>
             <g mask="url(#da4-paper)">
@@ -124,6 +125,15 @@ export default function DartRibbons() {
           <mask id="da4-paper" maskUnits="userSpaceOnUse" x="0" y="0" {...ribbonSize}>
             <image href={`${assets}/da4-ribbon-mask.svg`} {...ribbonSize} />
           </mask>
+          {/* Follow the tucked end over the shaft, around its underside, then up the printed strip.
+              Both faces use the same moving mask so the fold stays continuous across the dart. */}
+          {strips.map((strip, index) => (
+            <mask key={strip.title} id={`da4-reveal-${index}`} maskUnits="userSpaceOnUse" x="0" y="0" {...ribbonSize}>
+              <path className="da4-trace" style={{ '--da4-index': index } as CSSProperties}
+                d="M379 418C357 379 332 360 288 360C211 360 242 486 158 486C96 486 54 389 54 284V40"
+                pathLength="100" fill="none" stroke="white" strokeWidth="136" strokeLinecap="round" />
+            </mask>
+          ))}
           <radialGradient id="da4-shadow">
             <stop stopColor="#2e4543" stopOpacity=".115" />
             <stop offset=".65" stopColor="#44504e" stopOpacity=".055" />
