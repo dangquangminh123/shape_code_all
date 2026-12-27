@@ -271,6 +271,35 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(suitcase)) record(`SC4 ${width}x${height} ${name}`, pass);
+
+    const papers = await b.evaluate(`(() => {
+      const scene = document.querySelector('.hp4-art');
+      const box = scene.getBoundingClientRect();
+      const rows = [...scene.querySelectorAll('.hp4-row')];
+      const scale = box.width / 782;
+      return {
+        fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
+          && Math.abs(900 * scale - box.height) < 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+        slots: rows.length === 4 && rows.every((row, i) => {
+          const paper = row.querySelector('.hp4-paper');
+          const r = paper.getBoundingClientRect();
+          return Math.abs(r.left - box.left - 157 * scale) < 1 && Math.abs(r.top - box.top - (85.3 + i * 190.9) * scale) < 1
+            && Math.abs(r.width - 468 * scale) < 1 && Math.abs(r.height - 161 * scale) < 1
+            && getComputedStyle(paper).webkitMaskImage.includes('hp4-paper.svg');
+        }),
+        contents: rows.every(row => {
+          const bounds = sel => row.querySelector(sel).getBoundingClientRect();
+          const paper = bounds('.hp4-paper'), icon = bounds('.hp4-icon'), rule = bounds('.hp4-rule');
+          const copy = [...row.querySelectorAll('.hp4-copy, .hp4-short')].filter(n => n.getBoundingClientRect().width);
+          if (copy.length !== 1 || copy[0].childElementCount !== 3) return false;
+          const body = copy[0].getBoundingClientRect();
+          return bounds('.hp4-title').bottom < rule.top + 1 && body.top >= rule.top - 2
+            && body.bottom < icon.top + 1 && icon.bottom < paper.bottom && body.left > paper.left && body.right < paper.right;
+        }),
+        reduced: !scene.getAnimations({ subtree: true }).length && rows.every(r => getComputedStyle(r).opacity === '1'),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(papers)) record(`HP4 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -390,6 +419,23 @@ async function checkPartTwo() {
     const frames = effect.getKeyframes().map(f => new DOMMatrix(f.transform));
     return frames[0].f <= -891 && frames.some(m => m.b > .02) && frames.some(m => m.b < -.02)
       && frames.at(-1).isIdentity && effect.getTiming().iterations === 1;
+  })()`));
+  await reveal('.hp4-art', "scene.scrollIntoView({ block: 'center' })");
+  record('HP4 papers fade in one at a time and swing from fixed top edges', await b.evaluate(`(() => {
+    const rows = [...document.querySelectorAll('.hp4-row')];
+    const starts = new Set();
+    let ready = 0;
+    return rows.length === 4 && rows.every(row => {
+      const sheet = row.querySelector('.hp4-swing');
+      const swing = sheet.getAnimations()[0]?.effect, fade = row.getAnimations()[0]?.effect;
+      if (!swing || !fade || parseFloat(getComputedStyle(sheet).transformOrigin.split(' ')[1]) !== 0) return false;
+      const { delay, duration } = fade.getTiming();
+      const frames = fade.getKeyframes(), moves = swing.getKeyframes().map(f => new DOMMatrix(f.transform));
+      if (delay < ready || swing.getTiming().delay !== delay || frames[0].opacity !== '0') return false;
+      ready = Math.round(delay + frames.find(f => f.opacity === '1').computedOffset * duration);
+      starts.add(moves[0].toString());
+      return moves[0].m23 * moves[1].m23 < 0 && moves.at(-1).isIdentity && frames.at(-1).opacity === '1';
+    }) && starts.size === 4;
   })()`));
   await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });

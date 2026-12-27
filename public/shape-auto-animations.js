@@ -250,6 +250,8 @@
     recipe('pc4-pencil-steps', '.pc4-art', 'Pencil assembly from point to cap', [], .87, .15),
     recipe('sw4-personal-swot', '.sw4-art', 'Four personal SWOT leaves in the wind', [], .8, .15),
     recipe('sc4-suitcase', '.sc4-art', 'Four-panel suitcase lands and rocks', [], .85, .15),
+    // The first slot is 85px from the top of the 900px artwork.
+    recipe('hp4-hanging-papers', '.hp4-art', 'Four hanging papers swing into view', [], .1, .04),
   ];
 
   // Transform keyframes ADD to the live CSS/attribute transform, not a cached matrix.

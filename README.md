@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu, SWOT cá nhân và vali bốn ngăn.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu, SWOT cá nhân, vali bốn ngăn và bốn tờ giấy treo.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -69,9 +69,15 @@ Bốn mặt nạ SVG trong `public/assets/shapes/sw4-personal-swot/` dùng chung
 
 ## SC4 — Vali bốn ngăn
 
-[Xem riêng SC4](http://localhost:3210/shapes/sc4-suitcase) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#sc4-suitcase). Khi cuộn tới, cả chiếc vali rơi từ trên xuống, chạm đáy rồi lắc nhẹ qua hai bên với biên độ giảm dần. Hiệu ứng dừng sau 1,8 giây.
+[Xem riêng SC4](http://localhost:3210/shapes/sc4-suitcase) hoặc [xem trong Phần 2](http://localhost:3210/phan-2#sc4-suitcase). Khi cuộn tới, cả chiếc vali rơi từ trên xuống, chạm đáy rồi lắc nhẹ qua hai bên với biên độ giảm dần. Hiệu ứng dừng sau 1,8 giây.
 
 Khung SVG 1089 × 980 giữ nguyên thứ tự 02, 03 phía trên và 01, 04 phía dưới. Ba mặt nạ quai, nắp và khóa nằm trong `public/assets/shapes/sc4-suitcase/`. Hai nửa nắp dùng chung một mặt nạ đối xứng. Chỉnh thân dưới, nội dung, màu và React Icons trong `src/components/shapes/sc4-suitcase/Suitcase.tsx`. Chỉnh hiệu ứng trong `suitcase.css` cùng thư mục.
+
+## HP4 — Bốn tờ giấy treo
+
+[Xem riêng HP4](http://localhost:3210/shapes/hp4-hanging-papers) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#hp4-hanging-papers). Cuộn đến khe treo đầu tiên để bắt đầu. Từng tờ giấy đung đưa quanh cạnh trên và hiện dần. Khi một tờ đã hiện rõ, tờ tiếp theo bắt đầu với hướng nghiêng và nhịp riêng. Cả bốn tờ dừng sau khoảng 5,1 giây.
+
+Bốn tờ giấy và bóng đổ dùng chung mặt nạ `public/assets/shapes/hp4-hanging-papers/hp4-paper.svg`. Sửa màu, mô tả đầy đủ, mô tả ngắn cho điện thoại và React Icons trong `src/components/shapes/hp4-hanging-papers/HangingPapers.tsx`. Chỉnh góc, thời lượng và thời điểm bắt đầu trong `hanging-papers.css` cùng thư mục.
 
 ## Một số mẫu trong Phần 1
 

@@ -5,10 +5,11 @@ import DartRibbons from '@/components/shapes/da4-dart-ribbons/DartRibbons';
 import PencilSteps from '@/components/shapes/pc4-pencil-steps/PencilSteps';
 import PersonalSwot from '@/components/shapes/sw4-personal-swot/PersonalSwot';
 import Suitcase from '@/components/shapes/sc4-suitcase/Suitcase';
+import HangingPapers from '@/components/shapes/hp4-hanging-papers/HangingPapers';
 
 export const metadata = {
   title: 'Phần 2 | Shape Showcase',
-  description: 'Bộ sưu tập shape phần 2 gồm các mốc thời gian treo bằng kẹp giấy, bia bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu, SWOT cá nhân và vali bốn ngăn.',
+  description: 'Bộ sưu tập shape phần 2 gồm các mốc thời gian treo bằng kẹp giấy, bia bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu, SWOT cá nhân, vali bốn ngăn và bốn tờ giấy treo.',
 };
 
 export default function PartTwoPage() {
@@ -21,6 +22,7 @@ export default function PartTwoPage() {
       <PencilSteps />
       <PersonalSwot />
       <Suitcase />
+      <HangingPapers />
     </>
   );
 }

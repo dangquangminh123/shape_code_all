@@ -1,0 +1,118 @@
+.hp4-section { background: #fff; }
+
+.hp4-art {
+  position: relative;
+  width: 100%;
+  max-width: min(782px, 86.88vh);
+  max-width: min(782px, 86.88svh);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+/* Keep the 782 × 900 artwork in proportion on older mobile Safari too. */
+.hp4-art::before {
+  content: '';
+  display: block;
+  padding-top: 115.0895%;
+}
+
+.hp4-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 17.8889%;
+  perspective: min(120vw, 940px);
+  perspective-origin: center top;
+}
+
+/* The shadow of the slot stays fixed to the wall while the paper swings. */
+.hp4-row::after {
+  content: '';
+  position: absolute;
+  inset: 0 9% auto;
+  height: 23%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 7% at 50% 0, rgb(0 0 0 / 34%) 88%, transparent),
+    radial-gradient(ellipse 50% 42% at 50% 0, rgb(0 0 0 / 20%) 72%, transparent),
+    radial-gradient(ellipse 50% 100% at 50% 0, rgb(0 0 0 / 48%) 5%, transparent);
+}
+
+.hp4-swing {
+  position: relative;
+  width: 59.84655%;
+  height: 100%;
+  margin: 0 auto;
+  transform-origin: 50% 0;
+}
+
+.hp4-paper,
+.hp4-shadow::before {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url('/assets/shapes/hp4-hanging-papers/hp4-paper.svg') center / 100% 100% no-repeat;
+  mask: url('/assets/shapes/hp4-hanging-papers/hp4-paper.svg') center / 100% 100% no-repeat;
+}
+
+.hp4-shadow {
+  position: absolute;
+  inset: 8% 1.8% -7%;
+  filter: blur(min(6.5px, .83vw, .72vh));
+}
+
+.hp4-shadow::before {
+  content: '';
+  background: rgb(0 0 0 / 56%);
+}
+
+.hp4-content { display: block; width: 100%; height: 100%; }
+.hp4-title { font-size: 13px; }
+.hp4-copy { font-size: 8px; letter-spacing: .6px; }
+.hp4-short { display: none; }
+
+@media (max-width: 690px), (max-height: 795px) {
+  .hp4-title { font-size: 16px; }
+  .hp4-copy { font-size: 9.5px; letter-spacing: .2px; transform: translateY(2px); }
+  .hp4-rule { transform-origin: 234px 0; transform: scaleX(1.15); }
+}
+
+@media (max-width: 575px), (max-height: 660px) {
+  .hp4-title { font-size: 23px; transform: translateY(-16px); }
+  .hp4-rule { transform: translateY(-15px) scaleX(1.3); }
+  .hp4-copy { display: none; }
+  .hp4-short { display: block; font-size: 21px; }
+  .hp4-icon { transform: translateY(15px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hp4-row:nth-child(1) { --hp4-at: 0ms; --hp4-time: 1600ms; --hp4-pitch: 56deg; --hp4-side: -16deg; }
+  .hp4-row:nth-child(2) { --hp4-at: 1040ms; --hp4-time: 1800ms; --hp4-pitch: -47deg; --hp4-side: 21deg; }
+  .hp4-row:nth-child(3) { --hp4-at: 2210ms; --hp4-time: 1500ms; --hp4-pitch: 65deg; --hp4-side: 13deg; }
+  .hp4-row:nth-child(4) { --hp4-at: 3185ms; --hp4-time: 1900ms; --hp4-pitch: -53deg; --hp4-side: -19deg; }
+
+  .hp4-art[data-shape-playing] .hp4-row {
+    animation: hp4-appear var(--hp4-time) ease-out var(--hp4-at) backwards;
+  }
+
+  .hp4-art[data-shape-playing] .hp4-swing {
+    animation: hp4-sway var(--hp4-time) ease-in-out var(--hp4-at) backwards;
+  }
+}
+
+@keyframes hp4-appear {
+  from { opacity: 0; }
+  65%, to { opacity: 1; }
+}
+
+@keyframes hp4-sway {
+  from { transform: rotateX(var(--hp4-pitch)) skewX(var(--hp4-side)); }
+  26% { transform: rotateX(calc(var(--hp4-pitch) * -.54)) skewX(calc(var(--hp4-side) * -.61)); }
+  49% { transform: rotateX(calc(var(--hp4-pitch) * .31)) skewX(calc(var(--hp4-side) * .32)); }
+  70% { transform: rotateX(calc(var(--hp4-pitch) * -.16)) skewX(calc(var(--hp4-side) * -.17)); }
+  87% { transform: rotateX(calc(var(--hp4-pitch) * .06)) skewX(calc(var(--hp4-side) * .07)); }
+  to { transform: rotateX(0deg) skewX(0deg); }
+}

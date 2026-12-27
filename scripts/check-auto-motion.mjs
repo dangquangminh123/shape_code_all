@@ -20,9 +20,9 @@ try {
   await b.navigate(`${base}/phan-1`, 1280, 720, '.el5-section');
   await wait('!!window.__shapeAutoMotion', 'engine');
   const recipes = await b.evaluate('__shapeAutoMotion.list()');
-  check('53 different designs', recipes.length === 53 && new Set(recipes.map(r => r.id)).size === 53);
+  check('54 different designs', recipes.length === 54 && new Set(recipes.map(r => r.id)).size === 54);
 
-  for (const [part, count, ready] of [[1, 46, '.el5-section'], [2, 7, '.sc4-art']]) {
+  for (const [part, count, ready] of [[1, 46, '.el5-section'], [2, 8, '.hp4-art']]) {
     if (part === 2) await b.navigate(`${base}/phan-2`, 1280, 720, ready);
     await wait('!!window.__shapeAutoMotion', 'engine');
     const group = await b.evaluate('__shapeAutoMotion.status().filter(r=>r.mounted)');
@@ -91,7 +91,7 @@ try {
   }
 
   // On tall phones the middle designs can stay partly visible throughout a scroll.
-  await b.navigate(`${base}/phan-2?test=tall`, 390, 844, '.sc4-art');
+  await b.navigate(`${base}/phan-2?test=tall`, 390, 844, '.hp4-art');
   await wait('!!window.__shapeAutoMotion', 'tall phone engine');
   await b.evaluate('window.wallTime = Date.now() + 180000; Date.now = () => wallTime');
   const playCounts = () => b.evaluate('__shapeAutoMotion.status().filter(r=>r.mounted).map(r=>r.instances[0].plays)');
@@ -103,19 +103,21 @@ try {
   };
   const throughGallery = async start => {
     await scrollPhone(start);
-    await scrollPhone('(document.documentElement.scrollHeight - innerHeight) / 2');
-    await scrollPhone(9999);
+    // Keep each scroll short enough to visit the middle designs as this gallery grows.
+    const end = await b.evaluate('document.documentElement.scrollHeight - innerHeight');
+    for (let y = 400; y < end; y += 400) await scrollPhone(y);
+    await scrollPhone(end);
   };
   const allPlayed = async count => {
     const plays = await playCounts();
-    return plays.length === 7 && plays.every(n => n === count);
+    return plays.length === 8 && plays.every(n => n === count);
   };
   await throughGallery(20);
   await throughGallery(0);
   check('tall phone retains one run per design', await allPlayed(1));
   await b.evaluate('wallTime += 60000');
   await throughGallery(0);
-  check('tall phone can revisit all seven designs after a minute', await allPlayed(2));
+  check('tall phone can revisit all eight designs after a minute', await allPlayed(2));
 
   // Keep the original mobile control checks for the initial interactive templates.
   for (const recipe of recipes.slice(0, 17)) {
