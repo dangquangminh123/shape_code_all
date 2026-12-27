@@ -215,6 +215,38 @@ async function checkPartTwo() {
       };
     })()`);
     for (const [name, pass] of Object.entries(pencil)) record(`PC4 ${width}x${height} ${name}`, pass);
+
+    const swot = await b.evaluate(`(() => {
+      const scene = document.querySelector('.sw4-art');
+      const box = scene.getBoundingClientRect();
+      const pieces = [...scene.querySelectorAll('.sw4-piece')].map(n => n.getBoundingClientRect());
+      const rows = [...scene.querySelectorAll('.sw4-content')];
+      const center = r => r.left + r.width / 2;
+      return {
+        fits: box.left >= 0 && box.right <= innerWidth + 1 && box.height <= innerHeight + 1
+          && Math.abs(box.width - box.height) < 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+        positions: pieces.length === 4 && rows.length === 4 && rows.every((row, i) => {
+          const piece = pieces[i];
+          const pin = row.querySelector('.sw4-pin').getBoundingClientRect();
+          const name = row.querySelector('.sw4-name').getBoundingClientRect();
+          const question = row.querySelector('.sw4-question').getBoundingClientRect();
+          return pin.left > piece.left && pin.right < piece.right && pin.top > piece.top && pin.bottom < piece.bottom
+            && name.left >= box.left && name.right <= box.right && (i % 2 ? name.left > piece.right : name.right < piece.left)
+            && Math.abs(center(pin) - center(question)) < 1
+            && (i < 2 ? question.bottom < piece.top : question.top > piece.bottom);
+        }),
+        questions: rows.every((row, i) => {
+          const lines = [...row.querySelectorAll('tspan')];
+          const other = rows[i + 1]?.querySelector('.sw4-question').getBoundingClientRect();
+          return lines.length === (i < 2 ? 2 : 3) && lines.every(line => {
+            const r = line.getBoundingClientRect();
+            return r.top >= box.top && r.bottom <= box.bottom && (i % 2 || r.right < other.left);
+          });
+        }),
+        reduced: !scene.getAnimations({ subtree: true }).length && rows.every(r => getComputedStyle(r).opacity === '1'),
+      };
+    })()`);
+    for (const [name, pass] of Object.entries(swot)) record(`SW4 ${width}x${height} ${name}`, pass);
   }
 
   await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
@@ -308,6 +340,16 @@ async function checkPartTwo() {
     return point && heading && blocks.length === 4 && tabs.length === 4
       && blocks.every((piece, i) => piece && tabs[i] && piece.delay >= (i ? tabs[i-1].endTime : point.endTime)
         && tabs[i].delay >= piece.endTime) && heading.delay >= tabs[3].endTime;
+  })()`));
+  await reveal('.sw4-art', "scene.scrollIntoView({ block: 'center' })");
+  record('SW4 pieces travel separately and land before the contents appear', await b.evaluate(`(() => {
+    const scene = document.querySelector('.sw4-art');
+    const effects = selector => [...scene.querySelectorAll(selector)].map(n => n.getAnimations()[0]?.effect);
+    const pieces = effects('.sw4-piece');
+    const contents = effects('.sw4-initial, .sw4-name, .sw4-pin, .sw4-line, .sw4-question');
+    return pieces.length === 4 && contents.length === 20 && [...pieces, ...contents].every(Boolean)
+      && new Set(pieces.map(e => e.getKeyframes()[0].transform)).size === 4
+      && Math.max(...pieces.map(e => e.getComputedTiming().endTime)) <= Math.min(...contents.map(e => e.getTiming().delay));
   })()`));
   await b.evaluate('document.getAnimations().forEach(a => a.finish())');
   await b.send('Emulation.setDeviceMetricsOverride', { width: 414, height: 736, deviceScaleFactor: 1, mobile: true });

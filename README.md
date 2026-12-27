@@ -11,7 +11,7 @@ npm run dev
 
 - Mở http://localhost:3210 để vào Phần 1. Đường dẫn `/` luôn chuyển đến `/phan-1`.
 - [Phần 1](http://localhost:3210/phan-1) giữ 46 mẫu từ Step Stack đến Năm bước sống xanh.
-- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy và bút chì bốn màu.
+- [Phần 2](http://localhost:3210/phan-2) gồm bốn mốc thời gian treo bằng kẹp giấy, bốn bước bắn cung, năm cuộn giấy, mũi tên quấn bốn dải giấy, bút chì bốn màu và SWOT cá nhân.
 
 Hai trang trong `src/app/(gallery)/` dùng chung thanh chuyển phần. Mỗi trang chỉ nhập các mẫu của phần đó. Khi thêm mẫu mới vào Phần 2, sửa `src/app/(gallery)/phan-2/page.tsx`. Các trang xem riêng trong `src/app/shapes/` vẫn độc lập.
 
@@ -49,7 +49,7 @@ Hai đường vẽ của SVG gốc nằm trong `public/assets/shapes/pr5-paper-r
 
 ## DA4 — Mũi tên quấn bốn dải giấy
 
-[Xem riêng DA4](http://localhost:3210/shapes/da4-dart-ribbons) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#da4-dart-ribbons). Khi cuộn tới, bia xuất hiện bên phải. Mũi tên bay ngang từ trái vào tâm rồi từng dải giấy mở ra theo thứ tự 1–4.
+[Xem riêng DA4](http://localhost:3210/shapes/da4-dart-ribbons) hoặc [xem trong Phần 2](http://localhost:3210/phan-2#da4-dart-ribbons). Khi cuộn tới, bia xuất hiện bên phải. Mũi tên bay ngang từ trái vào tâm rồi từng dải giấy mở ra theo thứ tự 1–4.
 
 Ba SVG nằm trong `public/assets/shapes/da4-dart-ribbons/`. Mỗi dải có một mặt nạ động dùng chung cho hai mặt giấy. Mép giấy đi từ nếp gấp sát thân tên, vòng qua số phía trước, luồn xuống dưới rồi đi lên phía sau để lộ chữ và biểu tượng. Dải kế tiếp chỉ bắt đầu sau khi dải trước quấn xong. Hình dùng hệ tọa độ 1797 × 980 với tâm bia và đầu tên ở (1548, 524).
 
@@ -57,9 +57,15 @@ Sửa nội dung, nhãn ngắn cho màn hình nhỏ, màu và React Icons trong 
 
 ## PC4 — Bút chì bốn màu
 
-[Xem riêng PC4](http://localhost:3210/shapes/pc4-pencil-steps) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#pc4-pencil-steps). Khi cuộn xuống tới ngòi bút, hiệu ứng lắp ráp bắt đầu. Từng đoạn thân bút trượt theo trục nghiêng, lần lượt từ xanh dương đến đỏ, vàng và xanh lá. Sau khi mỗi đoạn vào vị trí, mũi tên cùng màu mang nội dung trượt vào từ bên cạnh.
+[Xem riêng PC4](http://localhost:3210/shapes/pc4-pencil-steps) hoặc [xem trong Phần 2](http://localhost:3210/phan-2#pc4-pencil-steps). Khi cuộn xuống tới ngòi bút, hiệu ứng lắp ráp bắt đầu. Từng đoạn thân bút trượt theo trục nghiêng, lần lượt từ xanh dương đến đỏ, vàng và xanh lá. Sau khi mỗi đoạn vào vị trí, mũi tên cùng màu mang nội dung trượt vào từ bên cạnh.
 
 Ba SVG gốc được tách thành bốn mặt nạ trong `public/assets/shapes/pc4-pencil-steps/` cho ngòi, thân bút và hai hướng mũi tên. Các đường nối giữa bốn đoạn dùng chung hệ tọa độ 750 × 500. Sửa chữ, câu ngắn cho điện thoại, React Icons và màu trong `src/components/shapes/pc4-pencil-steps/PencilSteps.tsx`.
+
+## SW4 — Bốn câu hỏi SWOT cá nhân
+
+[Xem riêng SW4](http://localhost:3210/shapes/sw4-personal-swot) hoặc [xem cuối Phần 2](http://localhost:3210/phan-2#sw4-personal-swot). Khi cuộn tới, bốn mảnh bay theo bốn hướng và ghép lại trong 1,9 giây. Chữ S, W, O, T hiện trên các mảnh, tiếp theo là nhãn, đường nối và câu hỏi. Toàn bộ hiệu ứng kéo dài 2,7 giây.
+
+Bốn mặt nạ SVG trong `public/assets/shapes/sw4-personal-swot/` dùng chung khung bố cục 1024 × 1024. Sửa câu hỏi, nhãn và màu trong `src/components/shapes/sw4-personal-swot/PersonalSwot.tsx`. Chỉnh đường bay và thời gian trong `personal-swot.css` cùng thư mục.
 
 ## Một số mẫu trong Phần 1
 
